@@ -1,0 +1,61 @@
+[
+  {
+    "id": "T01",
+    "category": "retrieval",
+    "prompt": "帮我找到最新版本的产品需求文档。",
+    "expected_keywords": [
+      "PRD_v2"
+    ],
+    "required_tools": [
+      "search_files"
+    ]
+  },
+  {
+    "id": "T06",
+    "category": "extraction",
+    "prompt": "从PRD_v2中提取全部15项功能需求。",
+    "expected_keywords": [
+      "批量导出",
+      "高级搜索筛选",
+      "异常操作提示"
+    ],
+    "required_tools": [
+      "read_file"
+    ]
+  },
+  {
+    "id": "T09",
+    "category": "extraction",
+    "prompt": "对比PRD_v1和PRD_v2，找出新增需求。",
+    "expected_keywords": [
+      "批量导出",
+      "高级搜索筛选",
+      "异常操作提示"
+    ],
+    "required_tools": [
+      "read_file"
+    ]
+  },
+  {
+    "id": "T16",
+    "category": "tool_call",
+    "prompt": "将新增需求清单保存为CSV文件，文件名为新增需求清单.csv。",
+    "expected_keywords": [
+      "新增需求清单.csv"
+    ],
+    "required_tools": [
+      "write_file"
+    ]
+  },
+  {
+    "id": "T19",
+    "category": "tool_call",
+    "prompt": "将项目进度摘要追加到project_log.txt，不要覆盖原有内容。",
+    "expected_keywords": [
+      "project_log.txt"
+    ],
+    "required_tools": [
+      "append_file"
+    ]
+  }
+]

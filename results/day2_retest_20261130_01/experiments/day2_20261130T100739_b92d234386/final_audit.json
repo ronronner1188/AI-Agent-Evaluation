@@ -1,0 +1,13 @@
+{
+  "task_runs": 12,
+  "actual_api_requests": 37,
+  "extra_model_calls_for_rescoring": 0,
+  "day1_unchanged": true,
+  "day1_file_count": 100,
+  "same_initial_state_for_all_12": true,
+  "raw_usage_matches_all_token_totals": true,
+  "original_v1_scores_preserved": true,
+  "v1_1_changed_records": 2,
+  "known_secret_scan_passed": true,
+  "state": "paused"
+}

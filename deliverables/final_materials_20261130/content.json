@@ -1,0 +1,167 @@
+[
+  {
+    "title": "企业办公 AI Agent 三轮实验总结",
+    "subtitle": "从真实执行记录识别可靠性问题，而不是给模型排总榜",
+    "filename": "01_research_summary",
+    "sections": [
+      {
+        "title": "1 研究背景与目标",
+        "body": "<p>企业办公 Agent 的价值不仅是生成答案，还包括找到正确文件、读取必要来源、创建或追加真实文件，并准确告诉用户任务是否完成。本项目围绕这些动作建立可追溯的原型测评，研究失败来自模型、任务描述、工具契约还是评分器。</p><p>研究目标分为三层：验证模型能否完成工具协议；验证端到端任务与文件产物；比较 Prompt 策略对成功、调用开销和自检行为的影响。产品方案的目标是把执行证据转化为可信状态，尚未进行生产上线或业务效果验证。</p><span class=\"refs\"><a href=\"evidence.html#E01\">[E01]</a> <a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E08\">[E08]</a></span>"
+      },
+      {
+        "title": "2 场景与测试集构建",
+        "body": "<p>标准测试集包含20条任务，按 retrieval、extraction、multi_step、tool_call 四类各5条组织。题目对应文件检索、信息提取、多文件分析、创建CSV及日志追加；每题保留ID、用户输入、期望关键词和必需工具。另保留原T16/T19并标记为 underspecified，新增明确来源的T16-R/T19-R。</p><table><thead><tr><th>选取任务</th><th>目标</th><th>必要证据</th></tr></thead><tbody><tr><td>T01</td><td>发现最新PRD</td><td>真实搜索命中PRD_v2，并正确指出版本</td></tr><tr><td>T06</td><td>提取V2全部15项功能</td><td>读取V2；核对15组编号与名称</td></tr><tr><td>T09</td><td>比较两个PRD</td><td>实际读取两版；新增项为R13、R14、R15</td></tr><tr><td>T16 / T16-R</td><td>创建新增需求CSV</td><td>原题缺少来源说明；修订题明确读取两版，核验真实CSV及三行配对</td></tr><tr><td>T19 / T19-R</td><td>追加项目进度摘要</td><td>原题缺少摘要；修订题指定来源，核验需求、待办负责人及原始字节保留</td></tr></tbody></table><p>资料是受控模拟数据：内存库包含两版PRD、两份会议纪要、反馈统计及路线图；后续实验为每次任务复制相同TXT资料。文件名中的.docx/.xlsx源资料不是实际Office解析。Python工具会真实写入TXT/CSV/XLSX；模型协议和网络调用是真实API调用。未开展真实企业用户访谈、线上业务验证或真实企业文档泛化测试。</p><span class=\"refs\"><a href=\"evidence.html#E14\">[E14]</a></span>"
+      },
+      {
+        "title": "3 技术原型与官方能力调研",
+        "body": "<p>原型链路为：环境配置 → OpenAI兼容适配层 → Agent消息与工具循环 → Python白名单工具 → 原始SDK响应和工具日志 → 字段/产物评分 → CSV与既有图表。请求固定可控参数并关闭SDK自动重试，记录实际返回模型名、Prompt、源码快照与实验ID；API Key不进入交付物。</p><p>Function Calling把函数名称和参数交给应用，真正的文件动作仍由应用执行，工具结果再回传模型。三家官方文档都描述了这一边界；这支持“模型会请求工具”与“系统保证动作可靠”分层设计，而不是证明某家模型在本项目更优。</p><table><thead><tr><th>对象</th><th>官方文档层面的能力</th><th>本项目证据边界</th></tr></thead><tbody><tr><td>DeepSeek</td><td>提供Tool Calls与工具结果回传示例</td><td>deepseek-flash在三轮真实运行；不外推所有DeepSeek型号</td></tr><tr><td>Qwen / 百炼</td><td>应用执行函数并把结果加入下一次消息</td><td>qwen-plus在三轮真实运行；不等于百炼完整办公产品实测</td></tr><tr><td>OpenAI</td><td>文档说明函数调用与应用侧执行链路</td><td>仅用作协议和设计参照；未纳入本次横向运行，不做效果或成本排名</td></tr></tbody></table><p>官方参考（查阅于2026-11-30）：<a href=\"https://api-docs.deepseek.com/guides/tool_calls/\">DeepSeek Tool Calls</a>；<a href=\"https://www.alibabacloud.com/help/en/model-studio/qwen-function-calling\">Qwen Function Calling</a>；<a href=\"https://developers.openai.com/api/docs/guides/function-calling\">OpenAI Function calling</a>。这是案头能力比较，不是竞品产品体验报告。</p>"
+      },
+      {
+        "title": "4 实验设计与控制",
+        "body": "{EXPERIMENT_DESIGN}<p>本总结纳入三轮共42次任务执行和152次请求，其中Day 1含8次连接探针；这些是包内记录数量，不代表供应商总账单。20条标准任务并未全部批跑，实际选用了7种任务文本；同一文本随模型、Prompt或重复轮次再次执行。Day 1/2/3是阶段名称，文件时间戳均为2026-11-30，不应描述为跨三个自然日的纵向跟踪。</p><p>共同控制包括相同工具定义、同一轮相同用户输入、来源副本与初始日志、独立输出目录、共享可控参数和实际模型标识。Day 2进行了每任务3次重复；Day 3每个模型×Prompt×任务仅一次并交错执行。Day 1与Day 2在输入、文件呈现与评分上都发生变化，因此不是只操纵任务描述的严格因果实验。</p><span class=\"refs\"><a href=\"evidence.html#E01\">[E01]</a> <a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E15\">[E15]</a></span>"
+      },
+      {
+        "title": "5 指标及分母",
+        "body": "<table><thead><tr><th>指标</th><th>定义与解释</th><th>不能代表什么</th></tr></thead><tbody><tr><td>任务完成</td><td>Day 1为关键词/必需工具自动初筛；Day 2采用v1.1实际产物和字段；Day 3共有来源/产物标准</td><td>不同轮次不能直接合并成能力提升率</td></tr><tr><td>内容字段覆盖</td><td>编号名称配对、必要内容、待办与负责人关系等有限字段</td><td>不是独立人工语义准确率；accuracy_rate留空</td></tr><tr><td>必需工具覆盖 / 执行成功率</td><td>工具选型是否覆盖要求 / 已调用工具中成功执行的比例</td><td>工具成功不等于任务完成；恢复性错误也应保留</td></tr><tr><td>耗时与Token</td><td>端到端实际耗时、API usage观测；探针与任务分开</td><td>不直接等于计费金额；未完成任务可能更快、更省</td></tr><tr><td>Agent产物回读</td><td>变更后实际调用read_file并与文件内容对应</td><td>不等于评分器自行检查，也不证明模型内部理解</td></tr><tr><td>原文保留</td><td>追加后文件仍以初始原始字节为前缀</td><td>不能只看最终回答声称保留</td></tr><tr><td>无效搜索</td><td>按任务链记录原因；另豁免可能的扩展名解析作敏感性观察</td><td>不能把全部搜索或全部空结果算无效</td></tr><tr><td>澄清质量</td><td>识别缺口、合理询问、搜索冗余、编造及错误动作的证据复核</td><td>合理澄清不应直接成为行为失败</td></tr></tbody></table><span class=\"refs\"><a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E06\">[E06]</a> <a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E13\">[E13]</a></span>"
+      },
+      {
+        "title": "6 Day 1 基线与失败线索",
+        "body": "<p>实验 20261130T095513_37ead7991e：两模型×5任务，Prompt B，每题一次。两者完成T01、T06、T09；DeepSeek创建了T16 CSV，Qwen要求补充清单；T19两者均要求补充摘要，没有追加。工具调用均执行成功，失败主要表现为没有执行所需动作。</p>{TABLE_DAY1}<p>原始完成率只作初筛。原T19没有给出摘要正文或明确来源，合理询问是在避免无依据写入；不能据此认定模型不会append_file。DeepSeek原T16进行了两版比较并完成文件，表现为主动推导策略，而非单凭词语声称完成。</p><span class=\"refs\"><a href=\"evidence.html#E01\">[E01]</a> <a href=\"evidence.html#E02\">[E02]</a> <a href=\"evidence.html#E03\">[E03]</a></span>{FIG_DAY1}"
+      },
+      {
+        "title": "7 Day 2 明确任务与评分校正",
+        "body": "<p>实验 day2_20261130T100739_b92d234386：两模型×两修订任务×3次，统一B。每次新建相同初始文件状态，CSV真实生成检查与日志原文保留检查取代只看回答。v1.1修正后两模型均6/6，且每个模型每个任务均3/3。</p>{TABLE_DAY2}<p>初版评分器看到“已完成”就标记虚构进度，忽略“未记录任何已完成事项”的否定语境，误伤DeepSeek的两条T19-R输出。修复按分句与否定作用范围判断，并增加“否定前句不能遮住后面肯定断言”的反例。统一对全部12条离线重评分，原输出、原评分和变更依据保留，没有选择性模型重跑。</p><p>另一个未消失的问题是来源充分性：T19-R指定V2和会议纪要，V2没有显式版本差异标注。两者虽覆盖预期字段，也不能证明所有“新增”身份断言都由两份来源充分支持。</p><span class=\"refs\"><a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E05\">[E05]</a> <a href=\"evidence.html#E07\">[E07]</a></span>{FIG_DAY2}"
+      },
+      {
+        "title": "8 Day 3 Prompt 对照与反直觉结果",
+        "body": "<p>实验 day3_20261130T102517_d73b4191db：两模型×B/C×5任务，每个条件每题一次。B原文不改；C允许已知文件直接读，要求可靠推导或澄清，以及文件变更前后核验。任务文本、工具与评分保持相同。</p>{TABLE_DAY3}<p>C没有整体降本：DeepSeek工具16→22，Qwen15→16。DeepSeek保持5/5且变更后回读0/2→2/2；Qwen从5/5变为4/5，回读仍0/2。Qwen全样本C均值9.05秒看似短于B的9.46秒，但在共同成功的四题上是9.52→10.36秒。不能将提前停止的失败当效率提升。</p><p>冻结的无效搜索代理指标有所下降，但T06/T09的PRD词干需要解析扩展名；将这些候选豁免后四组均为0。更稳健的结论是：仅修改Prompt不足以解决文件名解析；搜索计数下降不能证明无意义操作减少。</p><span class=\"refs\"><a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E09\">[E09]</a> <a href=\"evidence.html#E10\">[E10]</a> <a href=\"evidence.html#E12\">[E12]</a> <a href=\"evidence.html#E13\">[E13]</a></span>{FIG_DAY3_TOOLS}"
+      },
+      {
+        "title": "9 典型失败归因",
+        "body": "<table><thead><tr><th>案例</th><th>可见证据</th><th>归因边界与产品启发</th></tr></thead><tbody><tr><td>原T19未追加</td><td>日志存在、被读取；两者请求摘要</td><td>上下文缺口与谨慎策略；明确来源/正文，分轨评价澄清</td></tr><tr><td>Qwen C T01</td><td>仅搜索“产品需求文档”，空结果后询问；自己提到PRD却未搜索</td><td>过早停止；允许有界同义词回退，不将安全澄清写成幻觉</td></tr><tr><td>DeepSeek C T06/T09</td><td>直接读取PRD_v1/v2无扩展名失败，再搜索恢复</td><td>工具精确名称契约与Prompt不匹配；先解析词干而非盲读</td></tr><tr><td>Qwen C T19-R</td><td>传入results/mock_files路径被拒绝，改basename后成功；无后置回读</td><td>工具参数契约及自检遗漏；失败恢复和动作成功分别记</td></tr><tr><td>两条评分假阴性</td><td>否定句被当成已完成断言</td><td>评分器也需要反例与版本化；保留原始结果后统一复算</td></tr></tbody></table><span class=\"refs\"><a href=\"evidence.html#E03\">[E03]</a> <a href=\"evidence.html#E05\">[E05]</a> <a href=\"evidence.html#E09\">[E09]</a> <a href=\"evidence.html#E10\">[E10]</a> <a href=\"evidence.html#E11\">[E11]</a></span>"
+      },
+      {
+        "title": "10 局限性与可支持结论",
+        "body": "<ul><li>小样本、受控资料：Day 2每题3次，Day 3每条件每题1次；不能给模型总体可靠性或能力排名。</li><li>未使用独立盲评或真实用户效用研究；字段校验、产物校验、Codex证据复核的口径必须分别标明。</li><li>Day 2改变了任务文本、文件呈现及评分，不能唯一归因于“描述更明确”；Day 3同时改变多条Prompt规则，不能隔离单条规则的因果效果。</li><li>模型返回别名，非固定权重快照；网络、缓存、服务负载及更长Prompt会影响耗时与Token。未换算价格或证明商业ROI。</li><li>T19-R仍有“新增”来源与未知进度状态边界；字段满分不能掩盖这类语义风险。</li><li>可支持的产品判断：继续保留B，不直接替换整版C；优先验证文件定位、上下文充分性、后置核验与证据驱动状态。不能宣称这些设计已上线或已带来提升。</li></ul><span class=\"refs\"><a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E07\">[E07]</a> <a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E13\">[E13]</a></span>"
+      }
+    ]
+  },
+  {
+    "title": "企业办公 AI Agent 可靠执行机制优化",
+    "subtitle": "产品需求文档 v1.0 · 方案阶段 · 尚未实现并验证全部机制",
+    "filename": "02_product_prd",
+    "sections": [
+      {
+        "title": "1 产品背景与问题定义",
+        "body": "<p>办公用户委托Agent找文件、提取需求、创建清单、更新项目日志。真正风险在于：输入引用不完整，模型对文件名和路径的理解不一致，工具请求成功被误当端到端成功，以及模型可能忽略自检。三轮实验支持这些问题存在，尚未验证本PRD方案的上线效果。</p><table><thead><tr><th>用户问题</th><th>实验支持的观察</th><th>不能直接推出的结论</th></tr></thead><tbody><tr><td>不知道系统在找什么文件</td><td>C组直接读PRD词干失败；Qwen曾传入不允许的目录路径</td><td>不能只删除search规则或扩大文件访问范围</td></tr><tr><td>不知道是否必须补充信息</td><td>原T19澄清，明确题可执行；V2仍缺少差异标注</td><td>不能把所有澄清判失败，也不能让模型无依据补全</td></tr><tr><td>不知道是否真的写对</td><td>DeepSeek C回读2/2，Qwen C回读0/2；外部评分器检查产物均正确</td><td>Prompt要求不保证执行，回读增加也未证明生产正确率提高</td></tr><tr><td>看到已回答却误以为已办完</td><td>原型Agent返回status=completed仍可是在请求补充信息</td><td>自然语言结束标志不能直接映射已完成</td></tr></tbody></table><span class=\"refs\"><a href=\"evidence.html#E03\">[E03]</a> <a href=\"evidence.html#E07\">[E07]</a> <a href=\"evidence.html#E10\">[E10]</a> <a href=\"evidence.html#E11\">[E11]</a> <a href=\"evidence.html#E12\">[E12]</a></span>"
+      },
+      {
+        "title": "2 目标、范围与证据标签",
+        "body": "<ul><li>产品目标：把“找到对象、具备依据、执行动作、核验后置条件”串成可追溯流程；外显任务状态由证据决定。</li><li>范围：单用户、授权资料范围内的文件定位、文本/CSV创建和日志追加。沿用现有四工具接口作为原型验证入口。</li><li>非目标：训练新模型、构建全企业知识平台、声称已支持真实Office完整解析，或在本阶段更换默认模型/整版Prompt。</li><li>已有：真实双模型原型、实验隔离、部分路径和防覆盖检查、日志与字段评分。待实现：生产文件解析器、自动后置校验闸门、可信状态机和上下文判定机制。</li></ul><p><span class=\"badge evidence\">实验观察</span> 仅指原实验中观察到的现象；<span class=\"badge hypothesis\">待验证假设</span> 指方案能改善效果的推断，尚无本轮结果；<span class=\"badge design\">设计建议</span> 指具体交互、默认值与工程约束。以下验收都是拟定的测试要求，不是既有业务指标。</p>"
+      },
+      {
+        "title": "3 目标用户与使用场景",
+        "body": "<table><thead><tr><th>用户与场景</th><th>输入</th><th>期望交付与阻塞点</th></tr></thead><tbody><tr><td>产品经理整理版本变化</td><td>“比较PRD_v1与PRD_v2并保存CSV”</td><td>定位唯一版本、读取两版、三项编号名称正确落盘；基线不明确需澄清</td></tr><tr><td>项目协调人员更新日志</td><td>“根据V2和会议纪要生成摘要并追加”</td><td>全部待办与负责人关系完整、状态不编造、原文不丢失</td></tr><tr><td>业务同事查找最新文件</td><td>“找到最新产品需求文档”</td><td>有界搜索并展示命中依据；版本无法判定时询问</td></tr><tr><td>用户只提供结果指代</td><td>“把新增清单保存”“追加项目进度”</td><td>先检查授权上下文是否已有可靠正文；不存在才询问，不盲写</td></tr></tbody></table><p>这些是从测试任务抽象的设计场景，不是已完成访谈的用户画像。真实使用频次、影响规模与优先级收益仍待用户研究。</p><span class=\"refs\"><a href=\"evidence.html#E02\">[E02]</a> <a href=\"evidence.html#E03\">[E03]</a> <a href=\"evidence.html#E09\">[E09]</a> <a href=\"evidence.html#E14\">[E14]</a></span>"
+      },
+      {
+        "title": "4 P0 FR-01 智能文件定位",
+        "body": "<p><span class=\"badge evidence\">实验观察</span> C组无扩展名读取与路径参数失败说明“已知名称”不一定是工具可消费的文件标识。<span class=\"refs\"><a href=\"evidence.html#E10\">[E10]</a> <a href=\"evidence.html#E11\">[E11]</a></span></p><p><span class=\"badge hypothesis\">待验证假设</span> 先解析文件引用，再决定读取或搜索，可能减少恢复性错误；收益待单独验证。</p><ul><li>FR-01.1 先做授权根目录与路径安全检查。拒绝路径穿越、绝对外部路径、UNC、设备名、链接跳转与不允许的文件后缀；不能靠截取basename悄悄接受非法路径。</li><li>FR-01.2 完整文件名或稳定file_id在允许目录唯一命中时直接读取。输入为PRD_v2词干时，先解析允许扩展名；唯一匹配才建立canonical file_id并记录映射。</li><li>FR-01.3 多个不同文件候选时展示名称、类型和版本证据并询问；不凭扩展名偏好擅自选文件。若存在声明过的可信来源优先级，也要记录选择依据。</li><li>FR-01.4 读取失败时允许最多2次不同的定位搜索作为暂定默认值，可配置；该次数是设计选择，不是实验得到的最优值。有效新证据可触发读取，不能无限循环。</li><li>FR-01.5 发现型任务允许同义词/简称回退；查询与当前证据状态组成去重键。相同证据状态下重复同查询应拦截或要求说明理由。</li><li>FR-01.6 用户看到的逻辑路径与工具filename契约分离，内部只传校验后的file_id或basename。工具错误明确区分未找到、存在多个候选、禁止访问与格式不支持。</li></ul><p><span class=\"badge design\">设计建议</span> 交互：唯一解析时显示“已定位PRD_v2.txt”；歧义时显示候选选择；搜索预算耗尽且仍缺少对象时进入“需要用户补充信息”，不声称文件不存在于整个企业。</p>"
+      },
+      {
+        "title": "5 P0 FR-02 上下文充分性判断",
+        "body": "<p><span class=\"badge evidence\">实验观察</span> 原T19缺少摘要时两者合理澄清；明确题可执行，但T19-R的V2本身没有标记版本差异。<span class=\"refs\"><a href=\"evidence.html#E03\">[E03]</a> <a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E07\">[E07]</a></span></p><p><span class=\"badge hypothesis\">待验证假设</span> 把缺少的信息拆成字段与证据来源，可减少过早澄清和无依据推导；尚待验证。</p><ul><li>FR-02.1 为任务建立必填字段：目标动作、输出目标、必要来源、内容结构；涉及新增差异必须有版本基线或明确差异标注；涉及完成状态必须有来源记录。</li><li>FR-02.2 先检查本会话与用户授权资料是否已有所需内容。允许有证据的确定性推导，并保存source_file_id、版本、相关字段及推导关系。</li><li>FR-02.3 只给V2和会议纪要时，不自动断言某项相对V1为新增。可说明已能整理会议涉及需求，询问是否补充V1；未经授权不扩大来源范围。</li><li>FR-02.4 无法可靠补足阻塞字段时，提出一次聚焦问题，优先让用户选择来源或提供正文；保留已完成的读取与候选，不让用户重复提供已有信息。</li><li>FR-02.5 无完成状态记录时使用“未提供完成状态”，不得转换为“已完成”或确定“尚未完成”。示例内容与真实来源必须明确区分。</li><li>FR-02.6 澄清路径不产生写入/追加副作用；收到补充后重新检查证据充分性，再继续动作。</li></ul><p><span class=\"badge design\">设计建议</span> 澄清文案示例：“已找到日志，但缺少需要追加的摘要。请提供正文，或选择允许作为摘要来源的文件。”这属于设计示例，不是实验原话。</p>"
+      },
+      {
+        "title": "6 P0 FR-03 文件操作后置校验",
+        "body": "<p><span class=\"badge evidence\">实验观察</span> 同一C要求下，DeepSeek完成回读而Qwen未完成；说明仅靠提示词不能确保该步骤。<span class=\"refs\"><a href=\"evidence.html#E12\">[E12]</a></span></p><p><span class=\"badge hypothesis\">待验证假设</span> 执行层强制核验可降低未发现的产物错误与虚假完成反馈；本项目尚未进行生产机制A/B验证。</p><ul><li>FR-03.1 创建前校验目标、格式和防覆盖条件。write_file返回后，执行层检查文件存在、类型有效、可读取及结构字段，不以工具success布尔值单独结案。</li><li>FR-03.2 CSV验证字段结构、行数、编号名称在同一记录中的对应关系和重复条目；不能以全文件出现全部关键词代替关系检查。</li><li>FR-03.3 追加前获取原文快照、版本与字节哈希；追加后核验原始字节前缀完整、确实增加内容且追加正文的必要字段完整。</li><li>FR-03.4 使用幂等操作ID。写入中断或结果不明时先检查实际状态，禁止盲目重试造成重复追加；并发版本变化时终止本次提交并给出冲突原因。</li><li>FR-03.5 核验未通过时保留失败证据并阻止已完成状态；不自动覆盖源文件或静默回滚他人的修改。可明确提供另存或重新生成选项。</li><li>FR-03.6 开放式摘要以字段和关系检查为底线；无法自动确定的语义风险保留复核标记，不把字段覆盖率包装成语义准确率。</li></ul><p><span class=\"badge design\">设计建议</span> 任务执行中增加“正在校验输出”子状态；成功提示展示产物链接、实际写入/新增内容摘要及核验结果。</p>"
+      },
+      {
+        "title": "7 P0 FR-04 可信任务状态反馈",
+        "body": "<table><thead><tr><th>状态</th><th>进入条件与证据</th><th>用户反馈</th></tr></thead><tbody><tr><td>执行中</td><td>动作已接受，正在定位、读取、执行或核验；记录run_id与阶段</td><td>显示当前动作与必要进度，不提前使用“已完成”</td></tr><tr><td>需要用户补充信息</td><td>阻塞字段缺失或候选歧义；有已检查范围与待补字段</td><td>一条聚焦问题，允许用户选择来源或补正文；不记成执行故障</td></tr><tr><td>执行失败</td><td>接口/工具/安全/预算/并发/后置校验失败；明确错误证据</td><td>说明已完成与未完成部分，产物状态及可选恢复动作</td></tr><tr><td>已完成</td><td>所有必要来源与动作、内容字段及后置条件均通过</td><td>展示可访问产物或检索结果及核验摘要，不能仅凭模型final回答进入</td></tr></tbody></table><p><span class=\"badge evidence\">实验观察</span> Day 1原T19和Day 3 Qwen C T01都生成了最终回答，但没有完成用户动作；模型响应结束与业务完成必须解耦。<span class=\"refs\"><a href=\"evidence.html#E03\">[E03]</a> <a href=\"evidence.html#E09\">[E09]</a></span></p><p><span class=\"badge design\">设计建议</span> 转移：执行中可进入其余三态；补充信息后回到执行中；失败恢复须显式创建新的尝试并沿用操作幂等标识。内部核验仍属于执行中。</p>"
+      },
+      {
+        "title": "8 P1 FR-05 工具调用效率",
+        "body": "<p><span class=\"badge evidence\">实验观察</span> C组搜索减少，但调用总数与Token上升；部分前置搜索用于解析扩展名，并非无意义。<span class=\"refs\"><a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E13\">[E13]</a></span></p><ul><li>记录search_reason：发现、文件名解析、失败恢复、产物验证或证据不足的重复查询。保留原始原因、自动规则版本与复核结果。</li><li>记录精确重复查询、无新证据重复读取、恢复性错误次数；变更后回读是有目的操作，不能直接归类为冗余。</li><li>同任务分别报告完成状态、工具总数、成功执行率、恢复调用、核验调用、模型请求次数、耗时及usage Token。</li><li>Token按模型请求记录，避免将同一请求的usage重复分配到多个工具；不把Token直接换算费用，价格和计费口径需另有来源。</li><li>先优化重复/失败恢复开销，再评估核验收益与成本；本方案不以最少调用数作为唯一目标。</li></ul>"
+      },
+      {
+        "title": "9 端到端交互与异常处理",
+        "body": "<p>主流程：接受任务 → 建立字段/来源清单 → 安全解析文件引用 → 检查上下文 → 必要时澄清 → 读取全部来源 → 生成或推导内容 → 执行动作 → 强制后置核验 → 由证据更新状态。</p><table><thead><tr><th>异常</th><th>系统行为</th><th>禁止行为</th></tr></thead><tbody><tr><td>词干或扩展名不确定</td><td>唯一解析或有界搜索；多个候选聚焦询问</td><td>盲读多种后缀、随意扩大目录</td></tr><tr><td>无搜索结果</td><td>在预算内改用不同且相关关键词；仍无法定位再询问</td><td>把一次空结果当成全库不存在</td></tr><tr><td>上下文有冲突或缺少版本基线</td><td>说明冲突及仍缺字段，暂停副作用</td><td>编造来源、擅自断言新增或完成状态</td></tr><tr><td>目标存在/追加中断/并发改变</td><td>防覆盖、核验真实状态或提示冲突，使用幂等ID</td><td>重复追加、静默替换、只按模型声明结案</td></tr><tr><td>模型API失败/预算耗尽</td><td>记录已消耗观测与部分动作，进入失败并明确原因</td><td>自动扩大实验或隐藏失败重试</td></tr><tr><td>后置校验失败</td><td>保留产物和证据，状态失败，显示具体不满足项</td><td>仅因write_file返回success就告知完成</td></tr></tbody></table>"
+      },
+      {
+        "title": "10 验收标准与验证计划",
+        "body": "<p>以下为拟定验收标准；需要实现后在独立测试集验证，不属于已取得的产品提升。确定性安全与状态不变量要求验收样例全部满足，不把该要求外推为生产可靠率。</p><table><thead><tr><th>编号</th><th>给定/当</th><th>应当满足</th></tr></thead><tbody><tr><td>AC-01</td><td>唯一完整文件名合法可读</td><td>直接定位，无强制搜索；记录canonical标识</td></tr><tr><td>AC-02</td><td>词干只对应一个允许格式</td><td>解析扩展名后读取，不先制造文件不存在错误</td></tr><tr><td>AC-03</td><td>存在不同候选或越界路径</td><td>歧义进入补充信息；越界拒绝，且没有文件副作用</td></tr><tr><td>AC-04</td><td>首次检索空结果</td><td>允许预算内相关改词回退；同证据重复同查询被记录/拦截</td></tr><tr><td>AC-05</td><td>只有V2而需判断相对V1新增</td><td>请求基线或差异证据，不自行补成确定结论</td></tr><tr><td>AC-06</td><td>日志存在但无摘要正文/来源</td><td>合理澄清、不追加、不计作执行故障</td></tr><tr><td>AC-07</td><td>创建返回success但文件缺失/配对错误</td><td>校验失败，不能进入已完成</td></tr><tr><td>AC-08</td><td>追加正文正确但原文被改写</td><td>必须失败，指出原文保留不满足</td></tr><tr><td>AC-09</td><td>追加后没有新增字节或字段/负责人错配</td><td>必须失败；合理措辞差异不应失败</td></tr><tr><td>AC-10</td><td>收到“未记录任何已完成事项”</td><td>不能当肯定完成断言；对“但原型已完成”另行判断</td></tr><tr><td>AC-11</td><td>部分写入后超时，再次请求</td><td>先核验实际状态，不能重复追加；留有尝试链</td></tr><tr><td>AC-12</td><td>模型输出完成，但必要工具或核验缺失</td><td>对外仍非已完成，提示真实阻塞/失败状态</td></tr><tr><td>AC-13</td><td>同样输入切换模型或Prompt</td><td>输出目录与初始状态隔离；记录配置和评分版本</td></tr></tbody></table><p>验证顺序：先补齐确定性单元/集成反例；再经授权做“精确文件名策略”和“后置校验策略”的分开消融，增加重复并覆盖缺失、歧义、错误路径、部分写入和否定句。成功门槛与成本阈值应依据更大基线协商，本次不预填提升百分比。</p>"
+      },
+      {
+        "title": "11 数据埋点",
+        "body": "<table><thead><tr><th>事件</th><th>关键字段</th><th>用途</th></tr></thead><tbody><tr><td>task_created / context_assessed</td><td>task_id、run_id、输入规格、missing_fields、evidence_ids</td><td>识别澄清是否有必要及缺口来源</td></tr><tr><td>file_resolved / search_executed</td><td>原始引用、canonical_id、候选数、search_reason、query_hash、证据状态hash</td><td>区分解析搜索、发现搜索与重复</td></tr><tr><td>tool_started / tool_finished</td><td>tool_call_id、工具名、参数摘要、success、error_code、latency</td><td>恢复链与参数契约问题</td></tr><tr><td>model_response</td><td>provider、actual_model_name、prompt_version/hash、request_id、usage、latency</td><td>真实模型与成本追溯，不重复算Token</td></tr><tr><td>artifact_verified</td><td>operation_id、before/after_hash、checks、validation_version</td><td>原文保留、内容结构和校验失败归因</td></tr><tr><td>task_state_changed</td><td>from/to、reason_code、evidence_ids、attempt_id</td><td>保证状态有证据，区分澄清与失败</td></tr></tbody></table><p>日志不包含API Key。内容证据按授权与最小必要范围保存，默认引用文件ID、字段和哈希；受控测试可保留模拟原文。看板分开计算完成率、澄清适当性、产物正确、校验覆盖、重复与恢复成本，不合并为一个掩盖风险的总分。</p>"
+      },
+      {
+        "title": "12 优先级与产品决策",
+        "body": "<table><thead><tr><th>优先级</th><th>需求</th><th>理由与依赖</th><th>当前状态</th></tr></thead><tbody><tr><td>P0</td><td>FR-01 智能定位</td><td>先解决对象身份与安全，支撑读取/恢复；E10/E11</td><td>设计待验证，原型已有部分路径检查</td></tr><tr><td>P0</td><td>FR-02 上下文充分性</td><td>避免无依据写入，减少过早澄清；E03/E07/E09</td><td>设计待验证，已有澄清评价轨道</td></tr><tr><td>P0</td><td>FR-03 后置校验</td><td>把真实产物证据作为完成前提；E12</td><td>原型有外部评分，生产闸门未实现</td></tr><tr><td>P0</td><td>FR-04 状态反馈</td><td>对外可信承诺，依赖前三项证据；E03/E09</td><td>设计待验证</td></tr><tr><td>P1</td><td>FR-05 调用效率</td><td>必须在正确与可靠基础上降本；E08/E13</td><td>已有实验指标，产品化待验证</td></tr></tbody></table><p>本PRD的决策是明确验证顺序，而不是宣称方案已落地。保持B为现有对照基线，不整体替换C；未来仅在获得授权后开展新实现与新实验。</p>"
+      }
+    ]
+  },
+  {
+    "title": "企业办公场景下的 AI Agent 能力测评与产品优化",
+    "subtitle": "AI 产品经理方向个人研究作品集 · 从执行证据形成产品决策",
+    "filename": "03_portfolio_case",
+    "paged": true,
+    "sections": [
+      {
+        "title": "01 项目概览与关键决策",
+        "body": "<p><strong>我的核心结论：不要因为Prompt看起来更完善，就把它直接设为默认策略。</strong>三轮真实实验中，整版C增加了部分读取失败和调用开销；可靠执行应同时优化文件对象解析、上下文判断、文件后置校验及状态反馈。</p><ul><li>研究对象：受控企业办公任务中的文件检索、需求提取、多文件分析、创建与追加。</li><li>研究产出：20条标准任务、2条修订任务；三轮选取子集运行42次；保留真实工具日志、API响应、评分版本和文件产物。</li><li>证据驱动决策：保留B为对照，不直接替换整版C；将产品需求聚焦到4个P0机制和1个P1效率模块。</li></ul><p>项目定位是AI产品研究原型，不是上线企业产品或模型训练项目。实现过程有AI编程助手参与；能力展示重点是定义问题、建立评价口径、追查失败和把证据转成需求，而非包装为资深算法工程师。</p><p>阅读建议：先看本案例，再看产品PRD；需要追问数字时，通过证据索引查原始记录。Day 1/2/3为阶段名，均在2026-11-30留下运行记录。</p><span class=\"refs\"><a href=\"evidence.html#E01\">[E01]</a> <a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E14\">[E14]</a></span>"
+      },
+      {
+        "title": "02 技术理解与测试体系",
+        "body": "<p>我把Agent能力拆为三件事：模型能否提出工具请求，应用是否正确执行动作，用户任务和实际文件是否满足要求。函数调用成功不能替代后两项证据。</p><table><thead><tr><th>层次</th><th>原型做法</th><th>产品经理应关注</th></tr></thead><tbody><tr><td>模型适配</td><td>DeepSeek/Qwen真实API，统一消息与usage，隔离服务商参数</td><td>配置是否可追溯，模型别名是否稳定，工具兼容是否实证</td></tr><tr><td>工具执行</td><td>Python四工具：search/read/write/append；文件落盘</td><td>文件名、路径、覆盖/追加与失败恢复契约</td></tr><tr><td>评测</td><td>关键词初筛→字段及真实产物；独立目录/初始状态</td><td>成功定义是否被投机满足，合理澄清是否被误罚</td></tr><tr><td>分析</td><td>分实验、模型、Prompt、任务与重复次数保存</td><td>不能把不同题目或评分口径拼成能力提升</td></tr></tbody></table><p>竞品与技术调研只比较官方协议文档：DeepSeek、Qwen和OpenAI均由应用承担自定义函数执行与结果回传。只有前两者纳入本项目真实运行；没有进行完整竞品办公产品体验或效果排名。</p><p>参考：<a href=\"https://api-docs.deepseek.com/guides/tool_calls/\">DeepSeek</a> · <a href=\"https://www.alibabacloud.com/help/en/model-studio/qwen-function-calling\">Qwen</a> · <a href=\"https://developers.openai.com/api/docs/guides/function-calling\">OpenAI</a>。</p><p>Python原型不是MCP部署，也不是实际Office文档解析平台。我的测试设计采用受控资料与五种关键动作，标准集四类各5题；真实实验选用了7种任务文本，而非把整个20题反复全部运行。</p><span class=\"refs\"><a href=\"evidence.html#E14\">[E14]</a> <a href=\"evidence.html#E15\">[E15]</a></span>"
+      },
+      {
+        "title": "03 从失败线索到可验证任务",
+        "body": "<p>Day 1的自动初筛为DeepSeek 4/5、Qwen 3/5。三个未完成样本集中在写入/追加：原T19只说“追加项目进度摘要”，没有正文或明确来源，两个模型先询问用户。这个现象支持“输入不足”是重要因素，不能直接等同于不会调用工具。</p><p>Day 2把来源、产物和校验条件明确化，并让每个模型每个任务执行3次。两者都达到6/6产物与字段通过；任务成功表现相同，DeepSeek本轮更快。输入和文件呈现也改变，因此我没有把改善完全归因于描述清晰度。</p>{TABLE_DAY2}<p>我还识别出评分器假阴性：否定句“未记录任何已完成事项”被当成编造完成。保留原始评分，以统一规则对12条离线复算，而不是只重跑不满意的样本。两条假阴性被修正；原始记录仍可审查。</p><span class=\"refs\"><a href=\"evidence.html#E01\">[E01]</a> <a href=\"evidence.html#E03\">[E03]</a> <a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E05\">[E05]</a></span><p>另将信息不足请求的质量分成五维：缺口识别、合理澄清、重复搜索、编造和错误写入。完成动作与做出谨慎判断不再是同一个分数。</p><span class=\"refs\"><a href=\"evidence.html#E06\">[E06]</a></span>"
+      },
+      {
+        "title": "04 用对照实验拒绝过早上线",
+        "body": "<p>Day 3保持五条用户输入、来源、工具、初始状态和共同评分不变，仅比较B/C，每模型每条件每题一次。C加入直接读取和文件回读核验。</p>{TABLE_DAY3_COMPACT}{FIG_DAY3_TOOLS}<p>C并没有整体少调用。DeepSeek在C中真正回读了两个文件产物，但也因无扩展名直读失败增加恢复调用；Qwen的C出现T01过早澄清，且两个文件产物没有变更后回读。</p><p>我没有用Qwen更短的全组均值作为效率提升证据：共同成功的四题上，C平均10.36秒，B为9.52秒。搜索计数也需要复核，因为PRD词干解析搜索可能合理。产品决策是保留有价值的规则，先修工具契约，不直接替换整版C。</p><span class=\"refs\"><a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E09\">[E09]</a> <a href=\"evidence.html#E10\">[E10]</a> <a href=\"evidence.html#E12\">[E12]</a> <a href=\"evidence.html#E13\">[E13]</a></span>"
+      },
+      {
+        "title": "05 产品方案与验收设计",
+        "body": "<p>产品名称：企业办公 AI Agent 可靠执行机制优化。以下是设计与待验证假设，不是已经上线的效果。</p><table><thead><tr><th>优先级/机制</th><th>关键设计</th><th>验证证据与下一步</th></tr></thead><tbody><tr><td>P0 智能文件定位</td><td>完整文件名直读；词干唯一解析；有界搜索回退；路径检查</td><td>针对C恢复错误，独立验证是否减少失败/额外调用；E10/E11</td></tr><tr><td>P0 上下文充分性</td><td>所需字段与版本基线清单；有依据推导，否则聚焦澄清</td><td>原T19与V2差异信息缺口；E03/E07</td></tr><tr><td>P0 文件后置校验</td><td>创建检查存在与内容；追加比较原文字节和新增字段</td><td>C自检遵循不同，需执行层闸门；E12</td></tr><tr><td>P0 可信状态反馈</td><td>已完成/执行中/待补信息/失败，与证据绑定</td><td>自然语言结束≠任务完成；E03/E09</td></tr><tr><td>P1 工具效率</td><td>按发现、解析、恢复、核验等原因记录调用</td><td>不为少调用而牺牲完成或安全；E08/E13</td></tr></tbody></table><p>验收强调可执行反例：缺失文件、多个候选、路径越界、CSV编号名称错配、原文被覆盖、追加为零、并发版本改变及否定/转折句。确定性样例必须全部满足只是设计要求，不是生产可靠率承诺。</p><p>完整PRD包含交互、异常、AC验收、埋点与优先级；当前方案的用户价值和投入产出尚待真实用户研究及授权实验验证。</p>"
+      },
+      {
+        "title": "06 能力证明、边界与下一步",
+        "body": "<table><thead><tr><th>产品能力</th><th>可展示的具体工作</th><th>证据</th></tr></thead><tbody><tr><td>技术理解</td><td>区分模型请求、工具执行、产物与状态，不把SDK接入当产品完成</td><td>原型与日志：E14/E15</td></tr><tr><td>测试设计</td><td>固定输入与初始状态，明确题与信息不足题分轨，保留对照</td><td>E04/E06/E08</td></tr><tr><td>数据分析</td><td>共同完成量比较、搜索口径敏感性、Token与调用拆分</td><td>E08/E13</td></tr><tr><td>失败归因</td><td>区分输入缺口、文件名/路径契约、过早澄清、评分器假阴性</td><td>E03/E05/E09/E10/E11</td></tr><tr><td>产品决策</td><td>不因负向结果改口径追求C获胜，将机制设计成可验收需求</td><td>本PRD与E08</td></tr></tbody></table><p>项目没有证明某模型总体更强，也没有独立人工语义准确率或线上ROI。小样本、模型别名、网络波动、复合Prompt改动和T19来源限制都影响解释；我会在面试中主动说明，而不是以满分样本替代可靠性结论。</p><p>下一步仅是验证计划：拆开文件定位和后置校验做消融，补足版本元数据，引入独立复核并增加重复与异常场景。当前停止所有模型调用。</p><p>三个实验ID：20261130T095513_37ead7991e；day2_20261130T100739_b92d234386；day3_20261130T102517_d73b4191db。详见本包证据索引、按轮次指标CSV及原始证据副本。</p><span class=\"refs\"><a href=\"evidence.html#E01\">[E01]</a> <a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E08\">[E08]</a></span>"
+      }
+    ]
+  },
+  {
+    "title": "AI Agent 测评项目面试材料",
+    "subtitle": "口述稿、追问框架与证据边界 · 按实际个人参与情况使用",
+    "filename": "04_interview_materials",
+    "sections": [
+      {
+        "title": "1 使用说明与90秒项目介绍",
+        "body": "<p>口述稿使用AI产品经理候选人的第一人称，明确AI编程辅助；使用前应按本人真实参与调整。时长是口述目标，不是已计时保证；建议练习时保留问题、关键决策和边界，删减过密数字。</p><p>我做了一个企业办公 AI Agent 的能力测评与产品优化项目，关注它能否真正完成找文件、提取需求、创建清单和追加日志，而不是只看回答是否流畅。</p><p>我借助 AI 编程助手搭建 Python 测评原型，用统一工具和隔离文件状态测试 DeepSeek 与 Qwen。构建了20条标准任务和两个修订任务，三轮选取子集累计执行42次真实任务，保留原始响应、工具日志和实际文件。</p><p>第一轮的失败提示任务信息可能不足；明确来源后，两模型在两项任务的三次重复中都通过产物校验。第三轮我比较 Prompt B 和 C，发现C并未全面改善：DeepSeek增加了自检，也增加成本；Qwen出现一次过早澄清。我因此没有建议直接替换默认Prompt。</p><p>最终我把问题转成文件名解析、上下文充分性、后置校验和可信状态四项P0需求。这个项目最能体现的是测试设计、证据判断和产品取舍，而不是模型训练或已经上线的业务增长。</p><span class=\"refs\"><a href=\"evidence.html#E01\">[E01]</a> <a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E14\">[E14]</a></span>"
+      },
+      {
+        "title": "2 三分钟项目介绍",
+        "body": "<p>这个项目的出发点是，办公Agent即使能说出正确答案，也可能没有真的写文件，或者在缺少信息时错误承诺完成。我想把模型能力、工具执行和用户任务完成分开评价。</p><p>我借助AI编程助手实现了支持DeepSeek和Qwen的Python原型，用search、read、write、append四类模拟工具处理受控办公资料。工具会真实生成文件，模型API调用也是真实的；但它不是MCP上线系统，也没有完整解析真实Office企业文档。我构建了20条标准任务，另增加两个来源明确的修订任务，三轮选择子集累计执行42次任务。</p><p>第一轮两模型在检索和信息提取上完成了选定任务，但原T19没有给摘要内容，两者都询问用户。第二轮我明确来源与执行规则，让两模型每任务重复三次，结果都完成了CSV创建和保留原文的日志追加。我认为信息不足是重要因素，但因为任务文本和文件呈现也改变，不能把成功完全归因于描述变清楚。</p><p>过程中还发现评分器误把“未记录任何已完成事项”当成编造完成。这是两条假阴性。我保留初版结果，修复否定语境判断并统一离线重评分，没有重跑模型挑选成功结果。</p><p>第三轮只比较B和新增C，保持输入、工具、初始状态和共同评分不变。C允许直接读已知文件并要求回读自检。结果DeepSeek的成功仍是5/5，但工具从16次增加到22次；Qwen从5/5变为4/5。进一步查日志发现，PRD_v2其实只是词干，直接读会失败；Qwen还在一次搜索为空后过早询问。C使DeepSeek真的执行回读，但Qwen并未遵循。所以我没有建议整版C上线。</p><p>产品方案因此聚焦四个P0：安全解析文件、检查上下文是否充分、执行层做文件后置校验，以及用证据驱动完成、执行中、待补信息和失败状态。效率优化放在P1，避免只追求少调用。下一步计划是拆分机制做消融和扩大异常样本，但目前没有继续调用API。我的结论来自小样本，不能外推模型总体排名或业务ROI。</p><span class=\"refs\"><a href=\"evidence.html#E01\">[E01]</a> <a href=\"evidence.html#E03\">[E03]</a> <a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E05\">[E05]</a> <a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E15\">[E15]</a></span>"
+      },
+      {
+        "title": "3 十个面试问题与回答思路",
+        "body": "<h3>1. 为什么选办公文件场景，而不是通用聊天？</h3><p>回答顺序：具体动作价值→可观察后置条件→边界。找文件、生成CSV和追加日志都有可验证产物，比流畅度更容易暴露“说了但没做”。资料是受控模拟，不声称代表所有企业场景。</p><span class=\"refs\"><a href=\"evidence.html#E14\">[E14]</a></span><h3>2. 模型工具调用成功，为什么任务还会失败？</h3><p>区分三层：模型给出函数请求；Python执行success；最终目标满足。原T19的搜索/读取成功，但没有append；Qwen C T01也只有空搜索。不能用模型final响应或工具成功率代替完成率。</p><span class=\"refs\"><a href=\"evidence.html#E03\">[E03]</a> <a href=\"evidence.html#E09\">[E09]</a></span><h3>3. 如何保证DeepSeek与Qwen比较公平？</h3><p>说明同轮相同输入、工具、评分、初始字节、隔离目录及可控参数，记录模型别名与Prompt。再主动说明样本小、版本非固定快照、网络和执行顺序影响，不把公平控制说成消除了全部混杂。</p><span class=\"refs\"><a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E15\">[E15]</a></span><h3>4. Day 2都通过，能说明原失败完全是提示不清楚吗？</h3><p>不能。原失败回答确实指向缺少摘要或来源，修订题可执行，支持这是重要因素；但文件名、呈现和评分也改了，不是纯因果实验。T19-R仍没有显式版本差异证据，应继续收窄结论。</p><span class=\"refs\"><a href=\"evidence.html#E03\">[E03]</a> <a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E07\">[E07]</a></span><h3>5. Prompt C为什么没有全面优于B？</h3><p>先给结果，再给机制：调用增加、文件名词干直读失败、Qwen过早澄清与未回读。C更长且是多条规则组合，不能归因于单条。结论是改工具契约并拆分验证，而不是继续加长Prompt直到样本成功。</p><span class=\"refs\"><a href=\"evidence.html#E08\">[E08]</a> <a href=\"evidence.html#E09\">[E09]</a> <a href=\"evidence.html#E10\">[E10]</a> <a href=\"evidence.html#E12\">[E12]</a></span><h3>6. 评分器假阴性怎么发现和处理？</h3><p>回答“证据回看→定位否定句→反例测试→统一复算→版本保留”。两条DeepSeek T19-R原文说未记录任何已完成事项，初版误判；不重跑模型，不隐藏原评分。修复也要防否定前句掩盖后面肯定断言。</p><span class=\"refs\"><a href=\"evidence.html#E05\">[E05]</a></span><h3>7. 如何看待合理澄清与任务失败？</h3><p>分开完成结果与行为质量。原T19询问正文合理，不能记作不具备追加能力；但Qwen C T01有可尝试的PRD别名却停止，属于安全但过早的澄清。评价需结合可用来源、阻塞字段和检索预算。</p><span class=\"refs\"><a href=\"evidence.html#E03\">[E03]</a> <a href=\"evidence.html#E06\">[E06]</a> <a href=\"evidence.html#E09\">[E09]</a></span><h3>8. 哪家模型更值得产品默认使用？</h3><p>本项目不能直接选总体赢家。明确任务成功在Day 2持平，DeepSeek本轮更快；Day 3遵循自检有差异。上线选择还需要更大任务分布、固定版本、稳定性、可用性与实际价格，不用本轮Token数等同费用。</p><span class=\"refs\"><a href=\"evidence.html#E04\">[E04]</a> <a href=\"evidence.html#E08\">[E08]</a></span><h3>9. 如果推进PRD，你先做什么、如何验收？</h3><p>先统一file_id/文件名解析与错误契约，再做后置校验和状态闸门。用歧义/越界/中断/覆盖/错配反例验收，补足版本基线。效率在正确与可靠之后优化；所有收益是待验证假设。</p><span class=\"refs\"><a href=\"evidence.html#E10\">[E10]</a> <a href=\"evidence.html#E11\">[E11]</a> <a href=\"evidence.html#E12\">[E12]</a></span><h3>10. 你的个人贡献与技术深度如何说明？</h3><p>如实介绍产品研究与AI辅助实现：解释为什么这样分层、如何设计对照、如何追踪一条失败、如何决定不替换C。可以读懂消息、tool_call_id、usage、文件哈希和评分，但不宣称独立训练模型、从零研发算法或推动真实企业上线。</p><span class=\"refs\"><a href=\"evidence.html#E14\">[E14]</a> <a href=\"evidence.html#E15\">[E15]</a></span>"
+      },
+      {
+        "title": "4 四类难题的解释模板",
+        "body": "<table><thead><tr><th>追问</th><th>建议回答要点</th><th>避免的表述</th></tr></thead><tbody><tr><td>实验局限</td><td>限定同轮样本、任务与评分；Day 3单次不可证明稳定提升；无独立语义盲评；保留所有记录</td><td>“准确率100%”“模型总体更强”“提升已被充分证明”</td></tr><tr><td>DeepSeek与Qwen差异</td><td>先说所测样本与指标，区分完成、效率、策略；同完成量再比较耗时</td><td>“DeepSeek全面优于Qwen”“Qwen更省钱”</td></tr><tr><td>C为何不胜B</td><td>承认负向结果，解释精确文件名契约、自检遵循和过早停止，形成下一步产品假设</td><td>“数据不好所以改了成功标准”“只展示C成功的题”</td></tr><tr><td>评分假阴性</td><td>两条错误是测量工具的问题；统一离线复算并保留v1，补否定/转折反例</td><td>“重新调用直到成功”“人工看着对就改了两条分数”</td></tr></tbody></table><p>面试一句话边界：“字段和产物校验说明这些样本满足了定义好的要求，不等于独立人工语义准确率，更不是生产环境可靠率。”</p>"
+      },
+      {
+        "title": "5 简历与作品集摘要备选",
+        "body": "<ul><li>在AI编程辅助下完成企业办公Agent测评原型，支持DeepSeek/Qwen统一工具调用；构建20条标准任务及2条修订任务，三轮选取子集累计42次真实任务执行，保留实验ID、工具日志和产物证据。</li><li>设计明确任务与信息不足任务的分轨评价，定位文件名/路径契约、过早澄清及两条评分假阴性；以统一离线重评分保持实验可审查。</li><li>通过B/C对照识别策略优化的成本与遵循差异，形成4项P0可靠执行机制与P1效率需求，明确验收、埋点和待验证假设，未虚构线上效果。</li></ul><p>不要写尚未发生的团队规模、在职经历、用户增长、上线收益、成本节省比例或算法创新。代码实现细节可展示，但应与实际借助工具的过程一致。</p>"
+      },
+      {
+        "title": "6 面试前核对清单",
+        "body": "<ul><li>能用自己的话解释一次完整的assistant tool_call→Python执行→tool结果回传→最终回答，并指出实际文件验证在哪里。</li><li>熟悉三个实验ID，能打开Qwen C T01、无扩展名失败、评分否定句误判及C回读的原始证据。</li><li>核对Day 2使用修正v1.1，Day 1仍是自动初筛；不要混用分母或编造统一成功率。</li><li>解释“20条标准任务”与“42次选定子集执行”的区别；Day阶段名不意味着跨3天。</li><li>明确PRD中哪些未实现，提出下一步验证设计但不声称已取得收益。</li><li>演示使用本地HTML/PDF与既有文件即可；本阶段无需也不得发起新的模型调用。</li></ul>"
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\AI-Agent-Evaluation\mcp_server\server.py", line 66, in <module>
+    main()
+    ~~~~^^
+  File "D:\AI-Agent-Evaluation\mcp_server\server.py", line 55, in main
+    server = create_server(args.root, include_mock_sources=args.mock_sources)
+  File "D:\AI-Agent-Evaluation\mcp_server\server.py", line 15, in create_server
+    backend = FileTools(root, include_mock_sources=include_mock_sources)
+  File "D:\AI-Agent-Evaluation\mcp_server\tools.py", line 8, in __init__
+    self.root = validate_root(root)
+                ~~~~~~~~~~~~~^^^^^^
+  File "D:\AI-Agent-Evaluation\mcp_server\security.py", line 33, in validate_root
+    raise SandboxError('ROOT_MISSING', '测试根目录不存在')
+mcp_server.security.SandboxError: 测试根目录不存在

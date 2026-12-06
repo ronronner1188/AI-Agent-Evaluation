@@ -1,0 +1,344 @@
+{
+  "experiment_id": "mcp_day4_20261130T140209_17124be2a2",
+  "started_at": "2026-11-30T14:02:09.395897+00:00",
+  "mode": "real_model_api",
+  "state": "paused_complete",
+  "authorized_task_executions": 16,
+  "repetitions": 1,
+  "retry_failed_tasks": false,
+  "sdk_max_retries": 0,
+  "extra_model_probes": 0,
+  "providers": {
+    "deepseek": {
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0.1,
+      "requested_temperature": 0.1,
+      "max_output_tokens": 2000,
+      "token_parameter": "max_tokens",
+      "max_tool_rounds": 6,
+      "timeout": 60.0,
+      "max_retries": 0,
+      "parameter_handling": [],
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "qwen": {
+      "provider": "qwen",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "configured_model": "qwen-plus",
+      "temperature": 0.1,
+      "requested_temperature": 0.1,
+      "max_output_tokens": 2000,
+      "token_parameter": "max_tokens",
+      "max_tool_rounds": 6,
+      "timeout": 60.0,
+      "max_retries": 0,
+      "parameter_handling": [],
+      "extra_body": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "prompt_version": "MCP-B1",
+  "scorer_version": "mcp_fields_artifacts_v1",
+  "schedule": [
+    {
+      "provider": "deepseek",
+      "case_id": "M01",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "qwen",
+      "case_id": "M01",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "qwen",
+      "case_id": "M02",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "deepseek",
+      "case_id": "M02",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "deepseek",
+      "case_id": "M03",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "qwen",
+      "case_id": "M03",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "qwen",
+      "case_id": "M04",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "deepseek",
+      "case_id": "M04",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "deepseek",
+      "case_id": "M05",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "qwen",
+      "case_id": "M05",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "qwen",
+      "case_id": "M06",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "deepseek",
+      "case_id": "M06",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "deepseek",
+      "case_id": "M07",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "qwen",
+      "case_id": "M07",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "qwen",
+      "case_id": "M08",
+      "prompt_version": "MCP-B1"
+    },
+    {
+      "provider": "deepseek",
+      "case_id": "M08",
+      "prompt_version": "MCP-B1"
+    }
+  ],
+  "offline_gates": {
+    "day2": {
+      "directory": "D:\\AI-Agent-Evaluation\\experiments\\mcp_day2\\mcp_day2_20261130T134254_30b4e71a67",
+      "experiment_id": "mcp_day2_20261130T134254_30b4e71a67",
+      "stage": "day2",
+      "mode": "offline",
+      "model_api_requests": 0,
+      "tests_run": 83,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "history": {
+        "unchanged": true,
+        "file_count": 555,
+        "checked_at": "2026-11-30T13:43:03.252635+00:00"
+      }
+    },
+    "day3": {
+      "directory": "D:\\AI-Agent-Evaluation\\experiments\\mcp_day3\\mcp_day3_20261130T134803_37f48b0074",
+      "experiment_id": "mcp_day3_20261130T134803_37f48b0074",
+      "stage": "day3",
+      "mode": "offline",
+      "model_api_requests": 0,
+      "tests_run": 93,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "history": {
+        "unchanged": true,
+        "file_count": 555,
+        "checked_at": "2026-11-30T13:48:25.323887+00:00"
+      }
+    },
+    "day4": {
+      "directory": "D:\\AI-Agent-Evaluation\\experiments\\mcp_day4\\mcp_day4_20261130T140006_863b44c295",
+      "experiment_id": "mcp_day4_20261130T140006_863b44c295",
+      "stage": "day4",
+      "mode": "offline",
+      "model_api_requests": 0,
+      "tests_run": 105,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "history": {
+        "unchanged": true,
+        "file_count": 555,
+        "checked_at": "2026-11-30T14:00:30.071232+00:00"
+      }
+    }
+  },
+  "python": "3.13.16",
+  "dependency_versions": {
+    "mcp": "1.26.0",
+    "jsonschema": "4.26.0",
+    "openai": "3.58.0",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "pydantic": "2.14.4",
+    "pydantic-settings": "2.16.3",
+    "httpx": "0.29.0",
+    "anyio": "4.16.0",
+    "pywin32": "312"
+  },
+  "source_hashes": {
+    "config.py": "cf91632f0dc94c136ea47d3ee85af4bed15c12f130ec20b33af76718f11367fe",
+    "requirements.txt": "24e3f5293bcba9c3c874d7457ee65e4d2a4ae5964d2a40393f4a457fc07a3c8f",
+    "tools/mock_tools.py": "c21e643a7e3ced668042f507c4c426e046fae890b8e106c4b7c5b7e61b7c1ea6",
+    "mcp_server/__init__.py": "7b77be6e615af252e0aa474bd7e20eeada6cce22fefd338f6e948b6156e8bc98",
+    "mcp_server/security.py": "33315c2968ab257bf9800f1ee20f8f12df1ecc7b51e62a832b46173833e06ba2",
+    "mcp_server/server.py": "403c9d0f785d2fa48568e267970b90a82ba1d7bc53b40d47fd4529f240d3b1ac",
+    "mcp_server/tools.py": "c113dfa47f28c6a2400ed89a9cf80d3f47980b7aff927f2b48f32d03bc957214",
+    "mcp_support/__init__.py": "f8fbefb625ecc400c340b2d814b3aee8dcf05f0640ecce815e05e6989e6612d1",
+    "mcp_support/analyze.py": "cbd711e070edca5e2c8d24fa35701d2db73bdb71c56ef0cd0069194fbb1e34c2",
+    "mcp_support/common.py": "922162bfa8ac9fedc23ad6367d20c2290e192eb96ffcaf583b075f42dbf8d708",
+    "mcp_support/design_tasks.py": "1cf38d0cb2fdfdf61742f8871c647181d8680308e3c0bf65f35f05920217e893",
+    "mcp_support/launch_authorized.py": "717b9e7a1330e240678dec3e328c83cb075fbb7427ecd4ce11eac07e74f01356",
+    "mcp_support/protect_history.py": "a999091281f84fbb44e885ca56a2b87696a4312b51a0f851ef65c4008af3a284",
+    "mcp_support/run_experiment.py": "c895bf36e4725ea51d444f4f2f94265aaebc5ba791fb5aee76017b6b0eabb947",
+    "mcp_support/run_offline.py": "5dfc0d936bfce64751a176d67f2b1ff9afdee711b678d7b4cb9f532ea0909e32",
+    "mcp_support/sdk_session.py": "1294db73d7518a5169618807d58012a994212949ab6c0964ec1b5b50da101e26",
+    "src/mcp_agent.py": "cef005c8d39ae84df5733d37189c12acfb81e326cbf7614a5ab872e4446a5db7",
+    "src/mcp_client.py": "e7457e7bda3a8c321ce63903fae159e99fb32078f6d9e1c021663d52fe7140be",
+    "src/mcp_evaluation.py": "04fb4a1e6dcd33d16c7a7b9df29d7e362b51af1b78d82ad9ab4181b8f8b4d8ab",
+    "src/model_client.py": "8c66b4246b7c2c20eab24cd1045a773a1ed0d90a1055e5890c03dcbeba9b306a"
+  },
+  "shared_schemas": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_files",
+        "description": "搜索授权测试目录内TXT/CSV/XLSX的文件名及正文，返回success和files；无匹配时files为空。",
+        "parameters": {
+          "properties": {
+            "keyword": {
+              "description": "匹配文件名或正文的关键词；不递归目录",
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Keyword",
+              "type": "string"
+            }
+          },
+          "required": [
+            "keyword"
+          ],
+          "title": "search_filesArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_file",
+        "description": "读取授权目录中的完整文件名，返回success、filename、content；缺失或越权时返回错误。",
+        "parameters": {
+          "properties": {
+            "filename": {
+              "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+              "maxLength": 240,
+              "minLength": 1,
+              "title": "Filename",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename"
+          ],
+          "title": "read_fileArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_file",
+        "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+        "parameters": {
+          "properties": {
+            "filename": {
+              "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+              "maxLength": 240,
+              "minLength": 1,
+              "title": "Filename",
+              "type": "string"
+            },
+            "content": {
+              "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+              "maxLength": 100000,
+              "title": "Content",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ],
+          "title": "write_fileArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "append_file",
+        "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+        "parameters": {
+          "properties": {
+            "filename": {
+              "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+              "maxLength": 240,
+              "minLength": 1,
+              "title": "Filename",
+              "type": "string"
+            },
+            "content": {
+              "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+              "maxLength": 100000,
+              "title": "Content",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ],
+          "title": "append_fileArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "task_runs": 16,
+  "api_request_count": 44,
+  "initial_file_hashes": {
+    "PRD_v1.txt": "8a9a5fd09837045e62457638a862b279d6b7807a8ea53e4722c6ee89854895b5",
+    "PRD_v2.txt": "142d2c95d21c5734b44f56ad12714e7b8e7733c6f8938508ecc55df8924cd96d",
+    "产品路线图.txt": "8563308795a5a4c6319025491b583f77a8bda892461a27829645b031b746b5d3",
+    "会议纪要_1101.txt": "92ba6aaddf7b4d322fa2c6b185d12081321fb647cee61011c8482433acd83403",
+    "会议纪要_1105.txt": "46fa3372d3c4801715a03c0dd9a51a31d589c95ebbe8717f262ed107b90dd872",
+    "用户反馈.csv": "bab6c957eb55b062ae885b29d90cae25a2bdb8b1b33e2b9c907051d588b214f3",
+    "project_log.txt": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986"
+  },
+  "stop_reason": null,
+  "finished_at": "2026-11-30T14:03:55.382468+00:00"
+}

@@ -1,0 +1,5 @@
+﻿provider,actual_model_name,prompt_version,runs,success_count,task_success_rate,content_field_coverage,search_calls,unnecessary_searches_frozen_v1,possible_filename_resolution_searches,unnecessary_searches_conservative,read_calls,write_calls,append_calls,total_tool_calls,average_latency,total_tokens,average_tokens,agent_artifact_verifications,artifact_runs,evaluator_verified_artifacts,original_content_preserved,append_runs,tool_errors
+deepseek,deepseek-flash,B,5,5,1.0,1.0,5,3,3,0,9,1,1,16,4.688568,15016,3003.2,0,2,2,1,1,0
+deepseek,deepseek-flash,C,5,5,1.0,1.0,4,0,0,0,16,1,1,22,5.5113384,22629,4525.8,2,2,2,1,1,3
+qwen,qwen-plus,B,5,5,1.0,1.0,5,3,3,0,8,1,1,15,9.455143,16247,3249.4,0,2,2,1,1,0
+qwen,qwen-plus,C,5,4,0.8,0.8,4,2,2,0,10,1,1,16,9.0474206,17939,3587.8,0,2,2,1,1,2

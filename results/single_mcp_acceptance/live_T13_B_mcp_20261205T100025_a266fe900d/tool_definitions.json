@@ -1,0 +1,383 @@
+{
+  "mcp_tools_list": [
+    {
+      "name": "search_files",
+      "title": null,
+      "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+      "inputSchema": {
+        "properties": {
+          "keyword": {
+            "description": "匹配文件名或正文的关键词；不递归目录",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Keyword",
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "title": "search_filesArguments",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": null,
+        "openWorldHint": false
+      },
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "read_file",
+      "title": null,
+      "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+      "inputSchema": {
+        "properties": {
+          "filename": {
+            "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename"
+        ],
+        "title": "read_fileArguments",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": null,
+        "openWorldHint": false
+      },
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "write_file",
+      "title": null,
+      "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+      "inputSchema": {
+        "properties": {
+          "filename": {
+            "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          },
+          "content": {
+            "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+            "maxLength": 100000,
+            "title": "Content",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename",
+          "content"
+        ],
+        "title": "write_fileArguments",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": null,
+        "openWorldHint": false
+      },
+      "meta": null,
+      "execution": null
+    },
+    {
+      "name": "append_file",
+      "title": null,
+      "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+      "inputSchema": {
+        "properties": {
+          "filename": {
+            "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          },
+          "content": {
+            "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+            "maxLength": 100000,
+            "title": "Content",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename",
+          "content"
+        ],
+        "title": "append_fileArguments",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": null,
+        "openWorldHint": false
+      },
+      "meta": null,
+      "execution": null
+    }
+  ],
+  "mapped": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_files",
+        "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+        "parameters": {
+          "properties": {
+            "keyword": {
+              "description": "匹配文件名或正文的关键词；不递归目录",
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Keyword",
+              "type": "string"
+            }
+          },
+          "required": [
+            "keyword"
+          ],
+          "title": "search_filesArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_file",
+        "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+        "parameters": {
+          "properties": {
+            "filename": {
+              "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+              "maxLength": 240,
+              "minLength": 1,
+              "title": "Filename",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename"
+          ],
+          "title": "read_fileArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_file",
+        "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+        "parameters": {
+          "properties": {
+            "filename": {
+              "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+              "maxLength": 240,
+              "minLength": 1,
+              "title": "Filename",
+              "type": "string"
+            },
+            "content": {
+              "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+              "maxLength": 100000,
+              "title": "Content",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ],
+          "title": "write_fileArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "append_file",
+        "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+        "parameters": {
+          "properties": {
+            "filename": {
+              "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+              "maxLength": 240,
+              "minLength": 1,
+              "title": "Filename",
+              "type": "string"
+            },
+            "content": {
+              "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+              "maxLength": 100000,
+              "title": "Content",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ],
+          "title": "append_fileArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "actually_sent": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_files",
+        "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+        "parameters": {
+          "properties": {
+            "keyword": {
+              "description": "匹配文件名或正文的关键词；不递归目录",
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Keyword",
+              "type": "string"
+            }
+          },
+          "required": [
+            "keyword"
+          ],
+          "title": "search_filesArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_file",
+        "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+        "parameters": {
+          "properties": {
+            "filename": {
+              "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+              "maxLength": 240,
+              "minLength": 1,
+              "title": "Filename",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename"
+          ],
+          "title": "read_fileArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "differences_from_prior_python": {
+    "search_files": {
+      "mcp_parameters": {
+        "properties": {
+          "keyword": {
+            "description": "匹配文件名或正文的关键词；不递归目录",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Keyword",
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "title": "search_filesArguments",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "python_parameters": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "搜索关键词"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "additionalProperties": false
+      },
+      "mcp_description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+      "python_description": "根据关键词搜索企业文件。"
+    },
+    "read_file": {
+      "mcp_parameters": {
+        "properties": {
+          "filename": {
+            "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename"
+        ],
+        "title": "read_fileArguments",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "python_parameters": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename"
+        ],
+        "additionalProperties": false
+      },
+      "mcp_description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+      "python_description": "读取指定文件内容。"
+    }
+  },
+  "transformation": "inputSchema to parameters without stripping constraints",
+  "selection": "T13 read-only; advertise search_files and read_file"
+}

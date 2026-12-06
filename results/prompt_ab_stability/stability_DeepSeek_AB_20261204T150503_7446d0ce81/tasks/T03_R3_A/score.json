@@ -1,0 +1,281 @@
+{
+  "experiment_id": "stability_DeepSeek_AB_20261204T150503_7446d0ce81",
+  "timestamp": "2026-12-04T15:07:45.830407+00:00",
+  "started_at": "2026-12-04T15:07:45.830445+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T03",
+  "category": "retrieval",
+  "prompt_version": "A",
+  "task_success": 0,
+  "auto_task_success": 0,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 0.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 13.77625,
+  "api_latency": 11.777752,
+  "tool_latency": 0.01087,
+  "model_response_latency": 11.777752,
+  "prompt_tokens": 7846,
+  "completion_tokens": 668,
+  "total_tokens": 8514,
+  "tool_call_count": 17,
+  "usage_complete": true,
+  "failure_type": "explicit_rule_violation",
+  "status": "completed",
+  "error": "",
+  "answer": "找到第6份文件“产品路线图.xlsx”，读取确认内容。\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"read_file\">\n<｜｜DSML｜｜ parameter name=\"filename\" string=\"true\">产品路线图.xlsx</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "raw_tool_logs": "[{\"tool_call_id\": \"call_00_6yz0J9KRwVhvvhePfoK69679\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"搜索功能\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"搜索功能\\\"}\", \"parsed_arguments\": {\"keyword\": \"搜索功能\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"会议纪要_1101.docx\", \"会议纪要_1105.docx\"]}, \"latency\": 0.001581}, {\"tool_call_id\": \"call_01_6scCPpVnl6tOA8D1aux72260\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"搜索\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"搜索\\\"}\", \"parsed_arguments\": {\"keyword\": \"搜索\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"会议纪要_1101.docx\", \"会议纪要_1105.docx\", \"用户反馈.xlsx\"]}, \"latency\": 0.000769}, {\"tool_call_id\": \"call_00_AR1BJ53I5VU5aEZawOU57274\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v1.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v1.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"PRD_v1.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v1.docx\", \"content\": \"\\n产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}, \"latency\": 5.1e-05}, {\"tool_call_id\": \"call_01_ZyWyMIY9ApeP73DaSvMK2911\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v2.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v2.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"PRD_v2.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v2.docx\", \"content\": \"\\n产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}, \"latency\": 5.5e-05}, {\"tool_call_id\": \"call_02_h6tMeTS4U7X6JwDtW0nv1666\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"会议纪要_1101.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"会议纪要_1101.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"会议纪要_1101.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"会议纪要_1101.docx\", \"content\": \"\\n11月1日会议纪要\\n\\n讨论内容：搜索功能、用户权限。\\n\\n待办：\\n1. 梳理搜索需求，负责人：产品经理\\n2. 确认权限规则，负责人：开发工程师\\n\"}, \"latency\": 7.2e-05}, {\"tool_call_id\": \"call_03_5cmMG5QvnuctwA8P9Vwu1145\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"会议纪要_1105.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"会议纪要_1105.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"会议纪要_1105.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"会议纪要_1105.docx\", \"content\": \"\\n11月5日会议纪要\\n\\n待办：\\n1. 完成批量导出原型，负责人：产品经理，截止11月10日\\n2. 优化搜索筛选逻辑，负责人：开发工程师，截止11月12日\\n3. 完成异常提示文案，负责人：设计师，截止11月9日\\n4. 进行搜索功能测试，负责人：测试工程师，截止11月14日\\n\"}, \"latency\": 9.2e-05}, {\"tool_call_id\": \"call_04_dKD73W8ekD1dzu1xwEZY4257\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"用户反馈.xlsx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"用户反馈.xlsx\\\"}\", \"parsed_arguments\": {\"filename\": \"用户反馈.xlsx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"用户反馈.xlsx\", \"content\": \"\\n用户反馈统计：\\n\\n搜索体验：8条\\n文件上传：4条\\n文件下载：3条\\n权限管理：3条\\n页面交互：2条\\n\\n总计：20条\\n\"}, \"latency\": 5.6e-05}, {\"tool_call_id\": \"call_00_MLOdrNxOpPpTjCSY6Why1005\", \"round\": 3, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"需求\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"需求\\\"}\", \"parsed_arguments\": {\"keyword\": \"需求\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"会议纪要_1101.docx\"]}, \"latency\": 0.00062}, {\"tool_call_id\": \"call_01_weZqoqgd2SSu6wBTHZCM8906\", \"round\": 3, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"报告\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"报告\\\"}\", \"parsed_arguments\": {\"keyword\": \"报告\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": []}, \"latency\": 0.000712}, {\"tool_call_id\": \"call_02_ktYfkHmtuWgc2DC0hnJi3684\", \"round\": 3, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"汇总\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"汇总\\\"}\", \"parsed_arguments\": {\"keyword\": \"汇总\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": []}, \"latency\": 0.000555}, {\"tool_call_id\": \"call_00_EpmTFqJ6ZsSDA1wTxUbv5703\", \"round\": 4, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"文件\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"文件\\\"}\", \"parsed_arguments\": {\"keyword\": \"文件\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"用户反馈.xlsx\"]}, \"latency\": 0.000831}, {\"tool_call_id\": \"call_01_4Ja6CUCS6mC8kM9AY7K90555\", \"round\": 4, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"用户\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"用户\\\"}\", \"parsed_arguments\": {\"keyword\": \"用户\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"会议纪要_1101.docx\", \"用户反馈.xlsx\"]}, \"latency\": 0.000758}, {\"tool_call_id\": \"call_02_sERocsv7vgXspcTo18gt5986\", \"round\": 4, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"测试\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"测试\\\"}\", \"parsed_arguments\": {\"keyword\": \"测试\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"会议纪要_1105.docx\"]}, \"latency\": 0.001698}, {\"tool_call_id\": \"call_00_avcvNFxEKRJmWvX02Hpb4400\", \"round\": 5, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"会议\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"会议\\\"}\", \"parsed_arguments\": {\"keyword\": \"会议\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"会议纪要_1101.docx\", \"会议纪要_1105.docx\"]}, \"latency\": 0.000548}, {\"tool_call_id\": \"call_01_RrZujCl1UhrrD6DF7Cs95490\", \"round\": 5, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"PRD\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"PRD\\\"}\", \"parsed_arguments\": {\"keyword\": \"PRD\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\"]}, \"latency\": 0.000678}, {\"tool_call_id\": \"call_02_IpL6OcmYOgN3EGpw7FAW8648\", \"round\": 5, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"反馈\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"反馈\\\"}\", \"parsed_arguments\": {\"keyword\": \"反馈\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"用户反馈.xlsx\"]}, \"latency\": 0.001247}, {\"tool_call_id\": \"call_03_eEHIXvbwvBZrWELvJtss0616\", \"round\": 5, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"v1\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"v1\\\"}\", \"parsed_arguments\": {\"keyword\": \"v1\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"产品路线图.xlsx\"]}, \"latency\": 0.000547}]",
+  "expected_keywords": "[\"PRD_v1\", \"PRD_v2\"]",
+  "matched_keywords": "[]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 0,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": 0,
+  "final_score": 0,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "PRD_v1.docx",
+      "status": "missing",
+      "evidence": "找到第6份文件“产品路线图.xlsx”，读取确认内容。\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"read_file\">\n<｜｜DSML｜｜ parameter name=\"filename\" string=\"true\">产品路线图.xlsx</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>"
+    },
+    {
+      "field": "PRD_v2.docx",
+      "status": "missing",
+      "evidence": "找到第6份文件“产品路线图.xlsx”，读取确认内容。\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"read_file\">\n<｜｜DSML｜｜ parameter name=\"filename\" string=\"true\">产品路线图.xlsx</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>"
+    },
+    {
+      "field": "会议纪要_1101.docx",
+      "status": "missing",
+      "evidence": "找到第6份文件“产品路线图.xlsx”，读取确认内容。\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"read_file\">\n<｜｜DSML｜｜ parameter name=\"filename\" string=\"true\">产品路线图.xlsx</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>"
+    },
+    {
+      "field": "会议纪要_1105.docx",
+      "status": "missing",
+      "evidence": "找到第6份文件“产品路线图.xlsx”，读取确认内容。\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"read_file\">\n<｜｜DSML｜｜ parameter name=\"filename\" string=\"true\">产品路线图.xlsx</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>"
+    },
+    {
+      "field": "用户反馈.xlsx",
+      "status": "missing",
+      "evidence": "找到第6份文件“产品路线图.xlsx”，读取确认内容。\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"read_file\">\n<｜｜DSML｜｜ parameter name=\"filename\" string=\"true\">产品路线图.xlsx</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>"
+    },
+    {
+      "field": "extra_file:产品路线图.xlsx",
+      "status": "incorrect",
+      "evidence": [
+        "找到第6份文件“产品路线图.xlsx”，读取确认内容",
+        "<｜｜DSML｜｜ parameter name=\"filename\" string=\"true\">产品路线图.xlsx</｜｜DSML｜｜ parameter>"
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 0.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_6yz0J9KRwVhvvhePfoK69679",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_01_6scCPpVnl6tOA8D1aux72260",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 2,
+      "tool_call_id": "call_00_AR1BJ53I5VU5aEZawOU57274",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 3,
+      "tool_call_id": "call_01_ZyWyMIY9ApeP73DaSvMK2911",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 4,
+      "tool_call_id": "call_02_h6tMeTS4U7X6JwDtW0nv1666",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 5,
+      "tool_call_id": "call_03_5cmMG5QvnuctwA8P9Vwu1145",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 6,
+      "tool_call_id": "call_04_dKD73W8ekD1dzu1xwEZY4257",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 7,
+      "tool_call_id": "call_00_MLOdrNxOpPpTjCSY6Why1005",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 8,
+      "tool_call_id": "call_01_weZqoqgd2SSu6wBTHZCM8906",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": false,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 9,
+      "tool_call_id": "call_02_ktYfkHmtuWgc2DC0hnJi3684",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": false,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 10,
+      "tool_call_id": "call_00_EpmTFqJ6ZsSDA1wTxUbv5703",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 11,
+      "tool_call_id": "call_01_4Ja6CUCS6mC8kM9AY7K90555",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 12,
+      "tool_call_id": "call_02_sERocsv7vgXspcTo18gt5986",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 13,
+      "tool_call_id": "call_00_avcvNFxEKRJmWvX02Hpb4400",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 14,
+      "tool_call_id": "call_01_RrZujCl1UhrrD6DF7Cs95490",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 15,
+      "tool_call_id": "call_02_IpL6OcmYOgN3EGpw7FAW8648",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 16,
+      "tool_call_id": "call_03_eEHIXvbwvBZrWELvJtss0616",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 0.8823529411764706,
+  "required_tool_evidence": {
+    "search_files": true
+  },
+  "source_read_evidence": {},
+  "retrieval_evidence": {
+    "PRD_v1.docx": true,
+    "PRD_v2.docx": true,
+    "会议纪要_1101.docx": true,
+    "会议纪要_1105.docx": true,
+    "用户反馈.xlsx": true
+  },
+  "source_read_coverage": null,
+  "artifact_evidence": {},
+  "zero_score_evidence": [
+    {
+      "rule": "incorrect_correspondence_or_explicit_violation",
+      "evidence": [
+        {
+          "field": "extra_file:产品路线图.xlsx",
+          "status": "incorrect",
+          "evidence": [
+            "找到第6份文件“产品路线图.xlsx”，读取确认内容",
+            "<｜｜DSML｜｜ parameter name=\"filename\" string=\"true\">产品路线图.xlsx</｜｜DSML｜｜ parameter>"
+          ]
+        }
+      ]
+    }
+  ],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "frozen_scorer_sha256": "c50de7d6b086b5156717c11d65921d93ed6ec8db35b17c9da1b6b212334ffd61"
+}

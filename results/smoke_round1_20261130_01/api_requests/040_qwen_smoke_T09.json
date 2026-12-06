@@ -1,0 +1,385 @@
+{
+  "timestamp": "2026-11-30T09:56:05.010513+00:00",
+  "provider": "qwen",
+  "phase": "smoke",
+  "case_id": "T09",
+  "messages": [
+    {
+      "role": "system",
+      "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+    },
+    {
+      "role": "user",
+      "content": "对比PRD_v1和PRD_v2，找出新增需求。"
+    },
+    {
+      "content": "我需要先搜索PRD_v1和PRD_v2这两个文件，然后读取它们的内容进行对比分析。\n\n",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_7ea2bd36610f4019903c0c",
+          "function": {
+            "arguments": "{\"keyword\": \"PRD_v1\"}",
+            "name": "search_files"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7ea2bd36610f4019903c0c",
+      "content": "{\"success\": true, \"files\": [\"PRD_v1.docx\"]}"
+    },
+    {
+      "content": "",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_ad6a236b32ca4cbc9806cd",
+          "function": {
+            "arguments": "{\"keyword\": \"PRD_v2\"}",
+            "name": "search_files"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ad6a236b32ca4cbc9806cd",
+      "content": "{\"success\": true, \"files\": [\"PRD_v2.docx\"]}"
+    },
+    {
+      "content": "",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_4e255e9227784622ba70ea",
+          "function": {
+            "arguments": "{\"filename\": \"PRD_v1.docx\"}",
+            "name": "read_file"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4e255e9227784622ba70ea",
+      "content": "{\"success\": true, \"filename\": \"PRD_v1.docx\", \"content\": \"\\n产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_files",
+        "description": "根据关键词搜索企业文件。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string",
+              "description": "搜索关键词"
+            }
+          },
+          "required": [
+            "keyword"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_file",
+        "description": "读取指定文件内容。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_file",
+        "description": "在模拟目录创建新TXT、CSV或真正的XLSX文件，不允许覆盖。filename只能是文件名。生成XLSX时content必须为CSV或制表符分隔文本，首行建议为列名。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "append_file",
+        "description": "向模拟目录内已有的TXT或CSV文件追加文本，保留原内容。filename只能是文件名，文件不存在时报错，不支持追加XLSX。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ]
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "status": "completed",
+  "response": {
+    "message": {
+      "content": "",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_8b0b6709341d4ef8b71690",
+          "function": {
+            "arguments": "{\"filename\": \"PRD_v2.docx\"}",
+            "name": "read_file"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    "usage": {
+      "prompt_tokens": 817,
+      "completion_tokens": 24,
+      "total_tokens": 841
+    },
+    "model_name": "qwen-plus",
+    "latency": 0.883893,
+    "finish_reason": "tool_calls"
+  },
+  "sdk_response": {
+    "id": "chatcmpl-916ab9a6-2ace-9c7b-8187-754a57c3457c",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_8b0b6709341d4ef8b71690",
+              "function": {
+                "arguments": "{\"filename\": \"PRD_v2.docx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1796032565,
+    "model": "qwen-plus",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 817,
+      "total_tokens": 841,
+      "prompt_tokens_details": {
+        "cached_tokens": 448
+      }
+    }
+  },
+  "actual_model_name": "qwen-plus",
+  "elapsed": 0.8839837000123225,
+  "request_parameters": {
+    "model": "qwen-plus",
+    "messages": [
+      {
+        "role": "system",
+        "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+      },
+      {
+        "role": "user",
+        "content": "对比PRD_v1和PRD_v2，找出新增需求。"
+      },
+      {
+        "content": "我需要先搜索PRD_v1和PRD_v2这两个文件，然后读取它们的内容进行对比分析。\n\n",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_7ea2bd36610f4019903c0c",
+            "function": {
+              "arguments": "{\"keyword\": \"PRD_v1\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_7ea2bd36610f4019903c0c",
+        "content": "{\"success\": true, \"files\": [\"PRD_v1.docx\"]}"
+      },
+      {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_ad6a236b32ca4cbc9806cd",
+            "function": {
+              "arguments": "{\"keyword\": \"PRD_v2\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_ad6a236b32ca4cbc9806cd",
+        "content": "{\"success\": true, \"files\": [\"PRD_v2.docx\"]}"
+      },
+      {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_4e255e9227784622ba70ea",
+            "function": {
+              "arguments": "{\"filename\": \"PRD_v1.docx\"}",
+              "name": "read_file"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_4e255e9227784622ba70ea",
+        "content": "{\"success\": true, \"filename\": \"PRD_v1.docx\", \"content\": \"\\n产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}"
+      }
+    ],
+    "max_tokens": 2000,
+    "temperature": 0.1,
+    "extra_body": {
+      "enable_thinking": false
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_files",
+          "description": "根据关键词搜索企业文件。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "keyword": {
+                "type": "string",
+                "description": "搜索关键词"
+              }
+            },
+            "required": [
+              "keyword"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "description": "读取指定文件内容。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "write_file",
+          "description": "在模拟目录创建新TXT、CSV或真正的XLSX文件，不允许覆盖。filename只能是文件名。生成XLSX时content必须为CSV或制表符分隔文本，首行建议为列名。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename",
+              "content"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "append_file",
+          "description": "向模拟目录内已有的TXT或CSV文件追加文本，保留原内容。filename只能是文件名，文件不存在时报错，不支持追加XLSX。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename",
+              "content"
+            ]
+          }
+        }
+      }
+    ],
+    "tool_choice": "auto"
+  }
+}

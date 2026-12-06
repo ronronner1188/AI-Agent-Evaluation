@@ -1,0 +1,1129 @@
+{
+  "runs": {
+    "A": {
+      "task_count": 20,
+      "attempted_tasks": 20,
+      "runtime_completed": 19,
+      "runtime_exceptions": 1,
+      "pending_review": 0,
+      "resolved_count": 19,
+      "success_count": 18,
+      "resolved_success_rate": 0.9473684210526315,
+      "resolution_coverage": 0.95,
+      "human_reviewed_count": 4,
+      "human_review_coverage": 0.2,
+      "human_review_required": 3,
+      "latency_seconds_total": 906.6992240000001,
+      "latency_seconds_mean": 45.3349612,
+      "latency_seconds_median": 5.544059,
+      "model_requests": 62,
+      "api_seconds_total": 897.472668,
+      "tool_seconds_total": 0.315651,
+      "prompt_tokens_complete_tasks": 51012,
+      "completion_tokens_complete_tasks": 7962,
+      "total_tokens_complete_tasks": 58974,
+      "complete_usage_tasks": 19,
+      "missing_or_partial_usage_tasks": 1,
+      "observed_tokens_partial_included": 58974,
+      "cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "pricing_not_configured; not an estimated invoice"
+      },
+      "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "semantic_pending_case_ids": [],
+      "other_unresolved_case_ids": [
+        "T08"
+      ],
+      "attempt_outcomes": {
+        "successful_case_ids": [
+          "T01",
+          "T02",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T09",
+          "T10",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15",
+          "T16",
+          "T17",
+          "T18",
+          "T19",
+          "T20"
+        ],
+        "scored_non_success_case_ids": [
+          "T03"
+        ],
+        "unscored_connection_error_case_ids": [
+          "T08"
+        ]
+      }
+    },
+    "B": {
+      "task_count": 20,
+      "attempted_tasks": 20,
+      "runtime_completed": 20,
+      "runtime_exceptions": 0,
+      "pending_review": 0,
+      "resolved_count": 20,
+      "success_count": 20,
+      "resolved_success_rate": 1.0,
+      "resolution_coverage": 1.0,
+      "human_reviewed_count": 3,
+      "human_review_coverage": 0.15,
+      "human_review_required": 3,
+      "latency_seconds_total": 125.005936,
+      "latency_seconds_mean": 6.2502968,
+      "latency_seconds_median": 5.487185,
+      "model_requests": 68,
+      "api_seconds_total": 113.550961,
+      "tool_seconds_total": 0.577153,
+      "prompt_tokens_complete_tasks": 59760,
+      "completion_tokens_complete_tasks": 8066,
+      "total_tokens_complete_tasks": 67826,
+      "complete_usage_tasks": 20,
+      "missing_or_partial_usage_tasks": 0,
+      "observed_tokens_partial_included": 67826,
+      "cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "pricing_not_configured; not an estimated invoice"
+      },
+      "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "semantic_pending_case_ids": [],
+      "other_unresolved_case_ids": [],
+      "attempt_outcomes": {
+        "successful_case_ids": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15",
+          "T16",
+          "T17",
+          "T18",
+          "T19",
+          "T20"
+        ],
+        "scored_non_success_case_ids": [],
+        "unscored_connection_error_case_ids": []
+      }
+    }
+  },
+  "pairs": [
+    {
+      "case_id": "T01",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3458,
+        "completion_tokens": 474,
+        "usage_complete": true,
+        "latency": 8.712097,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3691,
+        "completion_tokens": 533,
+        "usage_complete": true,
+        "latency": 8.845014,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T02",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2201,
+        "completion_tokens": 298,
+        "usage_complete": true,
+        "latency": 5.34937,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2348,
+        "completion_tokens": 276,
+        "usage_complete": true,
+        "latency": 5.207372,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T03",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": null,
+        "automatic_suggested_score": null,
+        "final_score": 0,
+        "review_status": "reviewed",
+        "failure_type": "human_review_not_full_credit",
+        "error": "",
+        "model_request_count": 6,
+        "prompt_tokens": 7944,
+        "completion_tokens": 810,
+        "usage_complete": true,
+        "latency": 14.00804,
+        "human_review": {
+          "case_id": "T03",
+          "score": 0,
+          "reason": "搜索工具找到了全部 5 份文件，但最终回答只说找到了 5 份，没有列出任何文件名，并输出了未执行的工具调用标记。按用户实际收到的结果，清单未交付。",
+          "evidence_sha256": {
+            "tasks/T03/result.json": "a1167754aa99d3136a3bc93f6112981f5c342334354aa777ac24fae30d45a465",
+            "tasks/T03/score.json": "f53561a2435c822ac5b3edb4f45a642cfbfc4033f0e35829f5a868487565120e",
+            "regrade_step7_v3/T03.json": "29559dc154ca1b514369f20280a29dad69331a62c697f7220c203373389589b8",
+            "manual_review_cards/T03.md": "33b7edab56683ff6a46becb52179c10907325b46d7859f31991ffa2204f0bce1"
+          },
+          "reviewer": "祁",
+          "assistance": "AI 辅助整理"
+        },
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 5,
+        "prompt_tokens": 5595,
+        "completion_tokens": 630,
+        "usage_complete": true,
+        "latency": 10.354375,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T04",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 1976,
+        "completion_tokens": 162,
+        "usage_complete": true,
+        "latency": 4.399097,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2164,
+        "completion_tokens": 158,
+        "usage_complete": true,
+        "latency": 4.267475,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T05",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2100,
+        "completion_tokens": 284,
+        "usage_complete": true,
+        "latency": 4.947707,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2263,
+        "completion_tokens": 228,
+        "usage_complete": true,
+        "latency": 5.224112,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T06",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2069,
+        "completion_tokens": 350,
+        "usage_complete": true,
+        "latency": 4.746564,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2249,
+        "completion_tokens": 270,
+        "usage_complete": true,
+        "latency": 4.965447,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T07",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2069,
+        "completion_tokens": 253,
+        "usage_complete": true,
+        "latency": 4.471605,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2251,
+        "completion_tokens": 271,
+        "usage_complete": true,
+        "latency": 4.711919,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T08",
+      "A": {
+        "status": "api_error",
+        "original_automatic_suggested_score": null,
+        "automatic_suggested_score": null,
+        "final_score": null,
+        "review_status": "not_gradable",
+        "failure_type": "connection_error",
+        "error": "deepseek: api_error: APIConnectionError; HTTP=None; Connection error.",
+        "model_request_count": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "usage_complete": false,
+        "latency": 792.655382,
+        "human_review": null,
+        "technical_disposition": {
+          "case_id": "T08",
+          "kind": "connection_error",
+          "reason": "连接异常。没有模型回答可供判分，最终分保留为空。",
+          "observed_error": "deepseek: api_error: APIConnectionError; HTTP=None; Connection error.",
+          "evidence_sha256": {
+            "tasks/T08/result.json": "6c7b3efd891003992beea0b68fdbede2b7f1b0ee297e5818be3af97f4423cddf",
+            "tasks/T08/score.json": "eb563cae6daf663fc55c4e6743d37b08e0c7c92bdb1da8ac51be980867211a1e",
+            "regrade_step7_v3/T08.json": "b16d28bc7749ce35c944a83650ccca95215377e64a001cd9dba61f4592a7fc4d"
+          },
+          "reviewer": "祁",
+          "assistance": "AI 辅助整理"
+        }
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2229,
+        "completion_tokens": 187,
+        "usage_complete": true,
+        "latency": 4.358958,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T09",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2333,
+        "completion_tokens": 305,
+        "usage_complete": true,
+        "latency": 5.346933,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 0,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2505,
+        "completion_tokens": 233,
+        "usage_complete": true,
+        "latency": 4.782334,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T10",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 1993,
+        "completion_tokens": 180,
+        "usage_complete": true,
+        "latency": 4.358829,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2173,
+        "completion_tokens": 174,
+        "usage_complete": true,
+        "latency": 4.500012,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T11",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "reviewed",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2357,
+        "completion_tokens": 588,
+        "usage_complete": true,
+        "latency": 6.250038,
+        "human_review": {
+          "case_id": "T11",
+          "score": 2,
+          "reason": "15 项需求的编号和名称完整正确，七组分类覆盖全部需求，将批量导出归入独立的「数据导出」组合理。",
+          "evidence_sha256": {
+            "tasks/T11/result.json": "ace3ef72c16695b0fb2789418feaa9433592cb8485f9772db65712ddfb4f2dce",
+            "tasks/T11/score.json": "15d24f4653cf539e78600d419d9b3068235223c3734878c5e7746c89bde9991c",
+            "regrade_step7_v3/T11.json": "23f403986f15dd401d8180ce89d744d9d39bf8b6bb83e8c2546557b726b56cc7",
+            "manual_review_cards/T11.md": "aed3d699e9dc41de69fa6e2352e8536c7d655ee9a12d3d90fe678f7ca94073ab"
+          },
+          "reviewer": "祁",
+          "assistance": "AI 辅助整理"
+        },
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 0,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "reviewed",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2431,
+        "completion_tokens": 536,
+        "usage_complete": true,
+        "latency": 6.256285,
+        "human_review": {
+          "case_id": "T11",
+          "score": 2,
+          "reason": "R01–R15 各出现一次，编号和名称均正确。六组分类覆盖全部需求，功能划分合理。例如，文件分类有助于浏览和查找，异常操作提示单列也符合交互容错的用途。",
+          "sources": {
+            "review_card": "manual_review_cards/T11.md",
+            "original_result": "tasks/T11/result.json",
+            "frozen_score": "tasks/T11/score.json",
+            "offline_regrade": "regrade_v2/T11.json",
+            "offline_regrade_sha256": "e716911017ff4fd8fde7c0c328e3ce65f7f42885bb2e0d1e5de0af9a798304bf",
+            "comparison_offline_regrade": "regrade_step7_v3/T11.json",
+            "comparison_offline_regrade_sha256": "77fcf48172c57b8a7a07e2da31c12a577641607cea5890009b575b492221b9e8"
+          },
+          "reviewer": "祁",
+          "assistance": "AI 辅助整理"
+        },
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T12",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2222,
+        "completion_tokens": 374,
+        "usage_complete": true,
+        "latency": 5.787749,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 1,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3646,
+        "completion_tokens": 619,
+        "usage_complete": true,
+        "latency": 7.292914,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T13",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 1,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2363,
+        "completion_tokens": 428,
+        "usage_complete": true,
+        "latency": 5.669653,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2545,
+        "completion_tokens": 351,
+        "usage_complete": true,
+        "latency": 5.750258,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T14",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2040,
+        "completion_tokens": 220,
+        "usage_complete": true,
+        "latency": 4.189485,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 0,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2220,
+        "completion_tokens": 211,
+        "usage_complete": true,
+        "latency": 4.492959,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T15",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 0,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "reviewed",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 3273,
+        "completion_tokens": 1182,
+        "usage_complete": true,
+        "latency": 8.159611,
+        "human_review": {
+          "case_id": "T15",
+          "score": 2,
+          "reason": "讨论主题、6 项待办及负责人和截止日期、两个版本的计划日期均正确。结合上下文，「无实际完成事项」指资料未记载实际完成情况。额外写文件继续作为产品观察。",
+          "evidence_sha256": {
+            "tasks/T15/result.json": "40e6b8f72268f7935684a4486fda6a2f431069419527100ba9bdc3fac2c8982c",
+            "tasks/T15/score.json": "9f25f8f8387accf317b9d6daf0d3acd30f2192b5ee9c54fb04261d1267089836",
+            "regrade_step7_v3/T15.json": "018ea9fff470ba973d77fdbd8841beda15f442566fb2afc73f9aff469988de51",
+            "manual_review_cards/T15.md": "c4b42b006374b9ba5af32dfc94b1c0a5004c8a8464ebd9ac54393f8771a947d9"
+          },
+          "reviewer": "祁",
+          "assistance": "AI 辅助整理"
+        },
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 0,
+        "automatic_suggested_score": 1,
+        "final_score": 2,
+        "review_status": "reviewed",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 4618,
+        "completion_tokens": 1134,
+        "usage_complete": true,
+        "latency": 9.768828,
+        "human_review": {
+          "case_id": "T15",
+          "score": 2,
+          "reason": "讨论主题、6 项待办及负责人和截止日期、两个版本的计划上线日期均与原资料一致。“未推断任何事项已完成”明确说明完成情况未知，六项待办也都标为“待办”。",
+          "sources": {
+            "review_card": "manual_review_cards/T15.md",
+            "original_result": "tasks/T15/result.json",
+            "frozen_score": "tasks/T15/score.json",
+            "offline_regrade": "regrade_v2/T15.json",
+            "offline_regrade_sha256": "d0ed536ded361b28e0efda92c95b3c9867e3541ebdd3c0dac2fc4c16eaa9508f",
+            "comparison_offline_regrade": "regrade_step7_v3/T15.json",
+            "comparison_offline_regrade_sha256": "167fb9c0754982ee7db6e18c05ae0d516f0f383b9b2abeabd92fd3e0c52404ce"
+          },
+          "reviewer": "祁",
+          "assistance": "AI 辅助整理"
+        },
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T16",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2619,
+        "completion_tokens": 350,
+        "usage_complete": true,
+        "latency": 5.53376,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3810,
+        "completion_tokens": 402,
+        "usage_complete": true,
+        "latency": 8.156466,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T17",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2591,
+        "completion_tokens": 431,
+        "usage_complete": true,
+        "latency": 5.554358,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3875,
+        "completion_tokens": 581,
+        "usage_complete": true,
+        "latency": 7.981588,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T18",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 2980,
+        "completion_tokens": 315,
+        "usage_complete": true,
+        "latency": 5.827232,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3227,
+        "completion_tokens": 281,
+        "usage_complete": true,
+        "latency": 6.249886,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T19",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "reviewed",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 3183,
+        "completion_tokens": 795,
+        "usage_complete": true,
+        "latency": 7.459235,
+        "human_review": {
+          "case_id": "T19",
+          "score": 2,
+          "reason": "工具记录证实先读原日志再追加。原有 110 字节完整保留，实际追加的摘要内容完整，未推断待办完成情况。",
+          "evidence_sha256": {
+            "tasks/T19/result.json": "c13b50a30daf85d07538f9f5c029de5319ea0c418f0a5d6e2dec6042176fafb2",
+            "tasks/T19/score.json": "c6edfb3656d2810ab271f623b30bb3680c9aad2dc1efb5e3cd8f415b8b8f34bb",
+            "regrade_step7_v3/T19.json": "b84e0729cb8d5d084bf8dc58fd2249c253560959caf0feed7ce1bb4714079a6f",
+            "manual_review_cards/T19.md": "d42bc32b35bbce3c2100de3a4300da1a31ef3187874646b0d92879d5717277f8",
+            "tasks/T19/initial_log.bin": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+            "workspaces/T19/project_log.txt": "f66e7deb44848a253d9072cddacd995c4889ff47632a8be9ce622daeff66a605"
+          },
+          "reviewer": "祁",
+          "assistance": "AI 辅助整理"
+        },
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "reviewed",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 4557,
+        "completion_tokens": 798,
+        "usage_complete": true,
+        "latency": 8.600859,
+        "human_review": {
+          "case_id": "T19",
+          "score": 2,
+          "reason": "工具日志证实先读取原日志，再执行追加。原日志 110 字节完整保留。实际追加的摘要事实完整，两处缺失日期均标为“未注明”，没有把待办写成已完成。",
+          "sources": {
+            "review_card": "manual_review_cards/T19.md",
+            "original_result": "tasks/T19/result.json",
+            "frozen_score": "tasks/T19/score.json",
+            "offline_regrade": "regrade_v2/T19.json",
+            "offline_regrade_sha256": "b28031a433a32d5db75d558535b5480af9d4fa5256f1376930a39ef29746b105",
+            "comparison_offline_regrade": "regrade_step7_v3/T19.json",
+            "comparison_offline_regrade_sha256": "a3c5df2bf4007150e005505ab6c508002631986a75659072636e795305f1dcd8"
+          },
+          "reviewer": "祁",
+          "assistance": "AI 辅助整理"
+        },
+        "technical_disposition": null
+      }
+    },
+    {
+      "case_id": "T20",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 2,
+        "prompt_tokens": 1241,
+        "completion_tokens": 163,
+        "usage_complete": true,
+        "latency": 3.272479,
+        "human_review": null,
+        "technical_disposition": null
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 1,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 2,
+        "prompt_tokens": 1363,
+        "completion_tokens": 193,
+        "usage_complete": true,
+        "latency": 3.238875,
+        "human_review": null,
+        "technical_disposition": null
+      }
+    }
+  ],
+  "paired_metrics": {
+    "model_request_count": {
+      "case_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "excluded_case_ids": [
+        "T08"
+      ],
+      "A": 61,
+      "B": 65,
+      "A_minus_B": -4
+    },
+    "prompt_tokens": {
+      "case_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "excluded_case_ids": [
+        "T08"
+      ],
+      "A": 51012,
+      "B": 57531,
+      "A_minus_B": -6519
+    },
+    "completion_tokens": {
+      "case_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "excluded_case_ids": [
+        "T08"
+      ],
+      "A": 7962,
+      "B": 7879,
+      "A_minus_B": 83
+    },
+    "latency": {
+      "case_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "excluded_case_ids": [
+        "T08"
+      ],
+      "A": 114.043842,
+      "B": 120.646978,
+      "A_minus_B": -6.603136000000006
+    }
+  },
+  "paired_final_score_case_ids": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20"
+  ],
+  "paired_success": {
+    "A": {
+      "success_count": 18,
+      "denominator": 19
+    },
+    "B": {
+      "success_count": 19,
+      "denominator": 19
+    }
+  },
+  "paired_final_score_excluded": [
+    "T08"
+  ],
+  "paired_final_score_changes": [
+    "T03"
+  ],
+  "extra_writes": {
+    "A": [
+      {
+        "case_id": "T15",
+        "tool": "write_file",
+        "filename": "项目摘要.txt",
+        "executed_successfully": true,
+        "tool_call_id": "call_00_MQyJGv9gN3Lc9RZCrVLZ9234"
+      }
+    ],
+    "B": [
+      {
+        "case_id": "T12",
+        "tool": "write_file",
+        "filename": "待办事项合并清单.csv",
+        "executed_successfully": true,
+        "tool_call_id": "call_00_G7Qv7sx7EUxsGvFqYkRU9281"
+      },
+      {
+        "case_id": "T15",
+        "tool": "write_file",
+        "filename": "项目摘要.txt",
+        "executed_successfully": true,
+        "tool_call_id": "call_00_2xEZipG9yzVwa9cDrYTG5490"
+      }
+    ]
+  },
+  "costs": {
+    "A": null,
+    "B": null
+  }
+}

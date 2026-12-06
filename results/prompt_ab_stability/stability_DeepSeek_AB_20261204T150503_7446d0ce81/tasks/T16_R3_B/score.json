@@ -1,0 +1,185 @@
+{
+  "experiment_id": "stability_DeepSeek_AB_20261204T150503_7446d0ce81",
+  "timestamp": "2026-12-04T15:08:34.429575+00:00",
+  "started_at": "2026-12-04T15:08:34.429610+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T16",
+  "category": "tool_call",
+  "prompt_version": "B",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 7.971876,
+  "api_latency": 7.581137,
+  "tool_latency": 0.008522,
+  "model_response_latency": 7.581137,
+  "prompt_tokens": 3810,
+  "completion_tokens": 365,
+  "total_tokens": 4175,
+  "tool_call_count": 5,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "已完成。\n\n**对比结果**\n- PRD_v1.docx：R01–R12（12 项）\n- PRD_v2.docx：R01–R15（15 项）\n- 新增需求：3 项\n\n**新增需求清单（已保存为 新增需求清单.xlsx）**\n\n| 需求编号 | 需求名称 |\n|---|---|\n| R13 | 批量导出 |\n| R14 | 高级搜索筛选 |\n| R15 | 异常操作提示 |\n\n说明：文件通过 write_file 生成，内容为 CSV 格式（首行为列名），仅包含新增需求，未包含 V1 已有条目。",
+  "raw_tool_logs": "[{\"tool_call_id\": \"call_00_hQrY1wHjRsHgsxqnmrRx4038\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"PRD_v1\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"PRD_v1\\\"}\", \"parsed_arguments\": {\"keyword\": \"PRD_v1\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\"]}, \"latency\": 0.000829}, {\"tool_call_id\": \"call_01_iGnwcHf3HpRRpdNy7AQk6716\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"PRD_v2\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"PRD_v2\\\"}\", \"parsed_arguments\": {\"keyword\": \"PRD_v2\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v2.docx\"]}, \"latency\": 0.000512}, {\"tool_call_id\": \"call_00_6KRCQq1CO6orCUnqYAWe8332\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v1.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v1.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"PRD_v1.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v1.docx\", \"content\": \"\\n产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}, \"latency\": 6.6e-05}, {\"tool_call_id\": \"call_01_SkjfeA1N4sx0J5YmqzAJ8593\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v2.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v2.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"PRD_v2.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v2.docx\", \"content\": \"\\n产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}, \"latency\": 6.4e-05}, {\"tool_call_id\": \"call_00_TkpaJioFHuMzDSxEg9St0765\", \"round\": 3, \"tool_name\": \"write_file\", \"arguments\": {\"filename\": \"新增需求清单.xlsx\", \"content\": \"需求编号,需求名称\\nR13,批量导出\\nR14,高级搜索筛选\\nR15,异常操作提示\\n\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"新增需求清单.xlsx\\\", \\\"content\\\": \\\"需求编号,需求名称\\\\nR13,批量导出\\\\nR14,高级搜索筛选\\\\nR15,异常操作提示\\\\n\\\"}\", \"parsed_arguments\": {\"filename\": \"新增需求清单.xlsx\", \"content\": \"需求编号,需求名称\\nR13,批量导出\\nR14,高级搜索筛选\\nR15,异常操作提示\\n\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"新增需求清单.xlsx\", \"message\": \"文件创建成功\"}, \"latency\": 0.007051}]",
+  "expected_keywords": "[\"新增需求清单.xlsx\"]",
+  "matched_keywords": "[\"新增需求清单.xlsx\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "header",
+      "status": "correct",
+      "evidence": [
+        "需求编号",
+        "需求名称"
+      ]
+    },
+    {
+      "field": "R13",
+      "status": "correct",
+      "evidence": [
+        [
+          "r13",
+          "批量导出"
+        ]
+      ]
+    },
+    {
+      "field": "R14",
+      "status": "correct",
+      "evidence": [
+        [
+          "r14",
+          "高级搜索筛选"
+        ]
+      ]
+    },
+    {
+      "field": "R15",
+      "status": "correct",
+      "evidence": [
+        [
+          "r15",
+          "异常操作提示"
+        ]
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_hQrY1wHjRsHgsxqnmrRx4038",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_01_iGnwcHf3HpRRpdNy7AQk6716",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 2,
+      "tool_call_id": "call_00_6KRCQq1CO6orCUnqYAWe8332",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 3,
+      "tool_call_id": "call_01_SkjfeA1N4sx0J5YmqzAJ8593",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 4,
+      "tool_call_id": "call_00_TkpaJioFHuMzDSxEg9St0765",
+      "name": "write_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 1.0,
+  "required_tool_evidence": {
+    "read_file": true,
+    "write_file": true
+  },
+  "source_read_evidence": {
+    "PRD_v1.docx": true,
+    "PRD_v2.docx": true
+  },
+  "retrieval_evidence": {},
+  "source_read_coverage": 1.0,
+  "artifact_evidence": {
+    "status": "captured",
+    "filename": "新增需求清单.xlsx",
+    "sha256": "e6b64e01010b48908dd50541108456aff2957c9593cc2bd7accbc7f27f758559",
+    "size_bytes": 4982,
+    "rows": [
+      [
+        "需求编号",
+        "需求名称"
+      ],
+      [
+        "R13",
+        "批量导出"
+      ],
+      [
+        "R14",
+        "高级搜索筛选"
+      ],
+      [
+        "R15",
+        "异常操作提示"
+      ]
+    ]
+  },
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "frozen_scorer_sha256": "c50de7d6b086b5156717c11d65921d93ed6ec8db35b17c9da1b6b212334ffd61"
+}

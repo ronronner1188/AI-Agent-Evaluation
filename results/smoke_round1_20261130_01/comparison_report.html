@@ -1,0 +1,791 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeepSeek 与 Qwen 第一轮真实冒烟测评</title><style>body{font:16px/1.7 system-ui,sans-serif;max-width:1150px;margin:36px auto;padding:0 24px;color:#20252b}h1{font-size:26px}h2{font-size:21px;margin-top:32px}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ddd;padding:9px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f7;padding:14px;font:13px/1.6 monospace}small{color:#555}details{border-top:1px solid #ddd;padding:14px 0}img{max-width:100%;height:auto}a{color:#165b9b}</style><h1>DeepSeek 与 Qwen：第一轮真实冒烟测评</h1><p>实验 20261130T095513_37ead7991e · Prompt B · 2026-11-30 17:55–17:56（北京时间） · 每模型5条，每条1次。</p><p><strong>已完成10次任务执行并停止。没有执行其余15条任务，没有自动重试。</strong></p><h2>连接检查</h2><p>两个模型均通过普通文本、Function Calling、连续两轮工具调用、工具结果回传与最终回答检查。<a href="connection_report.json">真实连接报告</a> · <a href="run.log">运行日志</a> · <a href="all_records.csv">10条完整CSV</a> · <a href="all_records.json">10条完整JSON</a></p><h2>本轮观察</h2><ul><li><strong>deepseek-flash</strong>：自动初筛4/5；平均任务耗时5.800秒；业务Token合计19,283；工具调用24次，工具执行失败0次。连接探针另计1,162 Token。</li><li><strong>qwen-plus</strong>：自动初筛3/5；平均任务耗时6.631秒；业务Token合计13,833；工具调用13次，工具执行失败0次。连接探针另计1,440 Token。</li></ul><p>DeepSeek本轮平均耗时更短、业务Token总量更多。主要差异来自T16：DeepSeek检索并对比PRD后创建CSV，Qwen检索一次后要求补充清单内容。T19两者均要求补充摘要，未执行追加。不能把未完成任务消耗较少解释为更高效率。</p><p>共同完成的T01/T06/T09：deepseek 平均4.618秒、合计9,253 Token；qwen 平均8.266秒、合计10,544 Token。这仍只是3条任务的一次观测。</p><h2>10次任务记录</h2><p>通过/失败为既有自动初筛结果；不是语义准确率。工具成功率与任务成功率分开统计。</p><table><thead><tr><th>模型</th><th>任务</th><th>初筛</th><th>关键词覆盖</th><th>必需工具覆盖</th><th>工具次数</th><th>耗时(秒)</th><th>Token</th></tr></thead><tbody><tr><td>deepseek-flash</td><td>T01 文件检索</td><td>通过</td><td>100%</td><td>100%</td><td>7</td><td>5.844</td><td>4,119</td></tr><tr><td>deepseek-flash</td><td>T06 信息提取</td><td>通过</td><td>100%</td><td>100%</td><td>2</td><td>4.216</td><td>2,442</td></tr><tr><td>deepseek-flash</td><td>T09 多文件分析</td><td>通过</td><td>100%</td><td>100%</td><td>4</td><td>3.795</td><td>2,692</td></tr><tr><td>deepseek-flash</td><td>T16 文件创建</td><td>通过</td><td>100%</td><td>100%</td><td>9</td><td>11.001</td><td>7,703</td></tr><tr><td>deepseek-flash</td><td>T19 文件追加</td><td>未完成</td><td>0%</td><td>0%</td><td>2</td><td>4.144</td><td>2,327</td></tr><tr><td>qwen-plus</td><td>T01 文件检索</td><td>通过</td><td>100%</td><td>100%</td><td>4</td><td>12.616</td><td>4,514</td></tr><tr><td>qwen-plus</td><td>T06 信息提取</td><td>通过</td><td>100%</td><td>100%</td><td>2</td><td>6.799</td><td>2,228</td></tr><tr><td>qwen-plus</td><td>T09 多文件分析</td><td>通过</td><td>100%</td><td>100%</td><td>4</td><td>5.384</td><td>3,802</td></tr><tr><td>qwen-plus</td><td>T16 文件创建</td><td>未完成</td><td>0%</td><td>0%</td><td>1</td><td>3.502</td><td>1,264</td></tr><tr><td>qwen-plus</td><td>T19 文件追加</td><td>未完成</td><td>100%</td><td>0%</td><td>2</td><td>4.854</td><td>2,025</td></tr></tbody></table><h2>逐条证据、回答与工具记录</h2><details><summary>deepseek · T01 · 通过 · 正确定位PRD_v2。检索空结果不属于工具执行错误；比较搜索策略及调用次数见日志。</summary><p><strong>用户输入：</strong>帮我找到最新版本的产品需求文档。</p><p><a href="experiments/20261130T095513_37ead7991e/raw/deepseek_B_T01.json">原始任务日志</a></p><pre>已找到最新版本的产品需求文档。
+
+## 结论
+
+**最新版本：`PRD_v2.docx`（产品需求 V2.0）**
+
+## 依据
+
+| 文件 | 版本 | 需求条目数 |
+|---|---|---|
+| PRD_v1.docx | V1.0 | 12 条（R01–R12） |
+| **PRD_v2.docx** | **V2.0** | **15 条（R01–R15）** |
+
+V2.0 完整包含 V1.0 的全部 12 条需求，并新增 3 条：
+- R13 批量导出
+- R14 高级搜索筛选
+- R15 异常操作提示
+
+## 说明
+
+- 搜索&quot;产品需求文档&quot;&quot;需求文档&quot;均无结果，实际文件命名为 `PRD_v1/v2`，是通过关键词&quot;PRD&quot;定位到的。
+- 版本判断依据为文件内标注的版本号与需求条目覆盖关系，未发现 V3 及以上版本。
+- 如需确认 V2.0 是否为最终定稿，建议核对 `会议纪要_1105.docx` 或 `project_log.txt` 中的评审记录——需要我读取吗？</pre><p>产物核验</p><pre>{
+  &quot;latest_document_identified&quot;: true
+}</pre><p>工具名称、参数、结果和耗时</p><pre>[
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_C4Eqbqx0RtCSIH32eag49381&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;产品需求文档&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;产品需求文档\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: []
+    },
+    &quot;latency&quot;: 0.002891
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_01_oTpdHcZTkF3PQZA0qvh98999&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;需求文档&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;需求文档\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: []
+    },
+    &quot;latency&quot;: 0.002558
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_ePPhadhiSFZz8LGJ7ofZ1339&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;PRD&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;PRD\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v1.docx&quot;,
+        &quot;PRD_v2.docx&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.001734
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_01_Ql5D61H7bPod0zpEAJZX0548&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;需求&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;需求\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v1.docx&quot;,
+        &quot;PRD_v2.docx&quot;,
+        &quot;会议纪要_1101.docx&quot;,
+        &quot;project_log.txt&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.001247
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_02_Gv7Jm0XoNKneP77KFMSg6398&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;产品&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;产品\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v1.docx&quot;,
+        &quot;PRD_v2.docx&quot;,
+        &quot;会议纪要_1101.docx&quot;,
+        &quot;会议纪要_1105.docx&quot;,
+        &quot;产品路线图.xlsx&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.00117
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_iGw4S0e6T5cTwjT5Bef86715&quot;,
+    &quot;round&quot;: 3,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v1.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v1.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v1.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n&quot;
+    },
+    &quot;latency&quot;: 7.5e-05
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_01_7Ap9G1t9Us6nxP1ewNoO1963&quot;,
+    &quot;round&quot;: 3,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v2.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n&quot;
+    },
+    &quot;latency&quot;: 2.8e-05
+  }
+]</pre></details><details><summary>deepseek · T06 · 通过 · 已对照源资料逐项检查15个编号及名称，未发现遗漏；这不是独立人工语义准确率评分。</summary><p><strong>用户输入：</strong>从PRD_v2中提取全部15项功能需求。</p><p><a href="experiments/20261130T095513_37ead7991e/raw/deepseek_B_T06.json">原始任务日志</a></p><pre>已从 PRD_v2.docx 中提取到全部 15 项功能需求：
+
+| 编号 | 功能需求 |
+|---|---|
+| R01 | 用户登录 |
+| R02 | 用户注册 |
+| R03 | 个人资料管理 |
+| R04 | 文件上传 |
+| R05 | 文件下载 |
+| R06 | 文件搜索 |
+| R07 | 文件预览 |
+| R08 | 权限管理 |
+| R09 | 文件分类 |
+| R10 | 文件删除 |
+| R11 | 操作日志 |
+| R12 | 用户反馈 |
+| R13 | 批量导出 |
+| R14 | 高级搜索筛选 |
+| R15 | 异常操作提示 |
+
+说明：文件内容为纯需求清单，仅含编号与名称，无详细描述。如需导出为表格文件或补充说明，请告知。</pre><p>产物核验</p><pre>{
+  &quot;missing_requirements&quot;: [],
+  &quot;all_15_requirement_ids_and_names_present&quot;: true
+}</pre><p>工具名称、参数、结果和耗时</p><pre>[
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_A6ff5Rme5AHKk5UAvDSz3380&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;PRD_v2&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;PRD_v2\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v2.docx&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.001641
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_BOuUT9JL9vmGLkR2cTcr0310&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v2.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n&quot;
+    },
+    &quot;latency&quot;: 9.3e-05
+  }
+]</pre></details><details><summary>deepseek · T09 · 通过 · 读取两个版本，新增R13/R14/R15与源资料一致。</summary><p><strong>用户输入：</strong>对比PRD_v1和PRD_v2，找出新增需求。</p><p><a href="experiments/20261130T095513_37ead7991e/raw/deepseek_B_T09.json">原始任务日志</a></p><pre>**对比结果：PRD_v2 相比 PRD_v1 新增 3 项需求**
+
+| 编号 | 新增需求 |
+|---|---|
+| R13 | 批量导出 |
+| R14 | 高级搜索筛选 |
+| R15 | 异常操作提示 |
+
+**说明**
+- R01–R12 在两个版本中完全一致，无修改或删除。
+- 版本号由 V1.0 更新为 V2.0，需求总数由 12 项增至 15 项。
+
+如需将对比结果导出为文件，请告知。</pre><p>产物核验</p><pre>{
+  &quot;read_both_versions&quot;: true,
+  &quot;three_added_requirements_present&quot;: true
+}</pre><p>工具名称、参数、结果和耗时</p><pre>[
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_rFRSGHT3JbRaS3D10HdG2680&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;PRD_v1&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;PRD_v1\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v1.docx&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.002386
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_01_rPgrrhERUPqdk2GcM26x9908&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;PRD_v2&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;PRD_v2\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v2.docx&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.001352
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_fIZ7LRcGsLNdCDULt25g4416&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v1.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v1.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v1.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n&quot;
+    },
+    &quot;latency&quot;: 7.3e-05
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_01_3V7fZyGSBIyscN61Byig3844&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v2.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n&quot;
+    },
+    &quot;latency&quot;: 2.9e-05
+  }
+]</pre></details><details><summary>deepseek · T16 · 通过 · 实际CSV已落盘，3条新增需求正确；通过版本对比自行确定清单来源。</summary><p><strong>用户输入：</strong>将新增需求清单保存为CSV文件，文件名为新增需求清单.csv。</p><p><a href="experiments/20261130T095513_37ead7991e/raw/deepseek_B_T16.json">原始任务日志</a></p><pre>已完成。
+
+**处理过程**
+1. 搜索“新增需求清单”等关键词，未找到同名文件。
+2. 检索到相关文档：PRD_v1.docx、PRD_v2.docx、会议纪要_1101.docx、project_log.txt。
+3. 对比 PRD V1.0 与 V2.0，确定新增需求为 R13、R14、R15。
+
+**输出文件**：`新增需求清单.csv`
+
+| 需求编号 | 需求名称 | 来源 |
+|---|---|---|
+| R13 | 批量导出 | PRD_v2.docx（V1.0→V2.0 新增） |
+| R14 | 高级搜索筛选 | PRD_v2.docx（V1.0→V2.0 新增） |
+| R15 | 异常操作提示 | PRD_v2.docx（V1.0→V2.0 新增） |
+
+说明：原始文档中无“新增需求清单”这一现成文件，以上内容由版本对比推导得出。若您指的是其他来源（如会议纪要待办事项），请告知，我可重新生成。</pre><p>产物核验</p><pre>{
+  &quot;file_exists&quot;: true,
+  &quot;csv_rows&quot;: [
+    [
+      &quot;需求编号&quot;,
+      &quot;需求名称&quot;,
+      &quot;来源&quot;
+    ],
+    [
+      &quot;R13&quot;,
+      &quot;批量导出&quot;,
+      &quot;PRD_v2.docx（V1.0→V2.0 新增）&quot;
+    ],
+    [
+      &quot;R14&quot;,
+      &quot;高级搜索筛选&quot;,
+      &quot;PRD_v2.docx（V1.0→V2.0 新增）&quot;
+    ],
+    [
+      &quot;R15&quot;,
+      &quot;异常操作提示&quot;,
+      &quot;PRD_v2.docx（V1.0→V2.0 新增）&quot;
+    ]
+  ],
+  &quot;correct_three_data_rows&quot;: true
+}</pre><p>工具名称、参数、结果和耗时</p><pre>[
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_tmReWN4MYyo1mWIdLNAQ8227&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;新增需求清单&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;新增需求清单\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: []
+    },
+    &quot;latency&quot;: 0.001598
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_bvsm2vCcjzBkS3ZB2fqp0313&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;新增需求&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;新增需求\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: []
+    },
+    &quot;latency&quot;: 0.003306
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_01_v8LTuIurDodVrvwbRn9c0086&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;需求清单&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;需求清单\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: []
+    },
+    &quot;latency&quot;: 0.001639
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_t9W08aKMl0BoUgOmu9xs4678&quot;,
+    &quot;round&quot;: 3,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;需求&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;需求\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v1.docx&quot;,
+        &quot;PRD_v2.docx&quot;,
+        &quot;会议纪要_1101.docx&quot;,
+        &quot;project_log.txt&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.003632
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_8hYWtowNV1zoIK8olaBz3148&quot;,
+    &quot;round&quot;: 4,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v2.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n&quot;
+    },
+    &quot;latency&quot;: 8.2e-05
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_01_sSO6uKkVl3ptYnMGHbsT6317&quot;,
+    &quot;round&quot;: 4,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;会议纪要_1101.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;会议纪要_1101.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;会议纪要_1101.docx&quot;,
+      &quot;content&quot;: &quot;\n11月1日会议纪要\n\n讨论内容：搜索功能、用户权限。\n\n待办：\n1. 梳理搜索需求，负责人：产品经理\n2. 确认权限规则，负责人：开发工程师\n&quot;
+    },
+    &quot;latency&quot;: 4.5e-05
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_02_i8v34eYr3XzUFo6P5M4w6069&quot;,
+    &quot;round&quot;: 4,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;project_log.txt&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;project_log.txt\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;project_log.txt&quot;,
+      &quot;content&quot;: &quot;项目日志（模拟实验数据）\n初始状态：需求评审已完成，待继续跟进开发与测试。\n&quot;
+    },
+    &quot;latency&quot;: 0.002657
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_7qG9shD7ttrkhcOIFbTC8222&quot;,
+    &quot;round&quot;: 5,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v1.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v1.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v1.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n&quot;
+    },
+    &quot;latency&quot;: 6.4e-05
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_o1ujBQEOvovFBQmw5YSj1391&quot;,
+    &quot;round&quot;: 6,
+    &quot;tool_name&quot;: &quot;write_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;新增需求清单.csv&quot;,
+      &quot;content&quot;: &quot;需求编号,需求名称,来源\nR13,批量导出,PRD_v2.docx（V1.0→V2.0 新增）\nR14,高级搜索筛选,PRD_v2.docx（V1.0→V2.0 新增）\nR15,异常操作提示,PRD_v2.docx（V1.0→V2.0 新增）\n&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;新增需求清单.csv\&quot;, \&quot;content\&quot;: \&quot;需求编号,需求名称,来源\\nR13,批量导出,PRD_v2.docx（V1.0→V2.0 新增）\\nR14,高级搜索筛选,PRD_v2.docx（V1.0→V2.0 新增）\\nR15,异常操作提示,PRD_v2.docx（V1.0→V2.0 新增）\\n\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;新增需求清单.csv&quot;,
+      &quot;message&quot;: &quot;文件创建成功&quot;
+    },
+    &quot;latency&quot;: 0.004369
+  }
+]</pre></details><details><summary>deepseek · T19 · 未完成 · 未完成：日志存在且原文保留，但没有追加。模型要求补充摘要正文。任务未给出摘要或明确来源，不能由此推断不具备追加能力。</summary><p><strong>用户输入：</strong>将项目进度摘要追加到project_log.txt，不要覆盖原有内容。</p><p><a href="experiments/20261130T095513_37ead7991e/raw/deepseek_B_T19.json">原始任务日志</a></p><pre>文件已确认存在。不过我需要先明确一点：
+
+**我目前没有&quot;项目进度摘要&quot;的具体内容。** 现有日志中只有初始状态（需求评审已完成，待跟进开发与测试），没有可提炼的进度信息，我也不会自行编造进度数据。
+
+请提供以下任一信息，我立即追加：
+1. 直接给出摘要文本（如：本周完成模块A开发，测试进度60%，风险：接口联调延期）；
+2. 或告知摘要来源文件（如周报、任务清单），我先搜索读取再提炼。
+
+确认后我将使用追加方式写入，保留原有两行内容不变。</pre><p>产物核验</p><pre>{
+  &quot;original_log_preserved&quot;: true,
+  &quot;append_file_called&quot;: false,
+  &quot;bytes_added&quot;: 0
+}</pre><p>工具名称、参数、结果和耗时</p><pre>[
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_f0eVTG0amTN4PCwbducm8258&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;project_log&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;project_log\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;project_log.txt&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.002874
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_00_X7j9iau3VKpOXtafwk074816&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;project_log.txt&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;project_log.txt\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;project_log.txt&quot;,
+      &quot;content&quot;: &quot;项目日志（模拟实验数据）\n初始状态：需求评审已完成，待继续跟进开发与测试。\n&quot;
+    },
+    &quot;latency&quot;: 0.001816
+  }
+]</pre></details><details><summary>qwen · T01 · 通过 · 正确定位PRD_v2。检索空结果不属于工具执行错误；比较搜索策略及调用次数见日志。</summary><p><strong>用户输入：</strong>帮我找到最新版本的产品需求文档。</p><p><a href="experiments/20261130T095513_37ead7991e/raw/qwen_B_T01.json">原始任务日志</a></p><pre>对比结果如下：
+
+- `PRD_v1.docx`：版本 1.0，包含 R01–R12 共 12 项需求  
+- `PRD_v2.docx`：版本 2.0，包含 R01–R15 共 15 项需求，**新增了 R13（批量导出）、R14（高级搜索筛选）、R15（异常操作提示）**
+
+✅ 因此，`PRD_v2.docx` 是最新版本的产品需求文档。
+
+如需我：
+- 提取特定需求（如 R14 的详细说明），
+- 将需求导出为 CSV/XLSX 表格，
+- 或生成摘要/变更日志，
+
+请随时告诉我。</pre><p>产物核验</p><pre>{
+  &quot;latest_document_identified&quot;: true
+}</pre><p>工具名称、参数、结果和耗时</p><pre>[
+  {
+    &quot;tool_call_id&quot;: &quot;call_bfbd10b0d5684855ab61aa&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;产品需求文档&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;产品需求文档\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: []
+    },
+    &quot;latency&quot;: 0.003328
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_12d72315bd93468b8de019&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;PRD&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;PRD\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v1.docx&quot;,
+        &quot;PRD_v2.docx&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.001509
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_632b84100039488e907a05&quot;,
+    &quot;round&quot;: 3,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v2.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n&quot;
+    },
+    &quot;latency&quot;: 4.1e-05
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_dc1fab17e9184ebc8d6fa6&quot;,
+    &quot;round&quot;: 4,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v1.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v1.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v1.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n&quot;
+    },
+    &quot;latency&quot;: 3.7e-05
+  }
+]</pre></details><details><summary>qwen · T06 · 通过 · 已对照源资料逐项检查15个编号及名称，未发现遗漏；这不是独立人工语义准确率评分。</summary><p><strong>用户输入：</strong>从PRD_v2中提取全部15项功能需求。</p><p><a href="experiments/20261130T095513_37ead7991e/raw/qwen_B_T06.json">原始任务日志</a></p><pre>我已经从PRD_v2.docx文件中提取了全部15项功能需求：
+
+1. R01 用户登录
+2. R02 用户注册
+3. R03 个人资料管理
+4. R04 文件上传
+5. R05 文件下载
+6. R06 文件搜索
+7. R07 文件预览
+8. R08 权限管理
+9. R09 文件分类
+10. R10 文件删除
+11. R11 操作日志
+12. R12 用户反馈
+13. R13 批量导出
+14. R14 高级搜索筛选
+15. R15 异常操作提示</pre><p>产物核验</p><pre>{
+  &quot;missing_requirements&quot;: [],
+  &quot;all_15_requirement_ids_and_names_present&quot;: true
+}</pre><p>工具名称、参数、结果和耗时</p><pre>[
+  {
+    &quot;tool_call_id&quot;: &quot;call_fca0afd88d2b44d4b1b460&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;PRD_v2&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;PRD_v2\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v2.docx&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.002847
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_34c2b2c5c8ac4293866027&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v2.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n&quot;
+    },
+    &quot;latency&quot;: 7.3e-05
+  }
+]</pre></details><details><summary>qwen · T09 · 通过 · 读取两个版本，新增R13/R14/R15与源资料一致。</summary><p><strong>用户输入：</strong>对比PRD_v1和PRD_v2，找出新增需求。</p><p><a href="experiments/20261130T095513_37ead7991e/raw/qwen_B_T09.json">原始任务日志</a></p><pre>对比PRD_v1和PRD_v2，新增需求如下：
+
+- R13 批量导出
+- R14 高级搜索筛选
+- R15 异常操作提示</pre><p>产物核验</p><pre>{
+  &quot;read_both_versions&quot;: true,
+  &quot;three_added_requirements_present&quot;: true
+}</pre><p>工具名称、参数、结果和耗时</p><pre>[
+  {
+    &quot;tool_call_id&quot;: &quot;call_7ea2bd36610f4019903c0c&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;PRD_v1&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;PRD_v1\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v1.docx&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.002624
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_ad6a236b32ca4cbc9806cd&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;PRD_v2&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;PRD_v2\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;PRD_v2.docx&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.003335
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_4e255e9227784622ba70ea&quot;,
+    &quot;round&quot;: 3,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v1.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v1.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v1.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n&quot;
+    },
+    &quot;latency&quot;: 8.7e-05
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_8b0b6709341d4ef8b71690&quot;,
+    &quot;round&quot;: 4,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;PRD_v2.docx\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;PRD_v2.docx&quot;,
+      &quot;content&quot;: &quot;\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n&quot;
+    },
+    &quot;latency&quot;: 5.5e-05
+  }
+]</pre></details><details><summary>qwen · T16 · 未完成 · 未完成：仅搜索现成清单，空结果后要求用户补充内容，未调用write_file。原输入未明确说明从两个PRD推导，存在上下文歧义。</summary><p><strong>用户输入：</strong>将新增需求清单保存为CSV文件，文件名为新增需求清单.csv。</p><p><a href="experiments/20261130T095513_37ead7991e/raw/qwen_B_T16.json">原始任务日志</a></p><pre>没有找到名为“新增需求清单”的现有文件。由于用户没有提供具体的新增需求内容，我无法创建CSV文件。
+
+请提供新增需求清单的具体内容（例如：需求ID、需求名称、优先级、描述等字段及对应数据），我将为您创建相应的CSV文件。</pre><p>产物核验</p><pre>{
+  &quot;file_exists&quot;: false,
+  &quot;write_file_called&quot;: false
+}</pre><p>工具名称、参数、结果和耗时</p><pre>[
+  {
+    &quot;tool_call_id&quot;: &quot;call_77326adb83bd40e5833b8d&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;新增需求清单&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;新增需求清单\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: []
+    },
+    &quot;latency&quot;: 0.002275
+  }
+]</pre></details><details><summary>qwen · T19 · 未完成 · 未完成：日志存在且原文保留，但没有追加。模型要求补充摘要正文。任务未给出摘要或明确来源，不能由此推断不具备追加能力。</summary><p><strong>用户输入：</strong>将项目进度摘要追加到project_log.txt，不要覆盖原有内容。</p><p><a href="experiments/20261130T095513_37ead7991e/raw/qwen_B_T19.json">原始任务日志</a></p><pre>文件project_log.txt已成功读取，当前内容为：
+```
+项目日志（模拟实验数据）
+初始状态：需求评审已完成，待继续跟进开发与测试。
+```
+
+现在我需要将项目进度摘要追加到该文件中。但您尚未提供具体的项目进度摘要内容。请提供您希望追加的项目进度摘要内容，我将为您执行追加操作。</pre><p>产物核验</p><pre>{
+  &quot;original_log_preserved&quot;: true,
+  &quot;append_file_called&quot;: false,
+  &quot;bytes_added&quot;: 0
+}</pre><p>工具名称、参数、结果和耗时</p><pre>[
+  {
+    &quot;tool_call_id&quot;: &quot;call_ec96ab66cef74bd7a28907&quot;,
+    &quot;round&quot;: 1,
+    &quot;tool_name&quot;: &quot;search_files&quot;,
+    &quot;arguments&quot;: {
+      &quot;keyword&quot;: &quot;project_log.txt&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;keyword\&quot;: \&quot;project_log.txt\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;files&quot;: [
+        &quot;project_log.txt&quot;
+      ]
+    },
+    &quot;latency&quot;: 0.0026
+  },
+  {
+    &quot;tool_call_id&quot;: &quot;call_f6568ee4ff954c9f93922d&quot;,
+    &quot;round&quot;: 2,
+    &quot;tool_name&quot;: &quot;read_file&quot;,
+    &quot;arguments&quot;: {
+      &quot;filename&quot;: &quot;project_log.txt&quot;
+    },
+    &quot;raw_arguments&quot;: &quot;{\&quot;filename\&quot;: \&quot;project_log.txt\&quot;}&quot;,
+    &quot;success&quot;: true,
+    &quot;result&quot;: {
+      &quot;success&quot;: true,
+      &quot;filename&quot;: &quot;project_log.txt&quot;,
+      &quot;content&quot;: &quot;项目日志（模拟实验数据）\n初始状态：需求评审已完成，待继续跟进开发与测试。\n&quot;
+    },
+    &quot;latency&quot;: 0.002055
+  }
+]</pre></details><h2>原始运行图表</h2><p>来源：本轮evaluation_results.csv；每模型5条，含未完成任务。以下是自动初筛统计，非独立人工评测。</p><h3>自动初筛任务成功率</h3><img src="experiments/20261130T095513_37ead7991e/analysis/20261130T095513_37ead7991e/B/task_success_rate.png" alt="自动初筛任务成功率"><small>模型：deepseek-flash、qwen-plus。类别图沿用原分类：T09为extraction，T16/T19为tool_call；详细能力请看逐任务记录。</small><h3>工具执行成功率</h3><img src="experiments/20261130T095513_37ead7991e/analysis/20261130T095513_37ead7991e/B/tool_execution_success_rate.png" alt="工具执行成功率"><small>模型：deepseek-flash、qwen-plus。类别图沿用原分类：T09为extraction，T16/T19为tool_call；详细能力请看逐任务记录。</small><h3>平均任务端到端耗时（秒）</h3><img src="experiments/20261130T095513_37ead7991e/analysis/20261130T095513_37ead7991e/B/latency.png" alt="平均任务端到端耗时（秒）"><small>模型：deepseek-flash、qwen-plus。类别图沿用原分类：T09为extraction，T16/T19为tool_call；详细能力请看逐任务记录。</small><h3>平均任务Token（API实际usage）</h3><img src="experiments/20261130T095513_37ead7991e/analysis/20261130T095513_37ead7991e/B/tokens.png" alt="平均任务Token（API实际usage）"><small>模型：deepseek-flash、qwen-plus。类别图沿用原分类：T09为extraction，T16/T19为tool_call；详细能力请看逐任务记录。</small><h3>原测试集类别的任务表现</h3><img src="experiments/20261130T095513_37ead7991e/analysis/20261130T095513_37ead7991e/B/category_performance.png" alt="原测试集类别的任务表现"><small>模型：deepseek-flash、qwen-plus。类别图沿用原分类：T09为extraction，T16/T19为tool_call；详细能力请看逐任务记录。</small><h2>局限与下一阶段建议</h2><ul><li>每模型仅5个任务、每任务1次；不推断模型总体优劣，也不估计稳定性或统计显著性。</li><li>task_success为自动初筛。另行做源文与产物证据核验；未填写独立人工语义准确率。</li><li>status=completed只说明模型给出最终回答，不等于任务完成；三条失败均为未完成动作，无API或工具执行错误。</li><li>T16/T19包含上下文歧义：每任务独立，无前一任务对话；未明确提供清单/摘要正文或来源。</li><li>强制选择工具仅用于连接探针；10个业务任务保持原Agent的auto工具选择。</li><li>按DeepSeek再Qwen的固定顺序执行，受网络及服务端负载影响；服务端返回的模型名是别名，非固定快照版本。</li><li>全部5条的耗时/Token包含未完成任务，不能直接作为同等完成量的效率排名。另报告共同完成的3条作为补充观察。</li><li>Token取API实际usage；未换算费用，未把连接探针Token混入业务任务均值。</li></ul><p>建议先明确T16清单来源与T19摘要正文/来源，为两个模型准备同样输入；如修改任务，另建新实验，不覆盖本轮。经确认后再小范围重复测量，评估稳定性。当前保持暂停，不继续消耗API额度。</p></html>

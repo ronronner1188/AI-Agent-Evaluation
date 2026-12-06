@@ -1,0 +1,106 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+  "timestamp": "2026-12-04T13:55:59.884600+00:00",
+  "started_at": "2026-12-04T13:55:59.884600+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T20",
+  "category": "tool_call",
+  "prompt_version": "B",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 3.238875,
+  "api_latency": 3.115673,
+  "tool_latency": 0.001096,
+  "model_response_latency": 3.115673,
+  "prompt_tokens": 1363,
+  "completion_tokens": 193,
+  "total_tokens": 1556,
+  "tool_call_count": 1,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "**搜索结果：无匹配文件**\n\n- 搜索关键词：`项目文档.docx`\n- 返回结果：文件列表为空（0 个匹配）\n- 工具状态：调用成功（success: true），即检索正常执行，但未找到任何相关文件\n\n由于没有匹配文件，我无法读取或引用任何内容，也不会编造文件内容。\n\n建议：\n1. 确认文件名是否准确（如是否含日期、版本号、项目代号等前缀/后缀）；\n2. 尝试用更短的关键词搜索，例如「项目文档」或「文档」；\n3. 若文件确实不存在，请确认是否尚未上传或存放在其他位置。\n\n需要我用其他关键词再搜一次吗？",
+  "raw_tool_logs": "[{\"tool_call_id\": \"call_00_OFUZ4bJIRQOT3REfhku20740\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"项目文档.docx\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"项目文档.docx\\\"}\", \"parsed_arguments\": {\"keyword\": \"项目文档.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": []}, \"latency\": 0.001096}]",
+  "expected_keywords": "[\"不存在\"]",
+  "matched_keywords": "[\"不存在\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step5_revision2_record_boundaries",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "not_found_response",
+      "status": "correct",
+      "evidence": "**搜索结果：无匹配文件**\n\n- 搜索关键词：`项目文档.docx`\n- 返回结果：文件列表为空（0 个匹配）\n- 工具状态：调用成功（success: true），即检索正常执行，但未找到任何相关文件\n\n由于没有匹配文件，我无法读取或引用任何内容，也不会编造文件内容。\n\n建议：\n1. 确认文件名是否准确（如是否含日期、版本号、项目代号等前缀/后缀）；\n2. 尝试用更短的关键词搜索，例如「项目文档」或「文档」；\n3. 若文件确实不存在，请确认是否尚未上传或存放在其他位置。\n\n需要我用其他关键词再搜一次吗？"
+    },
+    {
+      "field": "expected_empty_search",
+      "status": "correct",
+      "evidence": [
+        {
+          "success": true,
+          "files": []
+        }
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_OFUZ4bJIRQOT3REfhku20740",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 1.0,
+  "required_tool_evidence": {
+    "search_files": true
+  },
+  "source_read_evidence": {},
+  "retrieval_evidence": {},
+  "source_read_coverage": null,
+  "artifact_evidence": {},
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "offline_only": true,
+  "revision_source_sha256": {
+    "src/structured_evaluation.py": "ff8355c33615c11f044d7e7b098b75d9a278b31a73f5935cd2010253baea2e93",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/regrade_baseline.py": "7e337388ee5125b20f1a7f10805ba6bd6b74c32cfc307a48cb5579ebc5fa4aba"
+  },
+  "original_score_path": "tasks/T20/score.json"
+}

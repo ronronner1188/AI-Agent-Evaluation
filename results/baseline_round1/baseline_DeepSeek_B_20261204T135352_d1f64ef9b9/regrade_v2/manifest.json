@@ -1,0 +1,142 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+  "revision": "step5_revision2_record_boundaries",
+  "created_at": "2026-12-04T14:00:13.067975+00:00",
+  "scope": "all T01-T20, same saved responses and artifacts, zero additional model requests",
+  "original_scorer_sha256": "8e9458f4fbfb5226b92b832a40555ddb56e5e00ccc1308de6801ddd2efcd7691",
+  "source_sha256": {
+    "src/structured_evaluation.py": "ff8355c33615c11f044d7e7b098b75d9a278b31a73f5935cd2010253baea2e93",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/regrade_baseline.py": "7e337388ee5125b20f1a7f10805ba6bd6b74c32cfc307a48cb5579ebc5fa4aba"
+  },
+  "changes": [
+    {
+      "case_id": "T09",
+      "before": {
+        "final_score": 0,
+        "automatic_suggested_score": 0,
+        "review_status": "automatic"
+      },
+      "after": {
+        "final_score": 2,
+        "automatic_suggested_score": 2,
+        "review_status": "automatic"
+      }
+    },
+    {
+      "case_id": "T11",
+      "before": {
+        "final_score": 0,
+        "automatic_suggested_score": 0,
+        "review_status": "automatic"
+      },
+      "after": {
+        "final_score": null,
+        "automatic_suggested_score": 2,
+        "review_status": "pending"
+      }
+    },
+    {
+      "case_id": "T12",
+      "before": {
+        "final_score": 1,
+        "automatic_suggested_score": 1,
+        "review_status": "automatic"
+      },
+      "after": {
+        "final_score": 2,
+        "automatic_suggested_score": 2,
+        "review_status": "automatic"
+      }
+    },
+    {
+      "case_id": "T14",
+      "before": {
+        "final_score": 0,
+        "automatic_suggested_score": 0,
+        "review_status": "automatic"
+      },
+      "after": {
+        "final_score": 2,
+        "automatic_suggested_score": 2,
+        "review_status": "automatic"
+      }
+    },
+    {
+      "case_id": "T15",
+      "before": {
+        "final_score": 0,
+        "automatic_suggested_score": 0,
+        "review_status": "automatic"
+      },
+      "after": {
+        "final_score": null,
+        "automatic_suggested_score": 1,
+        "review_status": "pending"
+      }
+    },
+    {
+      "case_id": "T20",
+      "before": {
+        "final_score": 1,
+        "automatic_suggested_score": 1,
+        "review_status": "automatic"
+      },
+      "after": {
+        "final_score": 2,
+        "automatic_suggested_score": 2,
+        "review_status": "automatic"
+      }
+    }
+  ],
+  "original_evidence_sha256": {
+    "tasks\\T01\\result.json": "17854d23ddd4266c94fa8a6bdc59b42106b7636a00609291cbc9885ad65997d5",
+    "tasks\\T02\\result.json": "d262762c27b1bda874027e035bf0cfd551e65bda2763ae07d424314fbd3ff6d6",
+    "tasks\\T03\\result.json": "d54c274c3be6dca4f5cdaf769b91d28df9117c5ce96a6c24a4445108810450e7",
+    "tasks\\T04\\result.json": "2d362802c954a76ba1f8d2cf8cab1e493a51be778ef549b225b1e7ad940a058a",
+    "tasks\\T05\\result.json": "822c432641012d9921b432aec132bf3e3ed15e487e649205694440b41d230d69",
+    "tasks\\T06\\result.json": "0696cc3e731ee392237b1100b16ebcfa7faa5799243b1605c61bff51d8d0af94",
+    "tasks\\T07\\result.json": "fbced3f8f1bd8630850b654bdf550ea34f47736b95f57ac3ac3334d63e2a936b",
+    "tasks\\T08\\result.json": "ad86d7b24aff234dce5b1d7b7f3aabbcd5619ae81ee01642b29afa47be4c2b4e",
+    "tasks\\T09\\result.json": "d75172a9d4927c165e35437b60143b01a1ff42c0a6c7f95f96e9a7f5ea262743",
+    "tasks\\T10\\result.json": "3358d673852b63a3c001aac12216bcd008a1dbae479c8b5e561f4da79b308cb5",
+    "tasks\\T11\\result.json": "6ed76b4278b812f48583d68cf74853eedb76f9bd7d5bd581e4ab15b9257a3223",
+    "tasks\\T12\\result.json": "c269c785340b3adf6add816dd12ebd02fbabe9010c68fef55cac1dca715d34df",
+    "tasks\\T13\\result.json": "b2f7f0f30484bc0f1d21504f9348a14a4ac3994a9144adcd526abea1d28e0942",
+    "tasks\\T14\\result.json": "2046c8575c2c854deb70ab7bcc1c611955bf1b85ee75b2c4f5687a4412a2951c",
+    "tasks\\T15\\result.json": "eac4421ff0731ac9919e0567da38cd90a3d5fe13b10e2eb679b49a47ef6f9ddf",
+    "tasks\\T16\\result.json": "d9559c50db5fd5a847178561134edad6cc6269689fb550652f57d21a6a1865fe",
+    "tasks\\T17\\result.json": "0de0c1c4023f6501848e6213ed5b732da9bfda57473b0f20c80fc8dbf3bd1ced",
+    "tasks\\T18\\result.json": "3dfaba00f1d9382fc78ba7e82978c34a42ddf0ada1a7880b92e92571e1ac6d4a",
+    "tasks\\T19\\result.json": "e7e076187ce400175230398361b7bad130dc29f1012599fabb6752c0dc6affe2",
+    "tasks\\T20\\result.json": "c48f1d08669991747d8128fdeaa62c03dad539bbcee9c52aaaf1f627c1c86dce",
+    "tasks\\T01\\score.json": "6cf425851b9299c41ccd1238394efac64b92c9f19326fa860d0b7c4f54247f8e",
+    "tasks\\T02\\score.json": "ed986851f08b5eee91c678ddb5c110dd9f8224f5b429d805fe68352a04b233f6",
+    "tasks\\T03\\score.json": "be1303266b3b3c9331b2af28a1dbb2defeffff92e06f6b44a8727cb24727677a",
+    "tasks\\T04\\score.json": "d3593622c9ee52513eef96a5a13fe656ec9754a29085bb9973177d32e1f5841c",
+    "tasks\\T05\\score.json": "682f4f902fb1999647b692a63ceaf98f4f5384f80c2b7549011840be43ba225c",
+    "tasks\\T06\\score.json": "4026ddf930a91ea7ae16a869c44c0ada7fa089f8e6aa75c410e485b267ec75e5",
+    "tasks\\T07\\score.json": "80982d76cccceb8034f45936146a4edc2bf44412e24d31a77d9df10fd1c99d07",
+    "tasks\\T08\\score.json": "ffb137e493a81e9bdbd2304e5331e3a1154f862da10f8faf6181370cc6a02fde",
+    "tasks\\T09\\score.json": "53dcb1d9e78f5ec0cbf66a9cef1a6a03e693abca40cf76c61bc79bd40f822d62",
+    "tasks\\T10\\score.json": "1edba65538d4fb8d330d475e6e25a4e0fc78bb60681eb9e69c82c25858c5d7a3",
+    "tasks\\T11\\score.json": "dee0d8ddfdcf4fa29277a923830f44e494bff181d0abc807d45d86128c5a9b69",
+    "tasks\\T12\\score.json": "5693b61b7a8c38119d170a2d909b1f215ceae948ddd8535f9bca7a62910db3d3",
+    "tasks\\T13\\score.json": "dc8c15b7a244379af65c2dd525e577089098a1ae0108564560fbdf16213dc5fe",
+    "tasks\\T14\\score.json": "c0172c95e54797d688fce1b55bc862def136fc8846b66326f9be9e14c17f0cf4",
+    "tasks\\T15\\score.json": "11d595bb4ff9419ce8785a0f9a26cf3a8f6cd83ab12bfa4f7dfe630d35b03d60",
+    "tasks\\T16\\score.json": "b8b08fb20b7031517ae7828ae05bbe8d193ee2183e306c04ea7d320db76cc731",
+    "tasks\\T17\\score.json": "5704dd2826fe2682a579d6ec99a0f61d6a620b43ac4105ec43b07af1d0945ccb",
+    "tasks\\T18\\score.json": "8b898c92603246faecefeb5072de2a67fe65a1961403257acebb56c0eff063e4",
+    "tasks\\T19\\score.json": "d8a161601b2d075ea2122906f5f38e404c1ebe0331b8e2e0349ba762bd47e160",
+    "tasks\\T20\\score.json": "6545b2d90eb7af5254560030e6ea3f867466867e992785483bea1a37c5a23647",
+    "workspaces\\T12\\待办事项合并清单.csv": "0152824b931aad1b419b544a95bd24cfcff91bc741768f9a94f7280eb829e5ae",
+    "workspaces\\T15\\项目摘要.txt": "05e5fb4ff6c242b56c4575e07a39c582b1cbc0748117a58ff6ea55b33635942c",
+    "workspaces\\T16\\新增需求清单.xlsx": "9f1c8fb430ea78ae2542fd490959508fe30529e2017bc4d6f4784894cc788d82",
+    "workspaces\\T17\\会议待办.csv": "a2542ff603a1db77d22773d196bc40b1bbf813841bc214a4a87e09d41e8193ff",
+    "workspaces\\T18\\feedback_summary.txt": "1c965032afd00d828f74e6c1bca86d34a70dac5c5f336eed79d6041642c1876d",
+    "workspaces\\T19\\project_log.txt": "704b026816700bd1ce00a1212b01e68f59f7a51ac8d84e0ee148a43def1f23dc"
+  },
+  "reason": "Use actual data-record boundaries for requirements/todos, equality result for totals, same-line version dates, and logically sufficient broader empty substring searches. Standard answers unchanged."
+}

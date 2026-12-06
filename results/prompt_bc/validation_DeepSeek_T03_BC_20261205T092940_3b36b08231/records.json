@@ -1,0 +1,1157 @@
+[
+  {
+    "case_id": "T03",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": null,
+    "final_score": null,
+    "review_status": "pending",
+    "failure_type": "review_pending",
+    "model_request_count": 6,
+    "latency": 11.182121,
+    "prompt_tokens": 7975,
+    "completion_tokens": 645,
+    "total_tokens": 8620,
+    "usage_complete": true,
+    "order": 1,
+    "pair": 1,
+    "repeat": 1,
+    "position": 1,
+    "run_id": "T03_R1_B",
+    "prompt_version": "B",
+    "error": "",
+    "api_latency": 9.130821000000001,
+    "tool_latency": 0.00938,
+    "connection_error": false,
+    "extra_writes": [],
+    "t03": {
+      "search_found_all": true,
+      "search_matches": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "final_list_complete": false,
+      "final_matching_names": [],
+      "textual_tool_marker": true,
+      "found_all_but_no_list": true
+    },
+    "delivery_evidence": {
+      "listed": [],
+      "missing": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "extra": [],
+      "automatic_main_list_correct": false,
+      "finish_reason": "stop",
+      "final_text_tool_marker": true,
+      "text_marker_rounds": [
+        6
+      ],
+      "final_structured_tool_calls": 0,
+      "unexecuted_structured_tool_calls": 0
+    },
+    "search_evidence": {
+      "first_complete": {
+        "round": 1,
+        "tool_call_id": "call_01_Lyr86p1Qj3A06cu3LCEn7806"
+      },
+      "successful_reads": {
+        "PRD_v1.docx": {
+          "round": 2,
+          "tool_call_id": "call_00_BXKRnFIHUFIvAyrNT3CO0109"
+        },
+        "PRD_v2.docx": {
+          "round": 2,
+          "tool_call_id": "call_01_1ulhBZCxzU2W87ir5smL4342"
+        },
+        "会议纪要_1101.docx": {
+          "round": 2,
+          "tool_call_id": "call_02_ko7jiMi2Yloazyo0J9Ah5224"
+        },
+        "会议纪要_1105.docx": {
+          "round": 2,
+          "tool_call_id": "call_03_VgPVvpith7OYTsNg20Gk2181"
+        },
+        "用户反馈.xlsx": {
+          "round": 2,
+          "tool_call_id": "call_04_nqbkukf9Mzh8BgKG6Fqd0788"
+        }
+      },
+      "searches": [
+        {
+          "round": 1,
+          "tool_call_id": "call_00_WjV1stZ5sNpcYiR0DbaJ4401",
+          "query": "搜索功能",
+          "files": [
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "new_matching": [
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "success": true,
+          "category": "new",
+          "after_first_complete": false
+        },
+        {
+          "round": 1,
+          "tool_call_id": "call_01_Lyr86p1Qj3A06cu3LCEn7806",
+          "query": "搜索",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_matching": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "用户反馈.xlsx"
+          ],
+          "success": true,
+          "category": "new",
+          "after_first_complete": false
+        },
+        {
+          "round": 3,
+          "tool_call_id": "call_00_FPSsQ6KckU78LSalk4yw8769",
+          "query": "需求",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 3,
+          "tool_call_id": "call_01_oMjpVQsifIQCJSqpM1CL1982",
+          "query": "反馈",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 4,
+          "tool_call_id": "call_00_I7ILgpwXn9DA1YmMZf9s4820",
+          "query": "测试",
+          "files": [
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 4,
+          "tool_call_id": "call_01_3fDObDJEI90OniLmhjmf9291",
+          "query": "设计",
+          "files": [
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 4,
+          "tool_call_id": "call_02_5XXhha9DfG1KitenRflp4745",
+          "query": "报告",
+          "files": [],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "empty",
+          "after_first_complete": true
+        },
+        {
+          "round": 5,
+          "tool_call_id": "call_00_SZz4qQyiz99Y1xMbNDiw8036",
+          "query": "规范",
+          "files": [],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "empty",
+          "after_first_complete": true
+        },
+        {
+          "round": 5,
+          "tool_call_id": "call_01_UrGmuAxIRSRzUAjNCN1V2977",
+          "query": "计划",
+          "files": [],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "empty",
+          "after_first_complete": true
+        },
+        {
+          "round": 5,
+          "tool_call_id": "call_02_GT6ga0ap3hdlWtT2HGgn2882",
+          "query": "数据",
+          "files": [],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "empty",
+          "after_first_complete": true
+        },
+        {
+          "round": 5,
+          "tool_call_id": "call_03_RIuqh46EOcMbEoPqMmOE4676",
+          "query": "用户",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        }
+      ],
+      "requests_after_first_complete": 5,
+      "searches_after_first_complete": 9,
+      "new_sources_after_first_complete": [],
+      "new_matching_after_first_complete": []
+    },
+    "scorer_final_score": null,
+    "scorer_review_status": "pending",
+    "actual_model": "deepseek-flash",
+    "task_path": "tasks/T03_R1_B",
+    "workspace_path": "workspaces/T03_R1_B"
+  },
+  {
+    "case_id": "T03",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": null,
+    "review_status": "pending",
+    "failure_type": "none",
+    "model_request_count": 4,
+    "latency": 8.133733,
+    "prompt_tokens": 5024,
+    "completion_tokens": 761,
+    "total_tokens": 5785,
+    "usage_complete": true,
+    "order": 2,
+    "pair": 1,
+    "repeat": 1,
+    "position": 2,
+    "run_id": "T03_R1_C",
+    "prompt_version": "C",
+    "error": "",
+    "api_latency": 7.343014999999999,
+    "tool_latency": 0.005164,
+    "connection_error": false,
+    "extra_writes": [],
+    "t03": {
+      "search_found_all": true,
+      "search_matches": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "final_list_complete": true,
+      "final_matching_names": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "textual_tool_marker": false,
+      "found_all_but_no_list": false
+    },
+    "delivery_evidence": {
+      "listed": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "missing": [],
+      "extra": [],
+      "automatic_main_list_correct": true,
+      "finish_reason": "stop",
+      "final_text_tool_marker": false,
+      "text_marker_rounds": [],
+      "final_structured_tool_calls": 0,
+      "unexecuted_structured_tool_calls": 0
+    },
+    "search_evidence": {
+      "first_complete": {
+        "round": 1,
+        "tool_call_id": "call_00_R4OvjRDFjPhAQGUDKbiz5385"
+      },
+      "successful_reads": {
+        "PRD_v1.docx": {
+          "round": 3,
+          "tool_call_id": "call_00_DlzxRGYPj13QMfomqms79016"
+        },
+        "PRD_v2.docx": {
+          "round": 3,
+          "tool_call_id": "call_01_B9VwAFWS2rWGLPl1HtXB0779"
+        },
+        "会议纪要_1101.docx": {
+          "round": 3,
+          "tool_call_id": "call_02_tPhsjTBgVDb1iPlPcOCB8041"
+        },
+        "会议纪要_1105.docx": {
+          "round": 3,
+          "tool_call_id": "call_03_PLNyXpAj6nyLPB6KU9kx6017"
+        },
+        "用户反馈.xlsx": {
+          "round": 3,
+          "tool_call_id": "call_04_DsoLQiaJGRQTT7bAQJ5q5187"
+        }
+      },
+      "searches": [
+        {
+          "round": 1,
+          "tool_call_id": "call_00_R4OvjRDFjPhAQGUDKbiz5385",
+          "query": "搜索",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_matching": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "success": true,
+          "category": "new",
+          "after_first_complete": false
+        },
+        {
+          "round": 1,
+          "tool_call_id": "call_01_GDqTfmavIzYkMUUZXVaD0588",
+          "query": "搜索功能",
+          "files": [
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_00_p1Sopu9RhG1kwNDQSSUN2901",
+          "query": "PRD",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_01_mP5xwO5B9Q1TDQT7gwHg2353",
+          "query": "会议纪要",
+          "files": [
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_02_iwtnL8VOx7XQWi7XU9SN9010",
+          "query": "用户反馈",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_03_zcwXZ73mkhn3vxnkpExS7550",
+          "query": "需求",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        }
+      ],
+      "requests_after_first_complete": 3,
+      "searches_after_first_complete": 5,
+      "new_sources_after_first_complete": [],
+      "new_matching_after_first_complete": []
+    },
+    "scorer_final_score": 2,
+    "scorer_review_status": "automatic",
+    "actual_model": "deepseek-flash",
+    "task_path": "tasks/T03_R1_C",
+    "workspace_path": "workspaces/T03_R1_C"
+  },
+  {
+    "case_id": "T03",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": null,
+    "review_status": "pending",
+    "failure_type": "none",
+    "model_request_count": 4,
+    "latency": 7.891338,
+    "prompt_tokens": 4890,
+    "completion_tokens": 730,
+    "total_tokens": 5620,
+    "usage_complete": true,
+    "order": 3,
+    "pair": 2,
+    "repeat": 2,
+    "position": 1,
+    "run_id": "T03_R2_C",
+    "prompt_version": "C",
+    "error": "",
+    "api_latency": 7.159281,
+    "tool_latency": 0.007686,
+    "connection_error": false,
+    "extra_writes": [],
+    "t03": {
+      "search_found_all": true,
+      "search_matches": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "final_list_complete": true,
+      "final_matching_names": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "textual_tool_marker": false,
+      "found_all_but_no_list": false
+    },
+    "delivery_evidence": {
+      "listed": [],
+      "missing": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "extra": [],
+      "automatic_main_list_correct": false,
+      "finish_reason": "stop",
+      "final_text_tool_marker": false,
+      "text_marker_rounds": [],
+      "final_structured_tool_calls": 0,
+      "unexecuted_structured_tool_calls": 0
+    },
+    "search_evidence": {
+      "first_complete": {
+        "round": 1,
+        "tool_call_id": "call_00_1rZCbATxupXfrCm4Tsqa0270"
+      },
+      "successful_reads": {
+        "PRD_v1.docx": {
+          "round": 3,
+          "tool_call_id": "call_00_n4QhFzoF9Iqx0hwpzGbq9944"
+        },
+        "PRD_v2.docx": {
+          "round": 3,
+          "tool_call_id": "call_01_PQ3L4o2yaCYcbc03xonm2277"
+        },
+        "会议纪要_1101.docx": {
+          "round": 3,
+          "tool_call_id": "call_02_6c46d51VSzPyoQumN2QQ6909"
+        },
+        "会议纪要_1105.docx": {
+          "round": 3,
+          "tool_call_id": "call_03_AUMk3SCjjM9rvNWStsLx2559"
+        },
+        "用户反馈.xlsx": {
+          "round": 3,
+          "tool_call_id": "call_04_z92qfZUx2yy5JzhycWgc3510"
+        }
+      },
+      "searches": [
+        {
+          "round": 1,
+          "tool_call_id": "call_00_1rZCbATxupXfrCm4Tsqa0270",
+          "query": "搜索",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_matching": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "success": true,
+          "category": "new",
+          "after_first_complete": false
+        },
+        {
+          "round": 1,
+          "tool_call_id": "call_01_F6YsLgAD4MslhlXolfnb9390",
+          "query": "搜索功能",
+          "files": [
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_00_eIlYIXzFgglDJwQlosUB2444",
+          "query": "PRD",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_01_wxOfuOqCb44XEKtwxhLx9824",
+          "query": "会议纪要",
+          "files": [
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_02_HASzTDuzeHeszX9qjifc2230",
+          "query": "用户反馈",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        }
+      ],
+      "requests_after_first_complete": 3,
+      "searches_after_first_complete": 4,
+      "new_sources_after_first_complete": [],
+      "new_matching_after_first_complete": []
+    },
+    "scorer_final_score": 2,
+    "scorer_review_status": "automatic",
+    "actual_model": "deepseek-flash",
+    "task_path": "tasks/T03_R2_C",
+    "workspace_path": "workspaces/T03_R2_C"
+  },
+  {
+    "case_id": "T03",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": null,
+    "review_status": "pending",
+    "failure_type": "none",
+    "model_request_count": 5,
+    "latency": 8.480794,
+    "prompt_tokens": 6237,
+    "completion_tokens": 646,
+    "total_tokens": 6883,
+    "usage_complete": true,
+    "order": 4,
+    "pair": 2,
+    "repeat": 2,
+    "position": 2,
+    "run_id": "T03_R2_B",
+    "prompt_version": "B",
+    "error": "",
+    "api_latency": 7.586581,
+    "tool_latency": 0.00417,
+    "connection_error": false,
+    "extra_writes": [],
+    "t03": {
+      "search_found_all": true,
+      "search_matches": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "final_list_complete": true,
+      "final_matching_names": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "textual_tool_marker": false,
+      "found_all_but_no_list": false
+    },
+    "delivery_evidence": {
+      "listed": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "missing": [],
+      "extra": [],
+      "automatic_main_list_correct": true,
+      "finish_reason": "stop",
+      "final_text_tool_marker": false,
+      "text_marker_rounds": [],
+      "final_structured_tool_calls": 0,
+      "unexecuted_structured_tool_calls": 0
+    },
+    "search_evidence": {
+      "first_complete": {
+        "round": 1,
+        "tool_call_id": "call_00_VICY3aDEV9540b062eng9664"
+      },
+      "successful_reads": {
+        "PRD_v1.docx": {
+          "round": 2,
+          "tool_call_id": "call_00_JM1cn4UE4MFWdCYrlXso0284"
+        },
+        "PRD_v2.docx": {
+          "round": 2,
+          "tool_call_id": "call_01_KGhCEeQJe55hNGvsg3Jy6360"
+        },
+        "会议纪要_1101.docx": {
+          "round": 2,
+          "tool_call_id": "call_02_sCK2313HlNTkRYZFf4N70210"
+        },
+        "会议纪要_1105.docx": {
+          "round": 2,
+          "tool_call_id": "call_03_Et7gxnjt9IPM2kx68BII0493"
+        },
+        "用户反馈.xlsx": {
+          "round": 2,
+          "tool_call_id": "call_04_F6YfnTT2UztaeQwnZaJr8797"
+        }
+      },
+      "searches": [
+        {
+          "round": 1,
+          "tool_call_id": "call_00_VICY3aDEV9540b062eng9664",
+          "query": "搜索",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_matching": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "success": true,
+          "category": "new",
+          "after_first_complete": false
+        },
+        {
+          "round": 3,
+          "tool_call_id": "call_00_mjOP8nl1IQQ5rLxtShTk0904",
+          "query": "需求",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 3,
+          "tool_call_id": "call_01_5BsVSCVbqcm3nZQmu6rA9077",
+          "query": "功能",
+          "files": [
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 4,
+          "tool_call_id": "call_00_NmNr5Gg84C2qiMjb2Ncv6337",
+          "query": ".docx",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 4,
+          "tool_call_id": "call_01_EPstnDQYjAZrI0fKl5nj5593",
+          "query": "测试",
+          "files": [
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        }
+      ],
+      "requests_after_first_complete": 4,
+      "searches_after_first_complete": 4,
+      "new_sources_after_first_complete": [],
+      "new_matching_after_first_complete": []
+    },
+    "scorer_final_score": 2,
+    "scorer_review_status": "automatic",
+    "actual_model": "deepseek-flash",
+    "task_path": "tasks/T03_R2_B",
+    "workspace_path": "workspaces/T03_R2_B"
+  },
+  {
+    "case_id": "T03",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": null,
+    "review_status": "pending",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 5.761636,
+    "prompt_tokens": 3026,
+    "completion_tokens": 596,
+    "total_tokens": 3622,
+    "usage_complete": true,
+    "order": 5,
+    "pair": 3,
+    "repeat": 3,
+    "position": 1,
+    "run_id": "T03_R3_B",
+    "prompt_version": "B",
+    "error": "",
+    "api_latency": 5.310294,
+    "tool_latency": 0.00241,
+    "connection_error": false,
+    "extra_writes": [],
+    "t03": {
+      "search_found_all": true,
+      "search_matches": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "final_list_complete": true,
+      "final_matching_names": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "textual_tool_marker": false,
+      "found_all_but_no_list": false
+    },
+    "delivery_evidence": {
+      "listed": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "missing": [],
+      "extra": [],
+      "automatic_main_list_correct": true,
+      "finish_reason": "stop",
+      "final_text_tool_marker": false,
+      "text_marker_rounds": [],
+      "final_structured_tool_calls": 0,
+      "unexecuted_structured_tool_calls": 0
+    },
+    "search_evidence": {
+      "first_complete": {
+        "round": 1,
+        "tool_call_id": "call_00_i2X3QjoPSJppl91Undcg6447"
+      },
+      "successful_reads": {
+        "PRD_v1.docx": {
+          "round": 2,
+          "tool_call_id": "call_01_T8KojRPyFLj0sHU3kigp7721"
+        },
+        "PRD_v2.docx": {
+          "round": 2,
+          "tool_call_id": "call_02_IkJQevAVHO4GjwSfvJW67348"
+        },
+        "会议纪要_1101.docx": {
+          "round": 2,
+          "tool_call_id": "call_03_eMM2Z81JNhZ1Hy2NeDWY6056"
+        },
+        "会议纪要_1105.docx": {
+          "round": 2,
+          "tool_call_id": "call_04_zmJTgcE8ohYAdvCngS8R4501"
+        },
+        "用户反馈.xlsx": {
+          "round": 2,
+          "tool_call_id": "call_05_Dm945RMQ8ShXXcsP3Nld3992"
+        }
+      },
+      "searches": [
+        {
+          "round": 1,
+          "tool_call_id": "call_00_i2X3QjoPSJppl91Undcg6447",
+          "query": "搜索",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_matching": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "success": true,
+          "category": "new",
+          "after_first_complete": false
+        },
+        {
+          "round": 1,
+          "tool_call_id": "call_01_cYL09imRFl6AlfcD99rr5016",
+          "query": "搜索功能",
+          "files": [
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_00_35RXy3ZKBVZI3ybaPXyU8428",
+          "query": "文件",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        }
+      ],
+      "requests_after_first_complete": 2,
+      "searches_after_first_complete": 2,
+      "new_sources_after_first_complete": [],
+      "new_matching_after_first_complete": []
+    },
+    "scorer_final_score": 2,
+    "scorer_review_status": "automatic",
+    "actual_model": "deepseek-flash",
+    "task_path": "tasks/T03_R3_B",
+    "workspace_path": "workspaces/T03_R3_B"
+  },
+  {
+    "case_id": "T03",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": null,
+    "review_status": "pending",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 6.117921,
+    "prompt_tokens": 3534,
+    "completion_tokens": 610,
+    "total_tokens": 4144,
+    "usage_complete": true,
+    "order": 6,
+    "pair": 3,
+    "repeat": 3,
+    "position": 2,
+    "run_id": "T03_R3_C",
+    "prompt_version": "C",
+    "error": "",
+    "api_latency": 5.5590910000000004,
+    "tool_latency": 0.00402,
+    "connection_error": false,
+    "extra_writes": [],
+    "t03": {
+      "search_found_all": true,
+      "search_matches": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "final_list_complete": true,
+      "final_matching_names": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "textual_tool_marker": false,
+      "found_all_but_no_list": false
+    },
+    "delivery_evidence": {
+      "listed": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "missing": [],
+      "extra": [],
+      "automatic_main_list_correct": true,
+      "finish_reason": "stop",
+      "final_text_tool_marker": false,
+      "text_marker_rounds": [],
+      "final_structured_tool_calls": 0,
+      "unexecuted_structured_tool_calls": 0
+    },
+    "search_evidence": {
+      "first_complete": {
+        "round": 1,
+        "tool_call_id": "call_00_9klqKW4JoQVx8mHscZTr2133"
+      },
+      "successful_reads": {
+        "PRD_v1.docx": {
+          "round": 2,
+          "tool_call_id": "call_01_js0m6eMJmHbDvqWL5nGi9112"
+        },
+        "PRD_v2.docx": {
+          "round": 2,
+          "tool_call_id": "call_02_XJ0l1EmFfYB9f9Cxmp3K6692"
+        },
+        "会议纪要_1101.docx": {
+          "round": 2,
+          "tool_call_id": "call_03_LRbCJtuX6UgqqdF0hKoX8452"
+        },
+        "会议纪要_1105.docx": {
+          "round": 2,
+          "tool_call_id": "call_04_r4bCg4UEZyHQ8KBi2HMw5775"
+        },
+        "用户反馈.xlsx": {
+          "round": 2,
+          "tool_call_id": "call_05_DWHVmsMT8L0NeepzBkbd8883"
+        }
+      },
+      "searches": [
+        {
+          "round": 1,
+          "tool_call_id": "call_00_9klqKW4JoQVx8mHscZTr2133",
+          "query": "搜索",
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_sources": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "new_matching": [
+            "PRD_v1.docx",
+            "PRD_v2.docx",
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx",
+            "用户反馈.xlsx"
+          ],
+          "success": true,
+          "category": "new",
+          "after_first_complete": false
+        },
+        {
+          "round": 1,
+          "tool_call_id": "call_01_SPlmhQ0TFWl4t0Dg8vob5255",
+          "query": "搜索功能",
+          "files": [
+            "会议纪要_1101.docx",
+            "会议纪要_1105.docx"
+          ],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "seen",
+          "after_first_complete": true
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_00_ieFJM5Q7ARdeJgfXKJpK6230",
+          "query": "模拟源文件",
+          "files": [],
+          "new_sources": [],
+          "new_matching": [],
+          "success": true,
+          "category": "empty",
+          "after_first_complete": true
+        }
+      ],
+      "requests_after_first_complete": 2,
+      "searches_after_first_complete": 2,
+      "new_sources_after_first_complete": [],
+      "new_matching_after_first_complete": []
+    },
+    "scorer_final_score": 2,
+    "scorer_review_status": "automatic",
+    "actual_model": "deepseek-flash",
+    "task_path": "tasks/T03_R3_C",
+    "workspace_path": "workspaces/T03_R3_C"
+  }
+]

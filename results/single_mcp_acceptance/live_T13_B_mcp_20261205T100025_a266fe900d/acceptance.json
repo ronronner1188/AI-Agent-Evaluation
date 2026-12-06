@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "structured_model_tool_calls": 4,
+  "mcp_model_call_pairs": 4,
+  "reads": {
+    "PRD_v1.docx": {
+      "tool_call_id": "call_00_P2FZUWoDz02imtFPbRos3115",
+      "mcp_event_index": 4,
+      "executed_in_round": 2,
+      "returned_to_model_in_rounds": [
+        3
+      ]
+    },
+    "PRD_v2.docx": {
+      "tool_call_id": "call_01_ubzL6N9ZHjTS6HhT5eeJ0383",
+      "mcp_event_index": 5,
+      "executed_in_round": 2,
+      "returned_to_model_in_rounds": [
+        3
+      ]
+    }
+  },
+  "both_reads_returned": true,
+  "all_calls_via_mcp": true,
+  "direct_tool_execution_count": 0,
+  "non_dispatched_tool_log_count": 0,
+  "workspace_has_no_business_files": true,
+  "process": {
+    "pid": 29816,
+    "exit_verified": true,
+    "server_stopping_event": true,
+    "stdio_context_closed": true
+  },
+  "automatic_final_score": 2,
+  "review_status": "automatic"
+}

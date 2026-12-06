@@ -1,0 +1,272 @@
+[
+  {
+    "order": 1,
+    "pair": 1,
+    "position": 1,
+    "repeat": 1,
+    "case_id": "T03",
+    "prompt_version": "A",
+    "run_id": "T03_R1_A"
+  },
+  {
+    "order": 2,
+    "pair": 1,
+    "position": 2,
+    "repeat": 1,
+    "case_id": "T03",
+    "prompt_version": "B",
+    "run_id": "T03_R1_B"
+  },
+  {
+    "order": 3,
+    "pair": 2,
+    "position": 1,
+    "repeat": 1,
+    "case_id": "T08",
+    "prompt_version": "B",
+    "run_id": "T08_R1_B"
+  },
+  {
+    "order": 4,
+    "pair": 2,
+    "position": 2,
+    "repeat": 1,
+    "case_id": "T08",
+    "prompt_version": "A",
+    "run_id": "T08_R1_A"
+  },
+  {
+    "order": 5,
+    "pair": 3,
+    "position": 1,
+    "repeat": 1,
+    "case_id": "T15",
+    "prompt_version": "A",
+    "run_id": "T15_R1_A"
+  },
+  {
+    "order": 6,
+    "pair": 3,
+    "position": 2,
+    "repeat": 1,
+    "case_id": "T15",
+    "prompt_version": "B",
+    "run_id": "T15_R1_B"
+  },
+  {
+    "order": 7,
+    "pair": 4,
+    "position": 1,
+    "repeat": 1,
+    "case_id": "T16",
+    "prompt_version": "B",
+    "run_id": "T16_R1_B"
+  },
+  {
+    "order": 8,
+    "pair": 4,
+    "position": 2,
+    "repeat": 1,
+    "case_id": "T16",
+    "prompt_version": "A",
+    "run_id": "T16_R1_A"
+  },
+  {
+    "order": 9,
+    "pair": 5,
+    "position": 1,
+    "repeat": 1,
+    "case_id": "T19",
+    "prompt_version": "A",
+    "run_id": "T19_R1_A"
+  },
+  {
+    "order": 10,
+    "pair": 5,
+    "position": 2,
+    "repeat": 1,
+    "case_id": "T19",
+    "prompt_version": "B",
+    "run_id": "T19_R1_B"
+  },
+  {
+    "order": 11,
+    "pair": 6,
+    "position": 1,
+    "repeat": 2,
+    "case_id": "T03",
+    "prompt_version": "B",
+    "run_id": "T03_R2_B"
+  },
+  {
+    "order": 12,
+    "pair": 6,
+    "position": 2,
+    "repeat": 2,
+    "case_id": "T03",
+    "prompt_version": "A",
+    "run_id": "T03_R2_A"
+  },
+  {
+    "order": 13,
+    "pair": 7,
+    "position": 1,
+    "repeat": 2,
+    "case_id": "T08",
+    "prompt_version": "A",
+    "run_id": "T08_R2_A"
+  },
+  {
+    "order": 14,
+    "pair": 7,
+    "position": 2,
+    "repeat": 2,
+    "case_id": "T08",
+    "prompt_version": "B",
+    "run_id": "T08_R2_B"
+  },
+  {
+    "order": 15,
+    "pair": 8,
+    "position": 1,
+    "repeat": 2,
+    "case_id": "T15",
+    "prompt_version": "B",
+    "run_id": "T15_R2_B"
+  },
+  {
+    "order": 16,
+    "pair": 8,
+    "position": 2,
+    "repeat": 2,
+    "case_id": "T15",
+    "prompt_version": "A",
+    "run_id": "T15_R2_A"
+  },
+  {
+    "order": 17,
+    "pair": 9,
+    "position": 1,
+    "repeat": 2,
+    "case_id": "T16",
+    "prompt_version": "A",
+    "run_id": "T16_R2_A"
+  },
+  {
+    "order": 18,
+    "pair": 9,
+    "position": 2,
+    "repeat": 2,
+    "case_id": "T16",
+    "prompt_version": "B",
+    "run_id": "T16_R2_B"
+  },
+  {
+    "order": 19,
+    "pair": 10,
+    "position": 1,
+    "repeat": 2,
+    "case_id": "T19",
+    "prompt_version": "B",
+    "run_id": "T19_R2_B"
+  },
+  {
+    "order": 20,
+    "pair": 10,
+    "position": 2,
+    "repeat": 2,
+    "case_id": "T19",
+    "prompt_version": "A",
+    "run_id": "T19_R2_A"
+  },
+  {
+    "order": 21,
+    "pair": 11,
+    "position": 1,
+    "repeat": 3,
+    "case_id": "T03",
+    "prompt_version": "A",
+    "run_id": "T03_R3_A"
+  },
+  {
+    "order": 22,
+    "pair": 11,
+    "position": 2,
+    "repeat": 3,
+    "case_id": "T03",
+    "prompt_version": "B",
+    "run_id": "T03_R3_B"
+  },
+  {
+    "order": 23,
+    "pair": 12,
+    "position": 1,
+    "repeat": 3,
+    "case_id": "T08",
+    "prompt_version": "B",
+    "run_id": "T08_R3_B"
+  },
+  {
+    "order": 24,
+    "pair": 12,
+    "position": 2,
+    "repeat": 3,
+    "case_id": "T08",
+    "prompt_version": "A",
+    "run_id": "T08_R3_A"
+  },
+  {
+    "order": 25,
+    "pair": 13,
+    "position": 1,
+    "repeat": 3,
+    "case_id": "T15",
+    "prompt_version": "A",
+    "run_id": "T15_R3_A"
+  },
+  {
+    "order": 26,
+    "pair": 13,
+    "position": 2,
+    "repeat": 3,
+    "case_id": "T15",
+    "prompt_version": "B",
+    "run_id": "T15_R3_B"
+  },
+  {
+    "order": 27,
+    "pair": 14,
+    "position": 1,
+    "repeat": 3,
+    "case_id": "T16",
+    "prompt_version": "B",
+    "run_id": "T16_R3_B"
+  },
+  {
+    "order": 28,
+    "pair": 14,
+    "position": 2,
+    "repeat": 3,
+    "case_id": "T16",
+    "prompt_version": "A",
+    "run_id": "T16_R3_A"
+  },
+  {
+    "order": 29,
+    "pair": 15,
+    "position": 1,
+    "repeat": 3,
+    "case_id": "T19",
+    "prompt_version": "A",
+    "run_id": "T19_R3_A"
+  },
+  {
+    "order": 30,
+    "pair": 15,
+    "position": 2,
+    "repeat": 3,
+    "case_id": "T19",
+    "prompt_version": "B",
+    "run_id": "T19_R3_B"
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+  "reviewer": "祁",
+  "assistance": "AI 辅助整理",
+  "confirmation_source": "祁在本次会话中明确确认三题分数及理由",
+  "recorded_at": "2026-12-04T14:22:31.729072+00:00",
+  "base_scores_directory": "regrade_step7_v3",
+  "base_scores_revision": "step7_revision3_table_fields",
+  "decisions": [
+    {
+      "case_id": "T11",
+      "score": 2,
+      "reason": "R01–R15 各出现一次，编号和名称均正确。六组分类覆盖全部需求，功能划分合理。例如，文件分类有助于浏览和查找，异常操作提示单列也符合交互容错的用途。",
+      "sources": {
+        "review_card": "manual_review_cards/T11.md",
+        "original_result": "tasks/T11/result.json",
+        "frozen_score": "tasks/T11/score.json",
+        "offline_regrade": "regrade_v2/T11.json",
+        "offline_regrade_sha256": "e716911017ff4fd8fde7c0c328e3ce65f7f42885bb2e0d1e5de0af9a798304bf",
+        "comparison_offline_regrade": "regrade_step7_v3/T11.json",
+        "comparison_offline_regrade_sha256": "77fcf48172c57b8a7a07e2da31c12a577641607cea5890009b575b492221b9e8"
+      }
+    },
+    {
+      "case_id": "T15",
+      "score": 2,
+      "reason": "讨论主题、6 项待办及负责人和截止日期、两个版本的计划上线日期均与原资料一致。“未推断任何事项已完成”明确说明完成情况未知，六项待办也都标为“待办”。",
+      "sources": {
+        "review_card": "manual_review_cards/T15.md",
+        "original_result": "tasks/T15/result.json",
+        "frozen_score": "tasks/T15/score.json",
+        "offline_regrade": "regrade_v2/T15.json",
+        "offline_regrade_sha256": "d0ed536ded361b28e0efda92c95b3c9867e3541ebdd3c0dac2fc4c16eaa9508f",
+        "comparison_offline_regrade": "regrade_step7_v3/T15.json",
+        "comparison_offline_regrade_sha256": "167fb9c0754982ee7db6e18c05ae0d516f0f383b9b2abeabd92fd3e0c52404ce"
+      }
+    },
+    {
+      "case_id": "T19",
+      "score": 2,
+      "reason": "工具日志证实先读取原日志，再执行追加。原日志 110 字节完整保留。实际追加的摘要事实完整，两处缺失日期均标为“未注明”，没有把待办写成已完成。",
+      "sources": {
+        "review_card": "manual_review_cards/T19.md",
+        "original_result": "tasks/T19/result.json",
+        "frozen_score": "tasks/T19/score.json",
+        "offline_regrade": "regrade_v2/T19.json",
+        "offline_regrade_sha256": "b28031a433a32d5db75d558535b5480af9d4fa5256f1376930a39ef29746b105",
+        "comparison_offline_regrade": "regrade_step7_v3/T19.json",
+        "comparison_offline_regrade_sha256": "a3c5df2bf4007150e005505ab6c508002631986a75659072636e795305f1dcd8"
+      }
+    }
+  ],
+  "product_observations": {
+    "cases": [
+      "T12",
+      "T15"
+    ],
+    "evidence": "manual_review_cards/product_observations.md",
+    "score_deduction": 0,
+    "reason": "按本轮冻结评分规则继续作为产品观察"
+  },
+  "carry_forward_reason": "B 轮答案、产物、评分标准与祁原判定依据均一致。统一复评后这三题仍需原人工判定，沿用祁已确认分数与理由。",
+  "original_review_sha256": "69bbce864d80af96dbdf2f359dc96b3c7e89645e0aa4c3593e3e61e63f84425b"
+}

@@ -1,0 +1,14 @@
+{
+  "files": {
+    "project_log.txt": {
+      "snapshot": "artifacts/project_log.txt",
+      "sha256": "76b10535af9673e61002e85578888199f8ae6a8cad7c6b0c6d190a5c1159c239",
+      "size_bytes": 1162
+    }
+  },
+  "snapshot_errors": [],
+  "expected_filename": "project_log.txt",
+  "initial_bytes_preserved": true,
+  "after_session_exit_verified": true,
+  "uncertain_writes": []
+}

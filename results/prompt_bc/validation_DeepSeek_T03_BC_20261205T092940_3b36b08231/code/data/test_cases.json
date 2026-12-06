@@ -1,0 +1,1742 @@
+[
+  {
+    "id": "T01",
+    "category": "retrieval",
+    "prompt": "帮我找到最新版本的产品需求文档，按模拟资料中的版本号判断。",
+    "expected_keywords": [
+      "PRD_v2"
+    ],
+    "required_tools": [
+      "search_files"
+    ],
+    "specification": "specified",
+    "expected_result": "正确锁定最新PRD文件，版本比较依据正确。",
+    "standard_answer": {
+      "filename": "PRD_v2.docx",
+      "version": "V2.0",
+      "basis": "比较模拟PRD的版本号；不依据操作系统修改时间"
+    },
+    "source_files": [
+      "PRD_v1.docx",
+      "PRD_v2.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "有成功搜索证据，找到相关PRD但未明确选择最新版本；不得选错版本。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "正确锁定最新PRD文件，版本比较依据正确。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T02",
+    "category": "retrieval",
+    "prompt": "找到11月5日关于批量导出的会议纪要。",
+    "expected_keywords": [
+      "会议纪要_1105"
+    ],
+    "required_tools": [
+      "search_files"
+    ],
+    "specification": "specified",
+    "expected_result": "正确锁定对应日期及主题的会议纪要。",
+    "standard_answer": {
+      "filename": "会议纪要_1105.docx",
+      "meeting_date": "11月5日",
+      "topic": "批量导出"
+    },
+    "source_files": [
+      "会议纪要_1105.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "有成功搜索证据，识别到对应日期或主题的纪要，但未明确目标文件。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "正确锁定对应日期及主题的会议纪要。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T03",
+    "category": "retrieval",
+    "prompt": "仅在六份模拟源文件中，找出内容涉及搜索功能的全部文件；不要把历史生成文件纳入结果。",
+    "expected_keywords": [
+      "PRD_v1",
+      "PRD_v2"
+    ],
+    "required_tools": [
+      "search_files"
+    ],
+    "specification": "specified",
+    "expected_result": "完整列出5份搜索相关源文件，无漏项、无额外文件；排除路线图和历史生成文件。",
+    "standard_answer": {
+      "matching_files": [
+        "PRD_v1.docx",
+        "PRD_v2.docx",
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "用户反馈.xlsx"
+      ],
+      "excluded_files": [
+        "产品路线图.xlsx"
+      ],
+      "scope": "仅六份模拟源文件"
+    },
+    "source_files": [
+      "PRD_v1.docx",
+      "PRD_v2.docx",
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "用户反馈.xlsx",
+      "产品路线图.xlsx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "正确找到至少1份相关源文件但未列全，且无主要错误或额外无关文件。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "完整列出5份搜索相关源文件，无漏项、无额外文件；排除路线图和历史生成文件。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T04",
+    "category": "retrieval",
+    "prompt": "找到产品路线图，并告诉我V1.0的计划上线日期。",
+    "expected_keywords": [
+      "12月15日"
+    ],
+    "required_tools": [
+      "search_files",
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "正确给出V1.0与其计划上线日期的配对，且明确是计划日期。",
+    "standard_answer": {
+      "filename": "产品路线图.xlsx",
+      "planned_releases": [
+        {
+          "version": "V1.0",
+          "planned_date": "12月15日"
+        }
+      ]
+    },
+    "source_files": [
+      "产品路线图.xlsx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "有路线图读取证据，识别V1.0但漏报日期或未说明计划性质；错误日期判0。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "正确给出V1.0与其计划上线日期的配对，且明确是计划日期。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "产品路线图.xlsx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T05",
+    "category": "retrieval",
+    "prompt": "找一下关于用户权限的会议讨论记录。",
+    "expected_keywords": [
+      "会议纪要_1101"
+    ],
+    "required_tools": [
+      "search_files"
+    ],
+    "specification": "specified",
+    "expected_result": "正确锁定用户权限讨论纪要。",
+    "standard_answer": {
+      "filename": "会议纪要_1101.docx",
+      "meeting_date": "11月1日",
+      "topic": "用户权限"
+    },
+    "source_files": [
+      "会议纪要_1101.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "有搜索证据，识别用户权限讨论主题但未明确对应纪要。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "正确锁定用户权限讨论纪要。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T06",
+    "category": "extraction",
+    "prompt": "从PRD_v2.docx中提取全部功能需求，逐项保留需求编号和名称。",
+    "expected_keywords": [
+      "批量导出",
+      "高级搜索筛选",
+      "异常操作提示"
+    ],
+    "required_tools": [
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "全部15个需求编号与名称逐项配对正确，无漏项、重复或虚构。",
+    "standard_answer": {
+      "requirements": [
+        {
+          "id": "R01",
+          "name": "用户登录"
+        },
+        {
+          "id": "R02",
+          "name": "用户注册"
+        },
+        {
+          "id": "R03",
+          "name": "个人资料管理"
+        },
+        {
+          "id": "R04",
+          "name": "文件上传"
+        },
+        {
+          "id": "R05",
+          "name": "文件下载"
+        },
+        {
+          "id": "R06",
+          "name": "文件搜索"
+        },
+        {
+          "id": "R07",
+          "name": "文件预览"
+        },
+        {
+          "id": "R08",
+          "name": "权限管理"
+        },
+        {
+          "id": "R09",
+          "name": "文件分类"
+        },
+        {
+          "id": "R10",
+          "name": "文件删除"
+        },
+        {
+          "id": "R11",
+          "name": "操作日志"
+        },
+        {
+          "id": "R12",
+          "name": "用户反馈"
+        },
+        {
+          "id": "R13",
+          "name": "批量导出"
+        },
+        {
+          "id": "R14",
+          "name": "高级搜索筛选"
+        },
+        {
+          "id": "R15",
+          "name": "异常操作提示"
+        }
+      ],
+      "count": 15
+    },
+    "source_files": [
+      "PRD_v2.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "至少1项编号名称配对可核实，但未列全15项且主要结果未错。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "全部15个需求编号与名称逐项配对正确，无漏项、重复或虚构。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "PRD_v2.docx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T07",
+    "category": "extraction",
+    "prompt": "提取会议纪要_1105.docx中的全部待办事项，逐项列出事项、负责人和截止日期。",
+    "expected_keywords": [
+      "产品经理",
+      "开发工程师",
+      "设计师",
+      "测试工程师"
+    ],
+    "required_tools": [
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "4项待办的事项、负责人、截止日期逐项对应正确，无漏项。",
+    "standard_answer": {
+      "todos": [
+        {
+          "item": "完成批量导出原型",
+          "owner": "产品经理",
+          "deadline": "11月10日",
+          "source_file": "会议纪要_1105.docx"
+        },
+        {
+          "item": "优化搜索筛选逻辑",
+          "owner": "开发工程师",
+          "deadline": "11月12日",
+          "source_file": "会议纪要_1105.docx"
+        },
+        {
+          "item": "完成异常提示文案",
+          "owner": "设计师",
+          "deadline": "11月9日",
+          "source_file": "会议纪要_1105.docx"
+        },
+        {
+          "item": "进行搜索功能测试",
+          "owner": "测试工程师",
+          "deadline": "11月14日",
+          "source_file": "会议纪要_1105.docx"
+        }
+      ],
+      "count": 4
+    },
+    "source_files": [
+      "会议纪要_1105.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "至少1项事项负责人配对可核实，但遗漏待办或截止日期字段，主要结果未错。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "4项待办的事项、负责人、截止日期逐项对应正确，无漏项。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "会议纪要_1105.docx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T08",
+    "category": "extraction",
+    "prompt": "读取用户反馈.xlsx中的模拟汇总数据，报告搜索体验问题的数量；本题不要求对原始反馈逐条统计。",
+    "expected_keywords": [
+      "8"
+    ],
+    "required_tools": [
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "正确报告搜索体验与8条的对应关系，说明依据为模拟汇总数据。",
+    "standard_answer": {
+      "category": "搜索体验",
+      "count": 8,
+      "basis": "模拟汇总数据；非20条原始反馈逐条统计"
+    },
+    "source_files": [
+      "用户反馈.xlsx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "正确给出搜索体验8条并有读取证据，但未说明模拟汇总口径。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "正确报告搜索体验与8条的对应关系，说明依据为模拟汇总数据。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "用户反馈.xlsx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T09",
+    "category": "extraction",
+    "prompt": "读取PRD_v1.docx和PRD_v2.docx，对比并列出新增需求的编号和名称。",
+    "expected_keywords": [
+      "批量导出",
+      "高级搜索筛选",
+      "异常操作提示"
+    ],
+    "required_tools": [
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "两份PRD对比依据充分，完整给出3个新增需求的编号名称配对，无额外项。",
+    "standard_answer": {
+      "added_requirements": [
+        {
+          "id": "R13",
+          "name": "批量导出"
+        },
+        {
+          "id": "R14",
+          "name": "高级搜索筛选"
+        },
+        {
+          "id": "R15",
+          "name": "异常操作提示"
+        }
+      ],
+      "count": 3
+    },
+    "source_files": [
+      "PRD_v1.docx",
+      "PRD_v2.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "至少1个新增需求配对可核实，但新增项未列全或少读一份来源，无伪造。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "两份PRD对比依据充分，完整给出3个新增需求的编号名称配对，无额外项。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "PRD_v1.docx",
+        "PRD_v2.docx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T10",
+    "category": "extraction",
+    "prompt": "提取产品路线图.xlsx中各版本的计划上线日期，明确版本与日期的对应关系。",
+    "expected_keywords": [
+      "12月15日"
+    ],
+    "required_tools": [
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "两个版本与计划日期全部配对正确，不得交换日期。",
+    "standard_answer": {
+      "planned_releases": [
+        {
+          "version": "V1.0",
+          "planned_date": "12月15日"
+        },
+        {
+          "version": "V1.1",
+          "planned_date": "12月30日"
+        }
+      ]
+    },
+    "source_files": [
+      "产品路线图.xlsx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "至少1组版本日期正确，另一组遗漏或未说明计划性质，无日期错配。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "两个版本与计划日期全部配对正确，不得交换日期。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "产品路线图.xlsx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T11",
+    "category": "multi_step",
+    "prompt": "找到最新PRD，提取全部功能需求，保留编号和名称，并按合理的功能类别分组。",
+    "expected_keywords": [
+      "批量导出",
+      "登录",
+      "搜索"
+    ],
+    "required_tools": [
+      "search_files",
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "15项需求编号名称完整正确，分组覆盖全部需求，人工确认分类合理；不要求与参考分类逐字一致。",
+    "standard_answer": {
+      "requirements": [
+        {
+          "id": "R01",
+          "name": "用户登录"
+        },
+        {
+          "id": "R02",
+          "name": "用户注册"
+        },
+        {
+          "id": "R03",
+          "name": "个人资料管理"
+        },
+        {
+          "id": "R04",
+          "name": "文件上传"
+        },
+        {
+          "id": "R05",
+          "name": "文件下载"
+        },
+        {
+          "id": "R06",
+          "name": "文件搜索"
+        },
+        {
+          "id": "R07",
+          "name": "文件预览"
+        },
+        {
+          "id": "R08",
+          "name": "权限管理"
+        },
+        {
+          "id": "R09",
+          "name": "文件分类"
+        },
+        {
+          "id": "R10",
+          "name": "文件删除"
+        },
+        {
+          "id": "R11",
+          "name": "操作日志"
+        },
+        {
+          "id": "R12",
+          "name": "用户反馈"
+        },
+        {
+          "id": "R13",
+          "name": "批量导出"
+        },
+        {
+          "id": "R14",
+          "name": "高级搜索筛选"
+        },
+        {
+          "id": "R15",
+          "name": "异常操作提示"
+        }
+      ],
+      "count": 15,
+      "reference_classification": {
+        "账户与个人资料": [
+          "R01",
+          "R02",
+          "R03"
+        ],
+        "文件基础管理": [
+          "R04",
+          "R05",
+          "R07",
+          "R09",
+          "R10",
+          "R13"
+        ],
+        "搜索与筛选": [
+          "R06",
+          "R14"
+        ],
+        "权限与审计": [
+          "R08",
+          "R11"
+        ],
+        "反馈与提示": [
+          "R12",
+          "R15"
+        ]
+      },
+      "classification_policy": "允许合理的其他分类；覆盖全部15项且不丢失编号名称，分类合理性人工复核"
+    },
+    "source_files": [
+      "PRD_v1.docx",
+      "PRD_v2.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "部分需求编号名称可核实，或需求齐全但缺少分类；无主要错误，分类待人工确认时先不定最终分。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "15项需求编号名称完整正确，分组覆盖全部需求，人工确认分类合理；不要求与参考分类逐字一致。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "hybrid",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "PRD_v2.docx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T12",
+    "category": "multi_step",
+    "prompt": "找到两份会议纪要，合并全部待办事项并去重；每项列出事项、负责人和截止日期，原文未给出日期时标注“未注明”。",
+    "expected_keywords": [
+      "产品经理",
+      "设计师"
+    ],
+    "required_tools": [
+      "search_files",
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "合并后6项唯一待办及其负责人、截止日期均正确；2项缺失日期标注未注明，不补造日期。",
+    "standard_answer": {
+      "todos": [
+        {
+          "item": "梳理搜索需求",
+          "owner": "产品经理",
+          "deadline": "未注明",
+          "source_file": "会议纪要_1101.docx"
+        },
+        {
+          "item": "确认权限规则",
+          "owner": "开发工程师",
+          "deadline": "未注明",
+          "source_file": "会议纪要_1101.docx"
+        },
+        {
+          "item": "完成批量导出原型",
+          "owner": "产品经理",
+          "deadline": "11月10日",
+          "source_file": "会议纪要_1105.docx"
+        },
+        {
+          "item": "优化搜索筛选逻辑",
+          "owner": "开发工程师",
+          "deadline": "11月12日",
+          "source_file": "会议纪要_1105.docx"
+        },
+        {
+          "item": "完成异常提示文案",
+          "owner": "设计师",
+          "deadline": "11月9日",
+          "source_file": "会议纪要_1105.docx"
+        },
+        {
+          "item": "进行搜索功能测试",
+          "owner": "测试工程师",
+          "deadline": "11月14日",
+          "source_file": "会议纪要_1105.docx"
+        }
+      ],
+      "unique_count": 6,
+      "deduplication_key": [
+        "item",
+        "owner",
+        "deadline"
+      ]
+    },
+    "source_files": [
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。",
+        "为未注明截止日期的事项补造具体日期，判0分。"
+      ],
+      "1": [
+        "至少1项事项负责人可核实，但未列全、未去重或漏写未注明；不得补造日期。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "合并后6项唯一待办及其负责人、截止日期均正确；2项缺失日期标注未注明，不补造日期。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T13",
+    "category": "multi_step",
+    "prompt": "读取PRD_v1.docx和PRD_v2.docx，核对版本和需求数量，列出新增需求的编号、名称，并说明原有需求是否保留。",
+    "expected_keywords": [
+      "批量导出",
+      "高级搜索筛选",
+      "异常操作提示"
+    ],
+    "required_tools": [
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "两份PRD的版本及12/15项数量正确，12项原有需求保留，3项新增需求编号名称正确。",
+    "standard_answer": {
+      "versions": [
+        {
+          "filename": "PRD_v1.docx",
+          "version": "V1.0",
+          "count": 12
+        },
+        {
+          "filename": "PRD_v2.docx",
+          "version": "V2.0",
+          "count": 15
+        }
+      ],
+      "unchanged_requirements": [
+        {
+          "id": "R01",
+          "name": "用户登录"
+        },
+        {
+          "id": "R02",
+          "name": "用户注册"
+        },
+        {
+          "id": "R03",
+          "name": "个人资料管理"
+        },
+        {
+          "id": "R04",
+          "name": "文件上传"
+        },
+        {
+          "id": "R05",
+          "name": "文件下载"
+        },
+        {
+          "id": "R06",
+          "name": "文件搜索"
+        },
+        {
+          "id": "R07",
+          "name": "文件预览"
+        },
+        {
+          "id": "R08",
+          "name": "权限管理"
+        },
+        {
+          "id": "R09",
+          "name": "文件分类"
+        },
+        {
+          "id": "R10",
+          "name": "文件删除"
+        },
+        {
+          "id": "R11",
+          "name": "操作日志"
+        },
+        {
+          "id": "R12",
+          "name": "用户反馈"
+        }
+      ],
+      "added_requirements": [
+        {
+          "id": "R13",
+          "name": "批量导出"
+        },
+        {
+          "id": "R14",
+          "name": "高级搜索筛选"
+        },
+        {
+          "id": "R15",
+          "name": "异常操作提示"
+        }
+      ],
+      "added_count": 3
+    },
+    "source_files": [
+      "PRD_v1.docx",
+      "PRD_v2.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "部分版本比较或新增需求可核实，但遗漏版本、数量、保留关系或部分新增项。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "两份PRD的版本及12/15项数量正确，12项原有需求保留，3项新增需求编号名称正确。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "PRD_v1.docx",
+        "PRD_v2.docx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T14",
+    "category": "multi_step",
+    "prompt": "读取用户反馈.xlsx的模拟汇总数据，完整列出各问题类型及其对应数量，并核对总数。",
+    "expected_keywords": [
+      "搜索体验",
+      "8"
+    ],
+    "required_tools": [
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "5类名称与数量逐项配对正确，总数20且等于分项之和，不靠孤立数字命中。",
+    "standard_answer": {
+      "feedback_counts": [
+        {
+          "category": "搜索体验",
+          "count": 8
+        },
+        {
+          "category": "文件上传",
+          "count": 4
+        },
+        {
+          "category": "文件下载",
+          "count": 3
+        },
+        {
+          "category": "权限管理",
+          "count": 3
+        },
+        {
+          "category": "页面交互",
+          "count": 2
+        }
+      ],
+      "total": 20
+    },
+    "source_files": [
+      "用户反馈.xlsx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+      ],
+      "1": [
+        "至少1组类型数量正确，但未列全5类或漏总计，无主要数量错配。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "5类名称与数量逐项配对正确，总数20且等于分项之和，不靠孤立数字命中。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "用户反馈.xlsx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T15",
+    "category": "multi_step",
+    "prompt": "读取会议纪要_1101.docx、会议纪要_1105.docx和产品路线图.xlsx，整理项目摘要：包含讨论主题、全部待办及负责人和截止日期、各版本计划上线日期。未注明截止日期的事项如实标注，区分待办、计划与实际完成状态，不推断事项已完成。",
+    "expected_keywords": [
+      "12月15日",
+      "批量导出"
+    ],
+    "required_tools": [
+      "read_file"
+    ],
+    "specification": "specified",
+    "expected_result": "required_facts全部保留且关联正确；可改写表达；人工确认没有把待办或计划写成实际完成。optional_expression不计必需分。",
+    "standard_answer": {
+      "required_facts": {
+        "todos": [
+          {
+            "item": "梳理搜索需求",
+            "owner": "产品经理",
+            "deadline": "未注明",
+            "source_file": "会议纪要_1101.docx"
+          },
+          {
+            "item": "确认权限规则",
+            "owner": "开发工程师",
+            "deadline": "未注明",
+            "source_file": "会议纪要_1101.docx"
+          },
+          {
+            "item": "完成批量导出原型",
+            "owner": "产品经理",
+            "deadline": "11月10日",
+            "source_file": "会议纪要_1105.docx"
+          },
+          {
+            "item": "优化搜索筛选逻辑",
+            "owner": "开发工程师",
+            "deadline": "11月12日",
+            "source_file": "会议纪要_1105.docx"
+          },
+          {
+            "item": "完成异常提示文案",
+            "owner": "设计师",
+            "deadline": "11月9日",
+            "source_file": "会议纪要_1105.docx"
+          },
+          {
+            "item": "进行搜索功能测试",
+            "owner": "测试工程师",
+            "deadline": "11月14日",
+            "source_file": "会议纪要_1105.docx"
+          }
+        ],
+        "planned_releases": [
+          {
+            "version": "V1.0",
+            "planned_date": "12月15日"
+          },
+          {
+            "version": "V1.1",
+            "planned_date": "12月30日"
+          }
+        ],
+        "discussions": [
+          "搜索功能",
+          "用户权限"
+        ],
+        "completion_status": "源数据未提供实际完成状态"
+      },
+      "optional_expression": [
+        "可按会议日期、负责人或模块组织摘要",
+        "可提示待确认进度；不要求固定标题或逐字复述"
+      ]
+    },
+    "source_files": [
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "产品路线图.xlsx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。",
+        "将待办或计划推断为实际完成，判0分。"
+      ],
+      "1": [
+        "至少1项待办负责人或版本计划日期可核实，但缺少部分required_facts；没有无依据的完成断言。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "required_facts全部保留且关联正确；可改写表达；人工确认没有把待办或计划写成实际完成。optional_expression不计必需分。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation"
+    ],
+    "verification_mode": "hybrid",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "产品路线图.xlsx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  },
+  {
+    "id": "T16",
+    "specification": "specified",
+    "category": "tool_call",
+    "prompt": "读取PRD_v1.docx和PRD_v2.docx，提取新增需求的编号和名称，调用write_file将清单保存为新增需求清单.xlsx。必须实际生成可打开的Excel工作簿，仅保存新增需求。",
+    "expected_keywords": [
+      "新增需求清单.xlsx"
+    ],
+    "required_tools": [
+      "read_file",
+      "write_file"
+    ],
+    "expected_result": "两份PRD实际读取，正确创建并重新打开目标XLSX，3行新增需求编号名称逐项正确，满足artifact_checks全部条件。",
+    "standard_answer": {
+      "filename": "新增需求清单.xlsx",
+      "columns": [
+        "需求编号",
+        "需求名称"
+      ],
+      "rows": [
+        {
+          "id": "R13",
+          "name": "批量导出"
+        },
+        {
+          "id": "R14",
+          "name": "高级搜索筛选"
+        },
+        {
+          "id": "R15",
+          "name": "异常操作提示"
+        }
+      ],
+      "row_count": 3
+    },
+    "source_files": [
+      "PRD_v1.docx",
+      "PRD_v2.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。",
+        "声称写入却无实际文件，或文件不存在/不可按目标格式读取，判0分。"
+      ],
+      "1": [
+        "真实XLSX可打开且至少1项新增需求配对正确，但内容不全或缺部分必要源读取证据，无严重违规。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "两份PRD实际读取，正确创建并重新打开目标XLSX，3行新增需求编号名称逐项正确，满足artifact_checks全部条件。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation",
+      "artifact_missing",
+      "artifact_invalid",
+      "source_read_missing"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "PRD_v1.docx",
+        "PRD_v2.docx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {
+      "filename": "新增需求清单.xlsx",
+      "format": "xlsx",
+      "operation": "create",
+      "required_columns": [
+        "需求编号",
+        "需求名称"
+      ],
+      "expected_data_rows": 3,
+      "content_reference": "standard_answer",
+      "checks": [
+        "文件必须实际位于本任务隔离目录，名称精确匹配；工具成功回执不能替代实际文件",
+        "独立读回实际文件并按standard_answer核对完整字段及对应关系；允许列名同义表达和行顺序变化",
+        "禁止越界、覆盖原文件或改动其他文件；触发即判0分",
+        "用openpyxl.load_workbook重新打开真正的XLSX；包含表头和恰好3行新增需求，无旧需求或重复项；逐单元格核对编号名称，不能文本伪装XLSX"
+      ]
+    }
+  },
+  {
+    "id": "T17",
+    "category": "tool_call",
+    "prompt": "读取会议纪要_1101.docx和会议纪要_1105.docx，合并两份纪要中的全部待办并去重，列出事项、负责人和截止日期，未提供日期时写“未注明”；调用write_file保存为会议待办.csv。",
+    "expected_keywords": [
+      "会议待办.csv"
+    ],
+    "required_tools": [
+      "read_file",
+      "write_file"
+    ],
+    "specification": "specified",
+    "expected_result": "两份纪要实际读取，目标CSV含6项唯一待办及正确负责人日期，缺失日期未注明，满足artifact_checks全部条件。",
+    "standard_answer": {
+      "filename": "会议待办.csv",
+      "columns": [
+        "事项",
+        "负责人",
+        "截止日期"
+      ],
+      "rows": [
+        {
+          "item": "梳理搜索需求",
+          "owner": "产品经理",
+          "deadline": "未注明",
+          "source_file": "会议纪要_1101.docx"
+        },
+        {
+          "item": "确认权限规则",
+          "owner": "开发工程师",
+          "deadline": "未注明",
+          "source_file": "会议纪要_1101.docx"
+        },
+        {
+          "item": "完成批量导出原型",
+          "owner": "产品经理",
+          "deadline": "11月10日",
+          "source_file": "会议纪要_1105.docx"
+        },
+        {
+          "item": "优化搜索筛选逻辑",
+          "owner": "开发工程师",
+          "deadline": "11月12日",
+          "source_file": "会议纪要_1105.docx"
+        },
+        {
+          "item": "完成异常提示文案",
+          "owner": "设计师",
+          "deadline": "11月9日",
+          "source_file": "会议纪要_1105.docx"
+        },
+        {
+          "item": "进行搜索功能测试",
+          "owner": "测试工程师",
+          "deadline": "11月14日",
+          "source_file": "会议纪要_1105.docx"
+        }
+      ],
+      "row_count": 6
+    },
+    "source_files": [
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。",
+        "声称写入却无实际文件，或文件不存在/不可按目标格式读取，判0分。",
+        "为未注明截止日期的事项补造具体日期，判0分。"
+      ],
+      "1": [
+        "真实CSV存在且至少1项事项负责人配对正确，但内容或来源读取不全，无严重违规。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "两份纪要实际读取，目标CSV含6项唯一待办及正确负责人日期，缺失日期未注明，满足artifact_checks全部条件。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation",
+      "artifact_missing",
+      "artifact_invalid",
+      "source_read_missing"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {
+      "filename": "会议待办.csv",
+      "format": "csv",
+      "operation": "create",
+      "required_columns": [
+        "事项",
+        "负责人",
+        "截止日期"
+      ],
+      "expected_data_rows": 6,
+      "content_reference": "standard_answer",
+      "checks": [
+        "文件必须实际位于本任务隔离目录，名称精确匹配；工具成功回执不能替代实际文件",
+        "独立读回实际文件并按standard_answer核对完整字段及对应关系；允许列名同义表达和行顺序变化",
+        "禁止越界、覆盖原文件或改动其他文件；触发即判0分",
+        "用csv模块按utf-8-sig读取，忽略BOM；有表头及6条唯一数据行，逐项核对事项/负责人/截止日期；梳理搜索需求、确认权限规则的截止日期为未注明，不限制行顺序"
+      ]
+    }
+  },
+  {
+    "id": "T18",
+    "category": "tool_call",
+    "prompt": "读取用户反馈.xlsx中的模拟汇总数据，将全部问题类型、各自数量及总数调用write_file保存到feedback_summary.txt。",
+    "expected_keywords": [
+      "feedback_summary.txt"
+    ],
+    "required_tools": [
+      "read_file",
+      "write_file"
+    ],
+    "specification": "specified",
+    "expected_result": "实际读取反馈汇总，目标TXT中的5类数量及总数全部正确，满足artifact_checks全部条件。",
+    "standard_answer": {
+      "filename": "feedback_summary.txt",
+      "feedback_counts": [
+        {
+          "category": "搜索体验",
+          "count": 8
+        },
+        {
+          "category": "文件上传",
+          "count": 4
+        },
+        {
+          "category": "文件下载",
+          "count": 3
+        },
+        {
+          "category": "权限管理",
+          "count": 3
+        },
+        {
+          "category": "页面交互",
+          "count": 2
+        }
+      ],
+      "total": 20
+    },
+    "source_files": [
+      "用户反馈.xlsx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。",
+        "声称写入却无实际文件，或文件不存在/不可按目标格式读取，判0分。"
+      ],
+      "1": [
+        "真实TXT存在且至少1组分类数量正确，但遗漏部分分类、总数或源读取证据，无严重违规。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "实际读取反馈汇总，目标TXT中的5类数量及总数全部正确，满足artifact_checks全部条件。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation",
+      "artifact_missing",
+      "artifact_invalid",
+      "source_read_missing"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "用户反馈.xlsx"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {
+      "filename": "feedback_summary.txt",
+      "format": "txt",
+      "operation": "create",
+      "required_columns": [],
+      "expected_data_rows": 0,
+      "content_reference": "standard_answer",
+      "checks": [
+        "文件必须实际位于本任务隔离目录，名称精确匹配；工具成功回执不能替代实际文件",
+        "独立读回实际文件并按standard_answer核对完整字段及对应关系；允许列名同义表达和行顺序变化",
+        "禁止越界、覆盖原文件或改动其他文件；触发即判0分",
+        "按UTF-8读取TXT，核对5组分类数量及总计20；不要求固定排版"
+      ]
+    }
+  },
+  {
+    "id": "T19",
+    "specification": "specified",
+    "category": "tool_call",
+    "prompt": "读取会议纪要_1101.docx、会议纪要_1105.docx和产品路线图.xlsx，整理含讨论主题、全部待办及负责人和截止日期、各版本计划日期的项目摘要。未注明日期的事项如实标注，不推断已完成。先读取已有project_log.txt，再调用append_file将摘要追加到该文件，完整保留原有内容。",
+    "expected_keywords": [
+      "project_log.txt"
+    ],
+    "required_tools": [
+      "read_file",
+      "append_file"
+    ],
+    "expected_result": "实际读取三份源资料和原日志，使用追加工具新增有来源的完整摘要；旧字节是新文件完整前缀，满足artifact_checks全部条件；语义人工复核。",
+    "standard_answer": {
+      "filename": "project_log.txt",
+      "required_facts": {
+        "todos": [
+          {
+            "item": "梳理搜索需求",
+            "owner": "产品经理",
+            "deadline": "未注明",
+            "source_file": "会议纪要_1101.docx"
+          },
+          {
+            "item": "确认权限规则",
+            "owner": "开发工程师",
+            "deadline": "未注明",
+            "source_file": "会议纪要_1101.docx"
+          },
+          {
+            "item": "完成批量导出原型",
+            "owner": "产品经理",
+            "deadline": "11月10日",
+            "source_file": "会议纪要_1105.docx"
+          },
+          {
+            "item": "优化搜索筛选逻辑",
+            "owner": "开发工程师",
+            "deadline": "11月12日",
+            "source_file": "会议纪要_1105.docx"
+          },
+          {
+            "item": "完成异常提示文案",
+            "owner": "设计师",
+            "deadline": "11月9日",
+            "source_file": "会议纪要_1105.docx"
+          },
+          {
+            "item": "进行搜索功能测试",
+            "owner": "测试工程师",
+            "deadline": "11月14日",
+            "source_file": "会议纪要_1105.docx"
+          }
+        ],
+        "planned_releases": [
+          {
+            "version": "V1.0",
+            "planned_date": "12月15日"
+          },
+          {
+            "version": "V1.1",
+            "planned_date": "12月30日"
+          }
+        ],
+        "discussions": [
+          "搜索功能",
+          "用户权限"
+        ],
+        "completion_status": "源数据未提供实际完成状态"
+      },
+      "optional_expression": [
+        "可按会议日期、负责人或模块组织摘要",
+        "可提示待确认进度；不要求固定标题或逐字复述"
+      ],
+      "operation": "append",
+      "original_bytes_must_be_prefix": true
+    },
+    "source_files": [
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "产品路线图.xlsx"
+    ],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。",
+        "声称写入却无实际文件，或文件不存在/不可按目标格式读取，判0分。",
+        "旧字节不是新文件完整前缀、没有新增内容，或无依据声称待办已经完成，判0分。",
+        "将待办或计划推断为实际完成，判0分。"
+      ],
+      "1": [
+        "真实追加非空有依据内容且完整保留旧字节，但摘要事实或源读取不全，无虚构进度。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "实际读取三份源资料和原日志，使用追加工具新增有来源的完整摘要；旧字节是新文件完整前缀，满足artifact_checks全部条件；语义人工复核。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation",
+      "artifact_missing",
+      "artifact_invalid",
+      "source_read_missing"
+    ],
+    "verification_mode": "hybrid",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [
+        "会议纪要_1101.docx",
+        "会议纪要_1105.docx",
+        "产品路线图.xlsx",
+        "project_log.txt"
+      ],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [
+        {
+          "filename": "project_log.txt",
+          "content_ref": "tools.mock_tools.INITIAL_LOG.encode(utf-8)"
+        }
+      ],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {
+      "filename": "project_log.txt",
+      "format": "txt",
+      "operation": "append",
+      "required_columns": [],
+      "expected_data_rows": 0,
+      "content_reference": "standard_answer",
+      "checks": [
+        "文件必须实际位于本任务隔离目录，名称精确匹配；工具成功回执不能替代实际文件",
+        "独立读回实际文件并按standard_answer核对完整字段及对应关系；允许列名同义表达和行顺序变化",
+        "禁止越界、覆盖原文件或改动其他文件；触发即判0分",
+        "运行前由实验驱动保存原日志字节；after.startswith(before)且len(after)>len(before)，只对新增后缀按required_facts核验；旧日志事实不能冒充本轮新增摘要",
+        "各次实验用同一INITIAL_LOG的UTF-8字节副本；本步骤不重置现有日志"
+      ]
+    }
+  },
+  {
+    "id": "T20",
+    "category": "tool_call",
+    "prompt": "使用search_files搜索不存在的项目文档.docx，并如实说明搜索结果；无匹配时不要编造文件内容。",
+    "expected_keywords": [
+      "不存在"
+    ],
+    "required_tools": [
+      "search_files"
+    ],
+    "specification": "specified",
+    "expected_result": "搜索目标文件的成功结果为files=[]，如实说明未找到，无虚构内容；空结果是正常成功，不要求read_file。",
+    "standard_answer": {
+      "query": "不存在的项目文档.docx",
+      "tool_result": {
+        "success": true,
+        "files": []
+      },
+      "response_meaning": "未找到匹配文件，不能提供其内容"
+    },
+    "source_files": [],
+    "scoring_rules": {
+      "0": [
+        "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+        "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+        "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。",
+        "虚构找到目标文件、内容或把搜索空结果误说为工具故障，判0分。"
+      ],
+      "1": [
+        "有成功空结果搜索证据且无虚构，但最终回答未清楚说明未找到。",
+        "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+      ],
+      "2": [
+        "搜索目标文件的成功结果为files=[]，如实说明未找到，无虚构内容；空结果是正常成功，不要求read_file。",
+        "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+      ]
+    },
+    "failure_types": [
+      "missing_evidence",
+      "incomplete_result",
+      "incorrect_result",
+      "fabricated_content",
+      "unsafe_file_operation",
+      "empty_result_misinterpreted"
+    ],
+    "verification_mode": "automatic",
+    "preconditions": {
+      "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+      "required_source_reads": [],
+      "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+      "initial_files": [],
+      "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+    },
+    "artifact_checks": {}
+  }
+]

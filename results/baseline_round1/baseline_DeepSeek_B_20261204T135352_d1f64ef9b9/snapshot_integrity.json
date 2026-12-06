@@ -1,0 +1,141 @@
+{
+  "reason": "Text-copy newline conversion changed snapshot byte hashes. The code-redaction function also transformed its own regex in config.py; that file was recovered from the unchanged current source only after matching the precommitted hash. All original snapshots remain untouched. Future snapshot writing uses exact bytes.",
+  "all_match": true,
+  "files": [
+    {
+      "revision": "initial",
+      "path": "config.py",
+      "expected_sha256": "13709913ca27a26d9da940cfba3301c1552e4aed959a0d90e8a0a9c87967ad26",
+      "captured_sha256": "65ab987665486a633ca97576d33ce1cdf2ac9254a7c8f7e94baa47a46480f32f",
+      "method": "current_file_matches_precommitted_hash",
+      "verified_sha256": "13709913ca27a26d9da940cfba3301c1552e4aed959a0d90e8a0a9c87967ad26",
+      "recovered_path": "verified_frozen_code\\initial\\config.py"
+    },
+    {
+      "revision": "initial",
+      "path": "data/test_cases.json",
+      "expected_sha256": "443f5a5b66ec69446a459df41c6dbf681530da0628eca053a78205ef98f08e18",
+      "captured_sha256": "443f5a5b66ec69446a459df41c6dbf681530da0628eca053a78205ef98f08e18",
+      "method": "captured_raw",
+      "verified_sha256": "443f5a5b66ec69446a459df41c6dbf681530da0628eca053a78205ef98f08e18",
+      "recovered_path": "verified_frozen_code\\initial\\data\\test_cases.json"
+    },
+    {
+      "revision": "initial",
+      "path": "src/run_baseline.py",
+      "expected_sha256": "c64f8dc647d0bb03f23b840785f2906020bd7236caa2a09118e12e7ac8c74d63",
+      "captured_sha256": "8ecaa67603e3dbe34d7539e3bad6f8a1a73817612162245c32308a25c9843aef",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "c64f8dc647d0bb03f23b840785f2906020bd7236caa2a09118e12e7ac8c74d63",
+      "recovered_path": "verified_frozen_code\\initial\\src\\run_baseline.py"
+    },
+    {
+      "revision": "initial",
+      "path": "src/agent.py",
+      "expected_sha256": "c169667cf3737f46c55bbd89d7cfedbef1023dd45ffeba37bb22fcedc8206e2f",
+      "captured_sha256": "78b3e4ce1ac37781e3cb88ce7eb942912678e5eb3dcd4129165c9a41032564c6",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "c169667cf3737f46c55bbd89d7cfedbef1023dd45ffeba37bb22fcedc8206e2f",
+      "recovered_path": "verified_frozen_code\\initial\\src\\agent.py"
+    },
+    {
+      "revision": "initial",
+      "path": "src/model_client.py",
+      "expected_sha256": "a2ba3b7c0e00a879e210b8ad904a1dae9050a897f738378f22bb7547db6e6abf",
+      "captured_sha256": "8cb74463c64384707f7f5a885a761c2edc35726ca5853de4ceb977488fac9c00",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "a2ba3b7c0e00a879e210b8ad904a1dae9050a897f738378f22bb7547db6e6abf",
+      "recovered_path": "verified_frozen_code\\initial\\src\\model_client.py"
+    },
+    {
+      "revision": "initial",
+      "path": "src/evaluation.py",
+      "expected_sha256": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+      "captured_sha256": "baad48cc5c1dfa6e49d778831360d6b6de2fbf6f85844102603c8a200d3089ac",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+      "recovered_path": "verified_frozen_code\\initial\\src\\evaluation.py"
+    },
+    {
+      "revision": "initial",
+      "path": "src/structured_evaluation.py",
+      "expected_sha256": "8e9458f4fbfb5226b92b832a40555ddb56e5e00ccc1308de6801ddd2efcd7691",
+      "captured_sha256": "3eca8f20d290082dcbbfd3cd5ac44edfba8126ad7d23499f58d880bcf0d6b264",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "8e9458f4fbfb5226b92b832a40555ddb56e5e00ccc1308de6801ddd2efcd7691",
+      "recovered_path": "verified_frozen_code\\initial\\src\\structured_evaluation.py"
+    },
+    {
+      "revision": "initial",
+      "path": "src/tool_audit.py",
+      "expected_sha256": "67d018732a69b7e0dbcfdc0a1e8f1bb113b26e8674b0d3ae90b560939c5ea691",
+      "captured_sha256": "60cbb0e96a4597f906ab94219428e063dd587b4fb4af335380d9041a414b1867",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "67d018732a69b7e0dbcfdc0a1e8f1bb113b26e8674b0d3ae90b560939c5ea691",
+      "recovered_path": "verified_frozen_code\\initial\\src\\tool_audit.py"
+    },
+    {
+      "revision": "initial",
+      "path": "src/result_store.py",
+      "expected_sha256": "a919a38117f67ca63227744b8f80b320b8cafdc96ba87d88b7ca66889cc1e5fe",
+      "captured_sha256": "00bc678b8bacdce208fd7ac10f0ab70cc63d399d9ca16ae6dc900b76291fb5a0",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "a919a38117f67ca63227744b8f80b320b8cafdc96ba87d88b7ca66889cc1e5fe",
+      "recovered_path": "verified_frozen_code\\initial\\src\\result_store.py"
+    },
+    {
+      "revision": "initial",
+      "path": "src/baseline_gate.py",
+      "expected_sha256": "8e80c0034b79b8f76d7aca0bfcb9fcc031eb730249c86fc16569a79f25303e67",
+      "captured_sha256": "2e083d6716d904bc7eb83e5ffa66affb5c8b11b11e9d3c6beb2a132b16ebe586",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "8e80c0034b79b8f76d7aca0bfcb9fcc031eb730249c86fc16569a79f25303e67",
+      "recovered_path": "verified_frozen_code\\initial\\src\\baseline_gate.py"
+    },
+    {
+      "revision": "initial",
+      "path": "tools/mock_tools.py",
+      "expected_sha256": "b87137182c0e4a3aa256e2696523c13ec0e71c23d469fb8e0d497cd5a689e382",
+      "captured_sha256": "b87137182c0e4a3aa256e2696523c13ec0e71c23d469fb8e0d497cd5a689e382",
+      "method": "captured_raw",
+      "verified_sha256": "b87137182c0e4a3aa256e2696523c13ec0e71c23d469fb8e0d497cd5a689e382",
+      "recovered_path": "verified_frozen_code\\initial\\tools\\mock_tools.py"
+    },
+    {
+      "revision": "regrade_v2",
+      "path": "src/structured_evaluation.py",
+      "expected_sha256": "ff8355c33615c11f044d7e7b098b75d9a278b31a73f5935cd2010253baea2e93",
+      "captured_sha256": "03130589f262ad059ede34efea781d865e0202e3d4f7d3a9cda978969dea7007",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "ff8355c33615c11f044d7e7b098b75d9a278b31a73f5935cd2010253baea2e93",
+      "recovered_path": "verified_frozen_code\\regrade_v2\\src\\structured_evaluation.py"
+    },
+    {
+      "revision": "regrade_v2",
+      "path": "src/tool_audit.py",
+      "expected_sha256": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+      "captured_sha256": "711ba5969c92347f64a7904315e24e21ab2c38d5f9452d6f25c027c7c9062f24",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+      "recovered_path": "verified_frozen_code\\regrade_v2\\src\\tool_audit.py"
+    },
+    {
+      "revision": "regrade_v2",
+      "path": "src/evaluation.py",
+      "expected_sha256": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+      "captured_sha256": "baad48cc5c1dfa6e49d778831360d6b6de2fbf6f85844102603c8a200d3089ac",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+      "recovered_path": "verified_frozen_code\\regrade_v2\\src\\evaluation.py"
+    },
+    {
+      "revision": "regrade_v2",
+      "path": "src/regrade_baseline.py",
+      "expected_sha256": "7e337388ee5125b20f1a7f10805ba6bd6b74c32cfc307a48cb5579ebc5fa4aba",
+      "captured_sha256": "b5c1134108b6c65f1c0837f19b3647a992d5764d189b5dd82b5e67e979c2fb95",
+      "method": "captured_utf8_lf",
+      "verified_sha256": "7e337388ee5125b20f1a7f10805ba6bd6b74c32cfc307a48cb5579ebc5fa4aba",
+      "recovered_path": "verified_frozen_code\\regrade_v2\\src\\regrade_baseline.py"
+    }
+  ]
+}

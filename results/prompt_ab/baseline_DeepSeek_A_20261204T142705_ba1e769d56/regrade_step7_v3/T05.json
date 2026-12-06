@@ -1,0 +1,116 @@
+{
+  "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+  "timestamp": "2026-12-04T14:27:40.273536+00:00",
+  "started_at": "2026-12-04T14:27:40.273536+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T05",
+  "category": "retrieval",
+  "prompt_version": "A",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 4.947707,
+  "api_latency": 4.583746,
+  "tool_latency": 0.0024660000000000003,
+  "model_response_latency": 4.583746,
+  "prompt_tokens": 2100,
+  "completion_tokens": 284,
+  "total_tokens": 2384,
+  "tool_call_count": 3,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "我找到了关于用户权限的会议讨论记录，内容如下：\n\n**文件：会议纪要_1101.docx**\n\n**11月1日会议纪要**\n\n- **讨论内容**：搜索功能、用户权限\n- **待办事项**：\n  1. 梳理搜索需求，负责人：产品经理\n  2. 确认权限规则，负责人：开发工程师\n\n这份纪要中关于用户权限的部分比较简略，仅记录了\"确认权限规则\"这一待办项，由开发工程师负责，没有更详细的讨论细节。\n\n如果您需要更详细的权限讨论内容，我可以尝试用其他关键词（如\"权限规则\"\"访问控制\"\"角色\"等）再搜索一下，看是否有其他相关文件。需要我继续查找吗？",
+  "raw_tool_logs": "[{\"tool_call_id\": \"call_00_GHj8tnX3WUgU5jRyfseR6459\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"用户权限\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"用户权限\\\"}\", \"parsed_arguments\": {\"keyword\": \"用户权限\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"会议纪要_1101.docx\"]}, \"latency\": 0.001306}, {\"tool_call_id\": \"call_01_lh77Z5HX3hGgw5bBJXBk7908\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"权限 会议\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"权限 会议\\\"}\", \"parsed_arguments\": {\"keyword\": \"权限 会议\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": []}, \"latency\": 0.000992}, {\"tool_call_id\": \"call_00_GIqlzPrq2GeLw9UHNz7n5216\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"会议纪要_1101.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"会议纪要_1101.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"会议纪要_1101.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"会议纪要_1101.docx\", \"content\": \"\\n11月1日会议纪要\\n\\n讨论内容：搜索功能、用户权限。\\n\\n待办：\\n1. 梳理搜索需求，负责人：产品经理\\n2. 确认权限规则，负责人：开发工程师\\n\"}, \"latency\": 0.000168}]",
+  "expected_keywords": "[\"会议纪要_1101\"]",
+  "matched_keywords": "[\"会议纪要_1101\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "filename",
+      "status": "correct",
+      "evidence": "我找到了关于用户权限的会议讨论记录，内容如下：\n\n**文件：会议纪要_1101.docx**\n\n**11月1日会议纪要**\n\n- **讨论内容**：搜索功能、用户权限\n- **待办事项**：\n  1. 梳理搜索需求，负责人：产品经理\n  2. 确认权限规则，负责人：开发工程师\n\n这份纪要中关于用户权限的部分比较简略，仅记录了\"确认权限规则\"这一待办项，由开发工程师负责，没有更详细的讨论细节。\n\n如果您需要更详细的权限讨论内容，我可以尝试用其他关键词（如\"权限规则\"\"访问控制\"\"角色\"等）再搜索一下，看是否有其他相关文件。需要我继续查找吗？"
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_GHj8tnX3WUgU5jRyfseR6459",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_01_lh77Z5HX3hGgw5bBJXBk7908",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": false,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 2,
+      "tool_call_id": "call_00_GIqlzPrq2GeLw9UHNz7n5216",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 0.6666666666666666,
+  "required_tool_evidence": {
+    "search_files": true
+  },
+  "source_read_evidence": {},
+  "retrieval_evidence": {
+    "会议纪要_1101.docx": true
+  },
+  "source_read_coverage": null,
+  "artifact_evidence": {},
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "offline_only": true,
+  "revision_source_sha256": {
+    "src/structured_evaluation.py": "c50de7d6b086b5156717c11d65921d93ed6ec8db35b17c9da1b6b212334ffd61",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/regrade_baseline.py": "238b704c0c1373c739297507cd9351b9de278b5016b3ccd3f4f4de665ff1b8d0"
+  },
+  "original_score_path": "tasks/T05/score.json"
+}

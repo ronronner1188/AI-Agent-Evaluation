@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>MCP技术架构与运行说明</title>
+<style>body{max-width:1050px;margin:40px auto;padding:0 24px;font:16px/1.8 'Microsoft YaHei',sans-serif;color:#26343b}pre{white-space:pre-wrap;background:#f1f5f5;padding:18px}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #ccd;text-align:left}h2{color:#235e63}</style>
+<h1>企业办公 Agent MCP 接入：架构与运行说明</h1>
+<p>新增路径可选使用MCP；原Python工具、src/agent.py和历史A/B/C Prompt保留。Python 3.13；官方Python MCP SDK固定为1.26.0（v1接口，非第三方FastMCP包），stdio传输。API密钥仅在Agent进程读取，不传给MCP子进程。</p>
+<h2>1. 调用链与边界</h2>
+<pre>用户任务
+  → src/mcp_agent.py：统一Prompt MCP-B1
+  → src/mcp_client.py：启动本地子进程、initialize、tools/list
+  → discovered inputSchema → 模型Function Calling工具定义
+  → src/model_client.py → DeepSeek / Qwen API
+  → assistant.tool_calls → JSON解析 / Schema校验
+  → MCP Client tools/call（stdio JSON-RPC）
+  → mcp_server/server.py → tools.py → security.py
+  → tools/mock_tools.py（关闭内存资料源；复用磁盘读写业务）
+  → MCP CallToolResult（structuredContent / text / isError）
+  → tool消息 + 对应tool_call_id → 模型下一轮
+  → 最终回答 + 独立评分器验证真实文件与来源</pre>
+<p>Function Calling是模型选择工具的输出格式；MCP是应用连接工具服务的协议。MCP Server不是模型API，也不自行决定任务完成。Agent“final_answer”只表示模型正常结束；业务成功由评分器另行判断。</p>
+<h2>2. 文件与职责</h2>
+<table><tr><th>模块</th><th>职责</th></tr>
+<tr><td>mcp_server/security.py</td><td>授权根目录、文件名白名单、链接/重解析点/硬链接拒绝；Windows句柄固定防止执行期间重命名替换。</td></tr>
+<tr><td>mcp_server/tools.py</td><td>参数验证、串行文件操作、原工具复用、追加字节后置检查；内存资料库通过ContextVar隔离为空。</td></tr>
+<tr><td>mcp_server/server.py</td><td>四工具注册、参数Schema、类型约束和标准MCP错误返回。固定SDK版本后对生成Schema补充additionalProperties=false。</td></tr>
+<tr><td>src/mcp_client.py</td><td>标准SDK连接、分页发现、Schema映射、调用、结构化/文本结果解析、超时和异常日志。</td></tr>
+<tr><td>src/mcp_agent.py</td><td>复用模型适配器，异步转发MCP调用，处理多个Tool Calls；保存原始响应、Token及多层耗时。</td></tr>
+<tr><td>src/mcp_evaluation.py</td><td>确定性协议/来源/字段/产物评分；预计的工具拒绝与任务成功分开。</td></tr>
+<tr><td>mcp_support/</td><td>历史保护、固定初始文件、阶段离线报告、一次性16任务驱动、结果分析。</td></tr></table>
+<h2>3. 安装及启动</h2>
+<pre>.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -B -X utf8 -m mcp_support.run_offline --stage day2
+.\.venv\Scripts\python.exe -B -X utf8 -m mcp_support.run_offline --stage day3
+.\.venv\Scripts\python.exe -B -X utf8 -m mcp_support.design_tasks
+.\.venv\Scripts\python.exe -B -X utf8 -m mcp_support.run_offline --stage day4</pre>
+<p>阶段测试均不访问模型API。MCP日志是真实本地协议；测试中的模型消息是明确标注的脚本fixture。首次历史基线已在开发前建立，保存在experiments/mcp_history_baseline.json，不要重建或覆盖。</p>
+<p>通常由Client按任务启动Server。手动启动需要先准备授权根目录：</p>
+<pre>.\.venv\Scripts\python.exe -B -X utf8 -c "from mcp_support.common import SANDBOX,seed_workspace; seed_workspace(SANDBOX/'manual_session')"
+.\.venv\Scripts\python.exe -B -X utf8 -m mcp_server.server --root D:\AI-Agent-Evaluation\experiments\mcp_sandbox\manual_session</pre>
+<p>手动命令进入stdio协议服务，等待Client连接，不是交互命令行。stdout仅用于MCP消息。工具参数只接受文件名，不接受路径；工作根目录由可信启动参数指定。</p>
+<h2>4. 工具契约与安全范围</h2>
+<table><tr><th>工具</th><th>必要参数</th><th>成功字段</th><th>典型失败</th></tr>
+<tr><td>search_files</td><td>keyword:string，1–200字符</td><td>success、files（无命中为空数组）</td><td>空关键词、目录含链接</td></tr>
+<tr><td>read_file</td><td>filename:string，1–240字符</td><td>success、filename、content</td><td>FILE_NOT_FOUND / PATH_FORBIDDEN</td></tr>
+<tr><td>write_file</td><td>filename、content:string（≤100000字符）</td><td>success、filename、verification.exists</td><td>FILE_EXISTS / INVALID_PARAMETER</td></tr>
+<tr><td>append_file</td><td>filename、content:string</td><td>success、verification.original_content_preserved、exact_append</td><td>FILE_NOT_FOUND / VERIFICATION_FAILED</td></tr></table>
+<p>错误统一含success=false、error_code和error，并设置MCP isError=true。SDK自身参数验证错误可能只有文本，Client保留原始响应并规范化。不把空结果伪装成成功。</p>
+<p>文件数据仅限本项目experiments/mcp_sandbox下的指定任务目录；禁止绝对路径、../、子目录、NTFS数据流、设备名、符号链接、junction及多重硬链接。创建使用独占xb，不提供覆盖开关；追加不创建缺失文件并检查完整字节前缀。搜索不递归、不返回拒绝路径正文。</p>
+<p>本次支持和验证的是本地Windows单Server进程。串行锁与句柄保护不是跨进程事务或完整操作系统沙箱；没有完成全面安全审计。POSIX环境尚未验证同等级竞态保护；不得直接用于不可信多租户生产环境。当前TXT/CSV为真实文本，XLSX复用openpyxl；不新增DOCX解析能力。</p>
+<h2>5. 真实实验与停止规则</h2>
+<p>授权范围只有DeepSeek deepseek-flash和Qwen qwen-plus，各8任务一次，共16任务。每任务可能产生多轮API请求，故请求数大于任务数。没有额外计费连接探针，SDK重试关闭。配置完整性和Client构造只做本地检查；首次真实任务同时确认远端可用性。</p>
+<pre>.\.venv\Scripts\python.exe -B -X utf8 -m mcp_support.run_experiment --help
+# 下列命令消耗API额度；本次执行后锁文件永久保留，禁止重复执行：
+.\.venv\Scripts\python.exe -B -X utf8 -m mcp_support.run_experiment --run-authorized-16
+# 重新分析已有结果（零API）：
+.\.venv\Scripts\python.exe -B -X utf8 -m mcp_support.analyze --latest</pre>
+<p>API Key仍从已有.env/环境变量读取，不修改.env。每个任务新建固定快照、模型输出隔离，交替执行模型顺序。原始SDK JSON、请求上下文、MCP日志、实际产物、逐条评分和版本/哈希均保留。异常导致安全门失败时立即停止真实请求；不重跑失败任务。</p>
+<h2>6. 证据、指标与局限</h2>
+<p>所有历史results与deliverables文件在开始前记录SHA256，阶段及真实任务前后核对。原历史实验不重新运行。真实实验入口是experiments/mcp_day4/real_run_index.json；离线入口为各阶段latest.json。</p>
+<p>工具参数有效率按发现的JSON Schema衡量；路径拒绝单列安全指标。工具成功率包含预期拒绝，另列普通任务与错误处理任务。内容字段完整率是自动配对字段检查，accuracy_rate与人工语义准确率留空。耗时分模型响应、MCP启动连接、调用和端到端；无法从跨日不等条件历史结果识别MCP因果开销或价格差。</p>
+<p>参考：<a href="https://github.com/modelcontextprotocol/python-sdk/tree/v1.26.0">官方SDK v1.26.0</a>；<a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">MCP Tools规范</a>。实际协商协议版本以initialize日志为准。</p>
+</html>

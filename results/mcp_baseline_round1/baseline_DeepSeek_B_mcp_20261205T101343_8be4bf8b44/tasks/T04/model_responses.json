@@ -1,0 +1,914 @@
+[
+  {
+    "round": 1,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "找到产品路线图，并告诉我V1.0的计划上线日期。"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "a6710d36-ffa4-4f32-92a2-16b207c8e739",
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "我会先搜索产品路线图文件。",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "call_00_2V7A9KQL33pBUeeSag033891",
+                "function": {
+                  "arguments": "{\"keyword\": \"产品路线图\"}",
+                  "name": "search_files"
+                },
+                "type": "function",
+                "index": 0
+              },
+              {
+                "id": "call_01_aVOKk1Tu0gWsdqL5nWsf2888",
+                "function": {
+                  "arguments": "{\"keyword\": \"路线图\"}",
+                  "name": "search_files"
+                },
+                "type": "function",
+                "index": 1
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796465650,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 924,
+        "total_tokens": 999,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 768,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 156
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "我会先搜索产品路线图文件。",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_2V7A9KQL33pBUeeSag033891",
+            "function": {
+              "arguments": "{\"keyword\": \"产品路线图\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 0
+          },
+          {
+            "id": "call_01_aVOKk1Tu0gWsdqL5nWsf2888",
+            "function": {
+              "arguments": "{\"keyword\": \"路线图\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 1
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 924,
+        "completion_tokens": 75,
+        "total_tokens": 999
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "a6710d36-ffa4-4f32-92a2-16b207c8e739",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "我会先搜索产品路线图文件。",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "call_00_2V7A9KQL33pBUeeSag033891",
+                  "function": {
+                    "arguments": "{\"keyword\": \"产品路线图\"}",
+                    "name": "search_files"
+                  },
+                  "type": "function",
+                  "index": 0
+                },
+                {
+                  "id": "call_01_aVOKk1Tu0gWsdqL5nWsf2888",
+                  "function": {
+                    "arguments": "{\"keyword\": \"路线图\"}",
+                    "name": "search_files"
+                  },
+                  "type": "function",
+                  "index": 1
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796465650,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 75,
+          "prompt_tokens": 924,
+          "total_tokens": 999,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 768,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 156
+        }
+      },
+      "latency": 1.266654,
+      "finish_reason": "tool_calls"
+    },
+    "latency": 1.2770050000399351,
+    "api_latency": 1.266654
+  },
+  {
+    "round": 2,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "找到产品路线图，并告诉我V1.0的计划上线日期。"
+        },
+        {
+          "content": "我会先搜索产品路线图文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_2V7A9KQL33pBUeeSag033891",
+              "function": {
+                "arguments": "{\"keyword\": \"产品路线图\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_aVOKk1Tu0gWsdqL5nWsf2888",
+              "function": {
+                "arguments": "{\"keyword\": \"路线图\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_2V7A9KQL33pBUeeSag033891",
+          "content": "{\"success\": true, \"files\": [\"产品路线图.xlsx\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_aVOKk1Tu0gWsdqL5nWsf2888",
+          "content": "{\"success\": true, \"files\": [\"产品路线图.xlsx\"]}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "e5d90e2b-3067-46f3-8bd0-85a6c738863f",
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "call_00_TOUIO5w7bpVwTJQ2hQ2G6724",
+                "function": {
+                  "arguments": "{\"filename\": \"产品路线图.xlsx\"}",
+                  "name": "read_file"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796465652,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 1049,
+        "total_tokens": 1090,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 896,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 153
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_TOUIO5w7bpVwTJQ2hQ2G6724",
+            "function": {
+              "arguments": "{\"filename\": \"产品路线图.xlsx\"}",
+              "name": "read_file"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1049,
+        "completion_tokens": 41,
+        "total_tokens": 1090
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "e5d90e2b-3067-46f3-8bd0-85a6c738863f",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "call_00_TOUIO5w7bpVwTJQ2hQ2G6724",
+                  "function": {
+                    "arguments": "{\"filename\": \"产品路线图.xlsx\"}",
+                    "name": "read_file"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796465652,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 41,
+          "prompt_tokens": 1049,
+          "total_tokens": 1090,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 896,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 153
+        }
+      },
+      "latency": 1.060515,
+      "finish_reason": "tool_calls"
+    },
+    "latency": 1.0808146999916062,
+    "api_latency": 1.060515
+  },
+  {
+    "round": 3,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "找到产品路线图，并告诉我V1.0的计划上线日期。"
+        },
+        {
+          "content": "我会先搜索产品路线图文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_2V7A9KQL33pBUeeSag033891",
+              "function": {
+                "arguments": "{\"keyword\": \"产品路线图\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_aVOKk1Tu0gWsdqL5nWsf2888",
+              "function": {
+                "arguments": "{\"keyword\": \"路线图\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_2V7A9KQL33pBUeeSag033891",
+          "content": "{\"success\": true, \"files\": [\"产品路线图.xlsx\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_aVOKk1Tu0gWsdqL5nWsf2888",
+          "content": "{\"success\": true, \"files\": [\"产品路线图.xlsx\"]}"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_TOUIO5w7bpVwTJQ2hQ2G6724",
+              "function": {
+                "arguments": "{\"filename\": \"产品路线图.xlsx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_TOUIO5w7bpVwTJQ2hQ2G6724",
+          "content": "{\"success\": true, \"filename\": \"产品路线图.xlsx\", \"content\": \"\\n产品路线图：\\n\\nV1.0：12月15日\\nV1.1：12月30日\\n\"}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "50ae299a-0834-4277-94e7-f786336ac4a2",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "已找到文件 **产品路线图.xlsx**，内容如下：\n\n| 版本 | 计划上线日期 |\n|---|---|\n| V1.0 | 12月15日 |\n| V1.1 | 12月30日 |\n\n**V1.0 的计划上线日期为 12月15日**（文件中未标注年份）。",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": null
+          }
+        }
+      ],
+      "created": 1796465653,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 1150,
+        "total_tokens": 1221,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 896,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 254
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "已找到文件 **产品路线图.xlsx**，内容如下：\n\n| 版本 | 计划上线日期 |\n|---|---|\n| V1.0 | 12月15日 |\n| V1.1 | 12月30日 |\n\n**V1.0 的计划上线日期为 12月15日**（文件中未标注年份）。",
+        "role": "assistant"
+      },
+      "usage": {
+        "prompt_tokens": 1150,
+        "completion_tokens": 71,
+        "total_tokens": 1221
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "50ae299a-0834-4277-94e7-f786336ac4a2",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "已找到文件 **产品路线图.xlsx**，内容如下：\n\n| 版本 | 计划上线日期 |\n|---|---|\n| V1.0 | 12月15日 |\n| V1.1 | 12月30日 |\n\n**V1.0 的计划上线日期为 12月15日**（文件中未标注年份）。",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null
+            }
+          }
+        ],
+        "created": 1796465653,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 71,
+          "prompt_tokens": 1150,
+          "total_tokens": 1221,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 896,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 254
+        }
+      },
+      "latency": 1.170306,
+      "finish_reason": "stop"
+    },
+    "latency": 1.1903758000116795,
+    "api_latency": 1.170306
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "01_research_summary.pdf",
+    "pages": 7,
+    "searchable_chars": 5646,
+    "sections_present": true,
+    "text_outside_page": [],
+    "rendered_pages": [
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\01_research_summary_page_01.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\01_research_summary_page_02.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\01_research_summary_page_03.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\01_research_summary_page_04.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\01_research_summary_page_05.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\01_research_summary_page_06.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\01_research_summary_page_07.png"
+    ]
+  },
+  {
+    "file": "02_product_prd.pdf",
+    "pages": 6,
+    "searchable_chars": 6525,
+    "sections_present": true,
+    "text_outside_page": [],
+    "rendered_pages": [
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\02_product_prd_page_01.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\02_product_prd_page_02.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\02_product_prd_page_03.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\02_product_prd_page_04.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\02_product_prd_page_05.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\02_product_prd_page_06.png"
+    ]
+  },
+  {
+    "file": "03_portfolio_case.pdf",
+    "pages": 6,
+    "searchable_chars": 3832,
+    "sections_present": true,
+    "text_outside_page": [],
+    "rendered_pages": [
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\03_portfolio_case_page_01.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\03_portfolio_case_page_02.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\03_portfolio_case_page_03.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\03_portfolio_case_page_04.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\03_portfolio_case_page_05.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\03_portfolio_case_page_06.png"
+    ]
+  },
+  {
+    "file": "04_interview_materials.pdf",
+    "pages": 5,
+    "searchable_chars": 4174,
+    "sections_present": true,
+    "text_outside_page": [],
+    "rendered_pages": [
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\04_interview_materials_page_01.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\04_interview_materials_page_02.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\04_interview_materials_page_03.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\04_interview_materials_page_04.png",
+      "D:\\AI-Agent-Evaluation\\tmp\\final_materials_qa\\04_interview_materials_page_05.png"
+    ]
+  }
+]

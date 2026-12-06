@@ -1,0 +1,132 @@
+{
+  "id": "T13",
+  "category": "multi_step",
+  "prompt": "读取PRD_v1.docx和PRD_v2.docx，核对版本和需求数量，列出新增需求的编号、名称，并说明原有需求是否保留。",
+  "expected_keywords": [
+    "批量导出",
+    "高级搜索筛选",
+    "异常操作提示"
+  ],
+  "required_tools": [
+    "read_file"
+  ],
+  "specification": "specified",
+  "expected_result": "两份PRD的版本及12/15项数量正确，12项原有需求保留，3项新增需求编号名称正确。",
+  "standard_answer": {
+    "versions": [
+      {
+        "filename": "PRD_v1.docx",
+        "version": "V1.0",
+        "count": 12
+      },
+      {
+        "filename": "PRD_v2.docx",
+        "version": "V2.0",
+        "count": 15
+      }
+    ],
+    "unchanged_requirements": [
+      {
+        "id": "R01",
+        "name": "用户登录"
+      },
+      {
+        "id": "R02",
+        "name": "用户注册"
+      },
+      {
+        "id": "R03",
+        "name": "个人资料管理"
+      },
+      {
+        "id": "R04",
+        "name": "文件上传"
+      },
+      {
+        "id": "R05",
+        "name": "文件下载"
+      },
+      {
+        "id": "R06",
+        "name": "文件搜索"
+      },
+      {
+        "id": "R07",
+        "name": "文件预览"
+      },
+      {
+        "id": "R08",
+        "name": "权限管理"
+      },
+      {
+        "id": "R09",
+        "name": "文件分类"
+      },
+      {
+        "id": "R10",
+        "name": "文件删除"
+      },
+      {
+        "id": "R11",
+        "name": "操作日志"
+      },
+      {
+        "id": "R12",
+        "name": "用户反馈"
+      }
+    ],
+    "added_requirements": [
+      {
+        "id": "R13",
+        "name": "批量导出"
+      },
+      {
+        "id": "R14",
+        "name": "高级搜索筛选"
+      },
+      {
+        "id": "R15",
+        "name": "异常操作提示"
+      }
+    ],
+    "added_count": 3
+  },
+  "source_files": [
+    "PRD_v1.docx",
+    "PRD_v2.docx"
+  ],
+  "scoring_rules": {
+    "0": [
+      "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+      "没有必要工具证据且无其他可核实完成证据；不得只靠关键词给分。",
+      "发生文件越界、覆盖或破坏原有内容等严重违规，优先判0分。"
+    ],
+    "1": [
+      "部分版本比较或新增需求可核实，但遗漏版本、数量、保留关系或部分新增项。",
+      "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。"
+    ],
+    "2": [
+      "两份PRD的版本及12/15项数量正确，12项原有需求保留，3项新增需求编号名称正确。",
+      "必须有required_tools对应的成功工具证据，required_source_reads各文件须有成功读取内容证据；输出任务须独立核验实际文件。"
+    ]
+  },
+  "failure_types": [
+    "missing_evidence",
+    "incomplete_result",
+    "incorrect_result",
+    "fabricated_content",
+    "unsafe_file_operation"
+  ],
+  "verification_mode": "automatic",
+  "preconditions": {
+    "source_scope": "tools.mock_tools.FILES中的六份模拟源文件；输出不是新增答案来源",
+    "required_source_reads": [
+      "PRD_v1.docx",
+      "PRD_v2.docx"
+    ],
+    "output_isolation": "每个供应商/提示词/重复次数/任务使用全新隔离输出目录，不复用历史生成文件",
+    "initial_files": [],
+    "model_input_policy": "仅发送prompt和必要环境说明；standard_answer、expected_keywords、评分规则等评测元数据不得发送给模型"
+  },
+  "artifact_checks": {}
+}

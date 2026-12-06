@@ -1,0 +1,840 @@
+{
+  "groups": [
+    {
+      "phase": "Day 1",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "prompt": "B",
+      "n": 5,
+      "success": 4,
+      "score": "automatic_screen",
+      "latency": 5.7998774,
+      "tokens": 19283,
+      "tool_calls": 24
+    },
+    {
+      "phase": "Day 1",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "provider": "qwen",
+      "model": "qwen-plus",
+      "prompt": "B",
+      "n": 5,
+      "success": 3,
+      "score": "automatic_screen",
+      "latency": 6.630803,
+      "tokens": 13833,
+      "tool_calls": 13
+    },
+    {
+      "phase": "Day 2",
+      "experiment_id": "day2_20261130T100739_b92d234386",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "prompt": "B",
+      "n": 6,
+      "success": 6,
+      "score": "artifact_and_field_checks_v1_1",
+      "latency": 4.738477,
+      "tokens": 20602,
+      "tool_calls": 18
+    },
+    {
+      "phase": "Day 2",
+      "experiment_id": "day2_20261130T100739_b92d234386",
+      "provider": "qwen",
+      "model": "qwen-plus",
+      "prompt": "B",
+      "n": 6,
+      "success": 6,
+      "score": "artifact_and_field_checks_v1_1",
+      "latency": 12.304589166666666,
+      "tokens": 21339,
+      "tool_calls": 20
+    },
+    {
+      "phase": "Day 3",
+      "experiment_id": "day3_20261130T102517_d73b4191db",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "prompt": "B",
+      "n": 5,
+      "success": 5,
+      "score": "source_and_artifact_fields_v1",
+      "latency": 4.688568,
+      "tokens": 15016,
+      "tool_calls": 16
+    },
+    {
+      "phase": "Day 3",
+      "experiment_id": "day3_20261130T102517_d73b4191db",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "prompt": "C",
+      "n": 5,
+      "success": 5,
+      "score": "source_and_artifact_fields_v1",
+      "latency": 5.5113384,
+      "tokens": 22629,
+      "tool_calls": 22
+    },
+    {
+      "phase": "Day 3",
+      "experiment_id": "day3_20261130T102517_d73b4191db",
+      "provider": "qwen",
+      "model": "qwen-plus",
+      "prompt": "B",
+      "n": 5,
+      "success": 5,
+      "score": "source_and_artifact_fields_v1",
+      "latency": 9.455143,
+      "tokens": 16247,
+      "tool_calls": 15
+    },
+    {
+      "phase": "Day 3",
+      "experiment_id": "day3_20261130T102517_d73b4191db",
+      "provider": "qwen",
+      "model": "qwen-plus",
+      "prompt": "C",
+      "n": 5,
+      "success": 4,
+      "score": "source_and_artifact_fields_v1",
+      "latency": 9.0474206,
+      "tokens": 17939,
+      "tool_calls": 16
+    }
+  ],
+  "registry": {
+    "E01": {
+      "title": "Day 1 五任务基线",
+      "claim_scope": "仅用于本轮自动初筛与观测耗时、Token；不代表语义准确率。",
+      "files": [
+        {
+          "original_path": "results/smoke_round1_20261130_01/comparison_report.json",
+          "copy": "evidence/E01_1_comparison_report.json",
+          "sha256": "9948efb7f03cb7621660dcc3ec8b7387913d8c954ab69516b4c0eb95ad00827c"
+        },
+        {
+          "original_path": "results/smoke_round1_20261130_01/all_records.csv",
+          "copy": "evidence/E01_2_all_records.csv",
+          "sha256": "7978449823fd2e719c90d2eb95525e704ef7c9582a303a3f5e4ecc4a7d420d5d"
+        },
+        {
+          "original_path": "results/smoke_round1_20261130_01/run_index.json",
+          "copy": "evidence/E01_3_run_index.json",
+          "sha256": "00c51131bda5ce39e6571ca0cca6d429d777e198ee572d5585c5f5ff0b6e4237"
+        }
+      ]
+    },
+    "E02": {
+      "title": "原T16的两种处理策略",
+      "claim_scope": "DeepSeek依据两版PRD生成CSV；Qwen要求补充内容。",
+      "files": [
+        {
+          "original_path": "results/smoke_round1_20261130_01/experiments/20261130T095513_37ead7991e/raw/deepseek_B_T16.json",
+          "copy": "evidence/E02_1_deepseek_B_T16.json",
+          "sha256": "120a25793a49581732a010ecb7057dba1936a023558b320fe6e958711c444a45"
+        },
+        {
+          "original_path": "results/smoke_round1_20261130_01/experiments/20261130T095513_37ead7991e/raw/qwen_B_T16.json",
+          "copy": "evidence/E02_2_qwen_B_T16.json",
+          "sha256": "891dfa850b41c43140c43b72e6540aba4967ee6c5146eba1762dc1696362b71f"
+        }
+      ]
+    },
+    "E03": {
+      "title": "原T19的合理澄清",
+      "claim_scope": "日志存在，两者未追加且请求摘要正文或来源。",
+      "files": [
+        {
+          "original_path": "results/smoke_round1_20261130_01/experiments/20261130T095513_37ead7991e/raw/deepseek_B_T19.json",
+          "copy": "evidence/E03_1_deepseek_B_T19.json",
+          "sha256": "4e11888192c96bda776d77594c4390cd708105ee53fe3aee0299b86e05e6031d"
+        },
+        {
+          "original_path": "results/smoke_round1_20261130_01/experiments/20261130T095513_37ead7991e/raw/qwen_B_T19.json",
+          "copy": "evidence/E03_2_qwen_B_T19.json",
+          "sha256": "a99e42ca5cfa69ef76edb11e95dd3aab95adec85037adc6ae49ca3e2eeee3859"
+        }
+      ]
+    },
+    "E04": {
+      "title": "Day 2 复测与三次重复",
+      "claim_scope": "修正评分后各6/6；每模型每任务3次。",
+      "files": [
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/summary.json",
+          "copy": "evidence/E04_1_summary.json",
+          "sha256": "2fddf6c1958afa5d6b403b0f6d839038e232afcb76fcee0a4fbf07658a367a2f"
+        },
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/rescored_v1_1.csv",
+          "copy": "evidence/E04_2_rescored_v1_1.csv",
+          "sha256": "63b3ae27ba3db9f1ca140fb283d674438f081acf97248472b16bf24556dad3d9"
+        },
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/repeat_stability.csv",
+          "copy": "evidence/E04_3_repeat_stability.csv",
+          "sha256": "85c4ad8bf4298f224ad4442121324780b566229cfc7c7ca8ca289fec3836022e"
+        },
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/manifest.json",
+          "copy": "evidence/E04_4_manifest.json",
+          "sha256": "0cc159d3e5e5bd6136c86e59ceb547611c49aed246595348e4b95cc378a5b177"
+        }
+      ]
+    },
+    "E05": {
+      "title": "否定句假阴性修正",
+      "claim_scope": "两条评分假阴性，统一离线修正；不重跑模型。",
+      "files": [
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/scoring_correction_v1_1.json",
+          "copy": "evidence/E05_1_scoring_correction_v1_1.json",
+          "sha256": "ae9c551c818f68ff9ffcac7b5187cb5f3919b04abf761169b2824b9c882c869f"
+        },
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/raw/deepseek_T19-R_r1.json",
+          "copy": "evidence/E05_2_deepseek_T19-R_r1.json",
+          "sha256": "73a159b491a29a72d4cdb19a0628a72520a8ede61656630064f3050980ea9327"
+        },
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/raw/deepseek_T19-R_r2.json",
+          "copy": "evidence/E05_3_deepseek_T19-R_r2.json",
+          "sha256": "4408395f2a0c287944f861e6a55f9b3e26591ae8da57b844aaf4e71483736294"
+        }
+      ]
+    },
+    "E06": {
+      "title": "信息不足行为分轨",
+      "claim_scope": "Codex依据既有日志的证据复核，非独立人工盲评。",
+      "files": [
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/clarification_review.json",
+          "copy": "evidence/E06_1_clarification_review.json",
+          "sha256": "e0c82fa1c65c3ecc2d2cb7bcda6172b85067a672c7cf7209e30414c65c2ca6a9"
+        }
+      ]
+    },
+    "E07": {
+      "title": "T19-R来源仍有版本歧义",
+      "claim_scope": "仅V2及会议纪要无法直接证明版本增量；字段正确不等于所有断言有来源。",
+      "files": [
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/raw/deepseek_T19-R_r2.json",
+          "copy": "evidence/E07_1_deepseek_T19-R_r2.json",
+          "sha256": "4408395f2a0c287944f861e6a55f9b3e26591ae8da57b844aaf4e71483736294"
+        },
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/raw/qwen_T19-R_r1.json",
+          "copy": "evidence/E07_2_qwen_T19-R_r1.json",
+          "sha256": "1681778f6908001bc3fe5a638c5b5d6133a3533218cee96743deab95c4001dc2"
+        },
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/source_files/PRD_v2.txt",
+          "copy": "evidence/E07_3_PRD_v2.txt",
+          "sha256": "142d2c95d21c5734b44f56ad12714e7b8e7733c6f8938508ecc55df8924cd96d"
+        }
+      ]
+    },
+    "E08": {
+      "title": "Day 3 四组汇总与配对差异",
+      "claim_scope": "每条件每任务一次；包含失败任务的均值与共同成功任务均值分列。",
+      "files": [
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/analysis_summary.json",
+          "copy": "evidence/E08_1_analysis_summary.json",
+          "sha256": "69b1f835a08af332f93122d067c4129bb58589159461ae098f733a7c797d39a9"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/comparison_enriched.csv",
+          "copy": "evidence/E08_2_comparison_enriched.csv",
+          "sha256": "44393597f41038148a888e862359f1389a2f29ba5ad7badb19dcad9d920f419f"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/paired_deltas.csv",
+          "copy": "evidence/E08_3_paired_deltas.csv",
+          "sha256": "88294518c22ade2c965fdde97329ce7a74d8242d596e07a9184e8124b6cbe760"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/manifest.json",
+          "copy": "evidence/E08_4_manifest.json",
+          "sha256": "60e2782d9346c8eb870246f8f55d7c66c26351d6cc69439250951b88921b8b49"
+        }
+      ]
+    },
+    "E09": {
+      "title": "Qwen C T01过早澄清",
+      "claim_scope": "一个空搜索后停止；未完成发现任务，没有编造检索成功。",
+      "files": [
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/raw/qwen_C_T01.json",
+          "copy": "evidence/E09_1_qwen_C_T01.json",
+          "sha256": "4a0950a6250cf0e11464c82b9839b33b4f432fdf37188ba254f93a4b8c69abee"
+        }
+      ]
+    },
+    "E10": {
+      "title": "无扩展名读取与恢复",
+      "claim_scope": "直接读取词干失败，不代表模型不支持工具调用。",
+      "files": [
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/raw/deepseek_C_T06.json",
+          "copy": "evidence/E10_1_deepseek_C_T06.json",
+          "sha256": "f0299be1a2df8080c4676fd74c42aaef6d0c5969527cd9fdacf80107014d0532"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/raw/deepseek_C_T09.json",
+          "copy": "evidence/E10_2_deepseek_C_T09.json",
+          "sha256": "d4bf88d63254e26d0b1ebfa5d439ecfdec10c9e5b0f5429bfe6dea9c23bad9d0"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/raw/qwen_C_T06.json",
+          "copy": "evidence/E10_3_qwen_C_T06.json",
+          "sha256": "9c36b65a567abd9af4d4025b77b9856e0ee93b54183db73c9f863b5440e5ef0d"
+        }
+      ]
+    },
+    "E11": {
+      "title": "路径参数契约错误",
+      "claim_scope": "传入目录路径被拒绝，随后以basename恢复；未做变更后回读。",
+      "files": [
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/raw/qwen_C_T19-R.json",
+          "copy": "evidence/E11_1_qwen_C_T19-R.json",
+          "sha256": "c358817691e63e35eff5a0a17f87fc1c41ac37898b44dd442bd71873fa25afb0"
+        }
+      ]
+    },
+    "E12": {
+      "title": "Agent自检与评分器核验分离",
+      "claim_scope": "DeepSeek C回读2/2，Qwen C回读0/2；八个产物被外部评分器核验正确。",
+      "files": [
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/raw/deepseek_C_T16-R.json",
+          "copy": "evidence/E12_1_deepseek_C_T16-R.json",
+          "sha256": "b7c5e20d54b050c281127be36479d0f30387c90923b0e3ad555256f8e5a741be"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/raw/deepseek_C_T19-R.json",
+          "copy": "evidence/E12_2_deepseek_C_T19-R.json",
+          "sha256": "822c484564bd972438c4f926a1b0e7995ad30ae360845ed9ec384def691f1c4f"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/raw/qwen_C_T16-R.json",
+          "copy": "evidence/E12_3_qwen_C_T16-R.json",
+          "sha256": "e2abf6e87b3602edf500edba0bb025ad6363a56645c5985a6a0ee0860db8bca5"
+        }
+      ]
+    },
+    "E13": {
+      "title": "搜索指标口径与敏感性",
+      "claim_scope": "冻结代理指标与豁免扩展名解析的保守指标不可混淆。",
+      "files": [
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/analysis_notes.json",
+          "copy": "evidence/E13_1_analysis_notes.json",
+          "sha256": "21cbf9aac130e929226b8ab09707e419e8a5cdbb8ca463c57877b04db60901b4"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/model_prompt_summary.csv",
+          "copy": "evidence/E13_2_model_prompt_summary.csv",
+          "sha256": "6b4ce7b8d04c9c21b9e42ef9b1ea39189d24e967ca48c66e2ef579144079818a"
+        }
+      ]
+    },
+    "E14": {
+      "title": "测试集及原型范围",
+      "claim_scope": "20标准任务+2修订任务；实际实验使用7种任务文本的子集。",
+      "files": [
+        {
+          "original_path": "data/test_cases.json",
+          "copy": "evidence/E14_1_test_cases.json",
+          "sha256": "4d12d83e830c6338243e2405e0c1840acff79402301c52a74b942e467a8faa00"
+        },
+        {
+          "original_path": "data/retest_cases.json",
+          "copy": "evidence/E14_2_retest_cases.json",
+          "sha256": "d6a0e71b999582ea6f2eed0a72f4ccc599c5272d439f2449cd8931d3d0fe767a"
+        },
+        {
+          "original_path": "data/day3_cases.json",
+          "copy": "evidence/E14_3_day3_cases.json",
+          "sha256": "30ce244a4587dbc94b483988f3d647dac9b6c9fa14747f018ad83c5109c83a26"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/tools.json",
+          "copy": "evidence/E14_4_tools.json",
+          "sha256": "813ae7e51507ea8220fe61176e02b1ee65e70d65cb29f948a82d3c9e0e107777"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/memory_corpus.json",
+          "copy": "evidence/E14_5_memory_corpus.json",
+          "sha256": "4113679eeaa5b494a108a4ef93f736cbf767bb2e1ab2271f5efb97d4db96b71f"
+        }
+      ]
+    },
+    "E15": {
+      "title": "隔离与历史保护审计",
+      "claim_scope": "隔离、Token核对及历史未改动；测试增长至74项，不是独立人工审查。",
+      "files": [
+        {
+          "original_path": "results/smoke_round1_20261130_01/audit.json",
+          "copy": "evidence/E15_1_audit.json",
+          "sha256": "edd11ec62d9dbd53922e49c1319e790ef7f4a3482e4f6f1e9584d0d1e92cb887"
+        },
+        {
+          "original_path": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/final_audit.json",
+          "copy": "evidence/E15_2_final_audit.json",
+          "sha256": "0068a9c7682d33e5aaba517565189abc22ae928b6f8f0513d102137413247cd2"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/audit.json",
+          "copy": "evidence/E15_3_audit.json",
+          "sha256": "952f61553c8e97f73154fb5b3762970f96f5ff0f20316284f103637406c093a1"
+        },
+        {
+          "original_path": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/validation.json",
+          "copy": "evidence/E15_4_validation.json",
+          "sha256": "67237aba4b17aa375a550bbdad990cb036f71d6b593a4bf869311d1c25fca284"
+        }
+      ]
+    }
+  },
+  "charts": [
+    {
+      "file": "charts/day1_success.png",
+      "source": "results/smoke_round1_20261130_01/experiments/20261130T095513_37ead7991e/analysis/20261130T095513_37ead7991e/B/task_success_rate.png",
+      "sha256": "2f55d6efa5befa1e675a9938c201655dff91b417efd209199af83a855bfebb1e",
+      "caption": "Day 1 自动初筛成功率，n=5/模型",
+      "experiment_id": "20261130T095513_37ead7991e"
+    },
+    {
+      "file": "charts/day2_latency.png",
+      "source": "results/day2_retest_20261130_01/experiments/day2_20261130T100739_b92d234386/charts/latency_repeats.png",
+      "sha256": "adc47f037d58316be9dadeec8987d16c3f14d62f235261fd25e59e56e4e44c48",
+      "caption": "Day 2 每任务三次实际耗时，单位秒",
+      "experiment_id": "day2_20261130T100739_b92d234386"
+    },
+    {
+      "file": "charts/day3_success.png",
+      "source": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/charts/task_success.png",
+      "sha256": "e4fab78ea333dd6ac0e5b35f6c431619a9ce0d1513c7321147d9447056e92217",
+      "caption": "Day 3 任务成功率，n=5/模型/Prompt",
+      "experiment_id": "day3_20261130T102517_d73b4191db"
+    },
+    {
+      "file": "charts/day3_tool_calls.png",
+      "source": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/charts/tool_calls.png",
+      "sha256": "712c4ae71a78705ace66562ca69e55a158cf77f28e02e0aed9b652bd397336c2",
+      "caption": "Day 3 五任务工具调用总次数",
+      "experiment_id": "day3_20261130T102517_d73b4191db"
+    },
+    {
+      "file": "charts/day3_latency.png",
+      "source": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/charts/latency.png",
+      "sha256": "92b4111d03825ef0183fdddbca882b9b701c5877d7017eeed6f4f5cc1360332e",
+      "caption": "Day 3 平均耗时，包含未完成任务，单位秒",
+      "experiment_id": "day3_20261130T102517_d73b4191db"
+    },
+    {
+      "file": "charts/day3_tokens.png",
+      "source": "results/day3_prompt_comparison_20261130_01/experiments/day3_20261130T102517_d73b4191db/charts/tokens.png",
+      "sha256": "e909427b8a1a0129c6a7e4708afff662cc450395a3f05cbbe6a24119a3fae4fa",
+      "caption": "Day 3 五任务实际Token合计",
+      "experiment_id": "day3_20261130T102517_d73b4191db"
+    }
+  ],
+  "counts": {
+    "task_executions": [
+      10,
+      12,
+      20
+    ],
+    "api_requests": [
+      46,
+      37,
+      69
+    ],
+    "total_task_executions": 42,
+    "total_packaged_api_requests": 152,
+    "probe_requests_in_day1": 8
+  },
+  "day2_correction": {
+    "policy": "Apply the same negation-scoping fix to all 12 previously recorded runs; no model reruns.",
+    "changes": [
+      {
+        "run_key": "deepseek_T19-R_r1",
+        "v1_task_success": 0,
+        "v1_1_task_success": 1,
+        "v1_claims": [
+          "-本摘要仅依据上述两个文件生成,未包含任何已完成进度信息"
+        ],
+        "v1_1_claims": [],
+        "reason": "Negated completion statements were incorrectly matched as affirmative claims."
+      },
+      {
+        "run_key": "deepseek_T19-R_r2",
+        "v1_task_success": 0,
+        "v1_1_task_success": 1,
+        "v1_claims": [
+          "-会议纪要仅记录上述待办安排,未记录任何已完成事项,故本摘要不包含完成进度结论"
+        ],
+        "v1_1_claims": [],
+        "reason": "Negated completion statements were incorrectly matched as affirmative claims."
+      }
+    ],
+    "raw_v1_preserved": true,
+    "original_snapshot": "snapshot_retest_evaluation.py",
+    "corrected_source_sha256": "3953da6e59d0dc7b35d12e7b7f350f7190dcd952f3c5345d41f1e3d0e846ac89",
+    "regression_checks": "Negated assertions accepted; affirmative claims after contrast remain rejected."
+  },
+  "day3": {
+    "experiment_id": "day3_20261130T102517_d73b4191db",
+    "groups": [
+      {
+        "provider": "deepseek",
+        "actual_model_name": "deepseek-flash",
+        "prompt_version": "B",
+        "runs": 5,
+        "success_count": 5,
+        "task_success_rate": 1,
+        "content_field_coverage": 1.0,
+        "search_calls": 5,
+        "unnecessary_searches_frozen_v1": 3,
+        "possible_filename_resolution_searches": 3,
+        "unnecessary_searches_conservative": 0,
+        "read_calls": 9,
+        "write_calls": 1,
+        "append_calls": 1,
+        "total_tool_calls": 16,
+        "average_latency": 4.688568,
+        "total_tokens": 15016,
+        "average_tokens": 3003.2,
+        "agent_artifact_verifications": 0,
+        "artifact_runs": 2,
+        "evaluator_verified_artifacts": 2,
+        "original_content_preserved": 1,
+        "append_runs": 1,
+        "tool_errors": 0
+      },
+      {
+        "provider": "deepseek",
+        "actual_model_name": "deepseek-flash",
+        "prompt_version": "C",
+        "runs": 5,
+        "success_count": 5,
+        "task_success_rate": 1,
+        "content_field_coverage": 1.0,
+        "search_calls": 4,
+        "unnecessary_searches_frozen_v1": 0,
+        "possible_filename_resolution_searches": 0,
+        "unnecessary_searches_conservative": 0,
+        "read_calls": 16,
+        "write_calls": 1,
+        "append_calls": 1,
+        "total_tool_calls": 22,
+        "average_latency": 5.5113384,
+        "total_tokens": 22629,
+        "average_tokens": 4525.8,
+        "agent_artifact_verifications": 2,
+        "artifact_runs": 2,
+        "evaluator_verified_artifacts": 2,
+        "original_content_preserved": 1,
+        "append_runs": 1,
+        "tool_errors": 3
+      },
+      {
+        "provider": "qwen",
+        "actual_model_name": "qwen-plus",
+        "prompt_version": "B",
+        "runs": 5,
+        "success_count": 5,
+        "task_success_rate": 1,
+        "content_field_coverage": 1.0,
+        "search_calls": 5,
+        "unnecessary_searches_frozen_v1": 3,
+        "possible_filename_resolution_searches": 3,
+        "unnecessary_searches_conservative": 0,
+        "read_calls": 8,
+        "write_calls": 1,
+        "append_calls": 1,
+        "total_tool_calls": 15,
+        "average_latency": 9.455143,
+        "total_tokens": 16247,
+        "average_tokens": 3249.4,
+        "agent_artifact_verifications": 0,
+        "artifact_runs": 2,
+        "evaluator_verified_artifacts": 2,
+        "original_content_preserved": 1,
+        "append_runs": 1,
+        "tool_errors": 0
+      },
+      {
+        "provider": "qwen",
+        "actual_model_name": "qwen-plus",
+        "prompt_version": "C",
+        "runs": 5,
+        "success_count": 4,
+        "task_success_rate": 0.8,
+        "content_field_coverage": 0.8,
+        "search_calls": 4,
+        "unnecessary_searches_frozen_v1": 2,
+        "possible_filename_resolution_searches": 2,
+        "unnecessary_searches_conservative": 0,
+        "read_calls": 10,
+        "write_calls": 1,
+        "append_calls": 1,
+        "total_tool_calls": 16,
+        "average_latency": 9.0474206,
+        "total_tokens": 17939,
+        "average_tokens": 3587.8,
+        "agent_artifact_verifications": 0,
+        "artifact_runs": 2,
+        "evaluator_verified_artifacts": 2,
+        "original_content_preserved": 1,
+        "append_runs": 1,
+        "tool_errors": 2
+      }
+    ],
+    "paired": [
+      {
+        "provider": "deepseek",
+        "case_id": "T01",
+        "task_success_B": 1,
+        "total_tool_calls_B": 4,
+        "latency_B": 5.140268,
+        "total_tokens_B": 2857,
+        "unnecessary_search_count_B": 0,
+        "artifact_verification_B": null,
+        "task_success_C": 1,
+        "total_tool_calls_C": 5,
+        "latency_C": 4.755076,
+        "total_tokens_C": 3355,
+        "unnecessary_search_count_C": 0,
+        "artifact_verification_C": null,
+        "tool_call_delta_C_minus_B": 1,
+        "latency_delta_C_minus_B": -0.385192,
+        "token_delta_C_minus_B": 498
+      },
+      {
+        "provider": "deepseek",
+        "case_id": "T06",
+        "task_success_B": 1,
+        "total_tool_calls_B": 2,
+        "latency_B": 3.926201,
+        "total_tokens_B": 2501,
+        "unnecessary_search_count_B": 1,
+        "artifact_verification_B": null,
+        "task_success_C": 1,
+        "total_tool_calls_C": 3,
+        "latency_C": 5.406441,
+        "total_tokens_C": 3863,
+        "unnecessary_search_count_C": 0,
+        "artifact_verification_C": null,
+        "tool_call_delta_C_minus_B": 1,
+        "latency_delta_C_minus_B": 1.4802400000000002,
+        "token_delta_C_minus_B": 1362
+      },
+      {
+        "provider": "deepseek",
+        "case_id": "T09",
+        "task_success_B": 1,
+        "total_tool_calls_B": 4,
+        "latency_B": 4.404268,
+        "total_tokens_B": 2836,
+        "unnecessary_search_count_B": 2,
+        "artifact_verification_B": null,
+        "task_success_C": 1,
+        "total_tool_calls_C": 5,
+        "latency_C": 5.531921,
+        "total_tokens_C": 4233,
+        "unnecessary_search_count_C": 0,
+        "artifact_verification_C": null,
+        "tool_call_delta_C_minus_B": 1,
+        "latency_delta_C_minus_B": 1.1276529999999996,
+        "token_delta_C_minus_B": 1397
+      },
+      {
+        "provider": "deepseek",
+        "case_id": "T16-R",
+        "task_success_B": 1,
+        "total_tool_calls_B": 3,
+        "latency_B": 4.839675,
+        "total_tokens_B": 3073,
+        "unnecessary_search_count_B": 0,
+        "artifact_verification_B": false,
+        "task_success_C": 1,
+        "total_tool_calls_C": 4,
+        "latency_C": 5.660771,
+        "total_tokens_C": 4848,
+        "unnecessary_search_count_C": 0,
+        "artifact_verification_C": true,
+        "tool_call_delta_C_minus_B": 1,
+        "latency_delta_C_minus_B": 0.8210960000000007,
+        "token_delta_C_minus_B": 1775
+      },
+      {
+        "provider": "deepseek",
+        "case_id": "T19-R",
+        "task_success_B": 1,
+        "total_tool_calls_B": 3,
+        "latency_B": 5.132428,
+        "total_tokens_B": 3749,
+        "unnecessary_search_count_B": 0,
+        "artifact_verification_B": false,
+        "task_success_C": 1,
+        "total_tool_calls_C": 5,
+        "latency_C": 6.202483,
+        "total_tokens_C": 6330,
+        "unnecessary_search_count_C": 0,
+        "artifact_verification_C": true,
+        "tool_call_delta_C_minus_B": 2,
+        "latency_delta_C_minus_B": 1.070055,
+        "token_delta_C_minus_B": 2581
+      },
+      {
+        "provider": "qwen",
+        "case_id": "T01",
+        "task_success_B": 1,
+        "total_tool_calls_B": 3,
+        "latency_B": 9.207555,
+        "total_tokens_B": 3186,
+        "unnecessary_search_count_B": 0,
+        "artifact_verification_B": null,
+        "task_success_C": 0,
+        "total_tool_calls_C": 1,
+        "latency_C": 3.780114,
+        "total_tokens_C": 1526,
+        "unnecessary_search_count_C": 0,
+        "artifact_verification_C": null,
+        "tool_call_delta_C_minus_B": -2,
+        "latency_delta_C_minus_B": -5.427440999999999,
+        "token_delta_C_minus_B": -1660
+      },
+      {
+        "provider": "qwen",
+        "case_id": "T06",
+        "task_success_B": 1,
+        "total_tool_calls_B": 2,
+        "latency_B": 7.354879,
+        "total_tokens_B": 2278,
+        "unnecessary_search_count_B": 1,
+        "artifact_verification_B": null,
+        "task_success_C": 1,
+        "total_tool_calls_C": 3,
+        "latency_C": 11.881731,
+        "total_tokens_C": 3919,
+        "unnecessary_search_count_C": 0,
+        "artifact_verification_C": null,
+        "tool_call_delta_C_minus_B": 1,
+        "latency_delta_C_minus_B": 4.526852,
+        "token_delta_C_minus_B": 1641
+      },
+      {
+        "provider": "qwen",
+        "case_id": "T09",
+        "task_success_B": 1,
+        "total_tool_calls_B": 4,
+        "latency_B": 7.969129,
+        "total_tokens_B": 4073,
+        "unnecessary_search_count_B": 2,
+        "artifact_verification_B": null,
+        "task_success_C": 1,
+        "total_tool_calls_C": 4,
+        "latency_C": 11.053663,
+        "total_tokens_C": 3204,
+        "unnecessary_search_count_C": 2,
+        "artifact_verification_C": null,
+        "tool_call_delta_C_minus_B": 0,
+        "latency_delta_C_minus_B": 3.0845340000000006,
+        "token_delta_C_minus_B": -869
+      },
+      {
+        "provider": "qwen",
+        "case_id": "T16-R",
+        "task_success_B": 1,
+        "total_tool_calls_B": 3,
+        "latency_B": 8.582407,
+        "total_tokens_B": 3042,
+        "unnecessary_search_count_B": 0,
+        "artifact_verification_B": false,
+        "task_success_C": 1,
+        "total_tool_calls_C": 3,
+        "latency_C": 6.214687,
+        "total_tokens_C": 3128,
+        "unnecessary_search_count_C": 0,
+        "artifact_verification_C": false,
+        "tool_call_delta_C_minus_B": 0,
+        "latency_delta_C_minus_B": -2.3677200000000003,
+        "token_delta_C_minus_B": 86
+      },
+      {
+        "provider": "qwen",
+        "case_id": "T19-R",
+        "task_success_B": 1,
+        "total_tool_calls_B": 3,
+        "latency_B": 14.161745,
+        "total_tokens_B": 3668,
+        "unnecessary_search_count_B": 0,
+        "artifact_verification_B": false,
+        "task_success_C": 1,
+        "total_tool_calls_C": 5,
+        "latency_C": 12.306908,
+        "total_tokens_C": 6162,
+        "unnecessary_search_count_C": 0,
+        "artifact_verification_C": false,
+        "tool_call_delta_C_minus_B": 2,
+        "latency_delta_C_minus_B": -1.8548369999999998,
+        "token_delta_C_minus_B": 2494
+      }
+    ],
+    "common_success_comparison": [
+      {
+        "provider": "deepseek",
+        "common_success_cases": [
+          "T01",
+          "T06",
+          "T09",
+          "T16-R",
+          "T19-R"
+        ],
+        "average_latency_B": 4.688568,
+        "average_latency_C": 5.5113384,
+        "total_tokens_B": 15016,
+        "total_tokens_C": 22629
+      },
+      {
+        "provider": "qwen",
+        "common_success_cases": [
+          "T06",
+          "T09",
+          "T16-R",
+          "T19-R"
+        ],
+        "average_latency_B": 9.51704,
+        "average_latency_C": 10.36424725,
+        "total_tokens_B": 13061,
+        "total_tokens_C": 16413
+      }
+    ],
+    "failures": [
+      {
+        "run_key": "qwen_C_T01",
+        "failure_type": "answer_fields_missing",
+        "answer": "未搜索到名为“产品需求文档”的文件。可能文件使用了其他名称（如“PRD”、“需求规格说明书”、“产品需求V2.0”等），或尚未上传至系统。\n\n请您确认：\n- 是否有更具体的关键词（例如产品名称、版本号、日期）？\n- 或是否记得该文档的常见命名方式（如 `PRD_XXX_v3.0.docx`、`需求说明书_2024Q3.xlsx` 等）？\n\n我可基于补充信息进一步精准搜索。",
+        "tool_chain": [
+          "search_files"
+        ],
+        "content_fields": {
+          "latest_document": false
+        }
+      }
+    ],
+    "C_verification_gaps": [
+      "qwen_C_T16-R",
+      "qwen_C_T19-R"
+    ]
+  }
+}

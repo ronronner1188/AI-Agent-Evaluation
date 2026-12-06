@@ -1,0 +1,26 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44",
+  "max_total_requests": 120,
+  "case_ids": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20"
+  ]
+}

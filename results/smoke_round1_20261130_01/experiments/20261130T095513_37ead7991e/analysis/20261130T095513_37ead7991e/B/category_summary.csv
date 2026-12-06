@@ -1,0 +1,6 @@
+﻿provider,deepseek,qwen
+model_name,deepseek-flash,qwen-plus
+category,,
+extraction,1.0,1.0
+retrieval,1.0,1.0
+tool_call,0.5,0.0

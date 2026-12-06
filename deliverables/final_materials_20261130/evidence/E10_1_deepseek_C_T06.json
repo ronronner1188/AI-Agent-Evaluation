@@ -1,0 +1,226 @@
+{
+  "experiment_id": "day3_20261130T102517_d73b4191db",
+  "timestamp": "2026-11-30T10:25:48.644784+00:00",
+  "provider": "deepseek",
+  "actual_model_name": "deepseek-flash",
+  "case": {
+    "id": "T06",
+    "category": "extraction",
+    "prompt": "从PRD_v2中提取全部15项功能需求。",
+    "expected_keywords": [
+      "批量导出",
+      "高级搜索筛选",
+      "异常操作提示"
+    ],
+    "required_tools": [
+      "read_file"
+    ]
+  },
+  "prompt_version": "C",
+  "result": {
+    "provider": "deepseek",
+    "model_name": "deepseek-flash",
+    "prompt_version": "C",
+    "answer": "已从 `PRD_v2.txt` 提取全部 15 项功能需求（`PRD_v2` 无扩展名不存在，实际文件为 PRD_v2.txt / PRD_v2.docx，已读取 txt 版）：\n\n**CloudDrive 企业云盘产品需求 V2.0**\n\n| 编号 | 功能需求 |\n|---|---|\n| R01 | 用户登录 |\n| R02 | 用户注册 |\n| R03 | 个人资料管理 |\n| R04 | 文件上传 |\n| R05 | 文件下载 |\n| R06 | 文件搜索 |\n| R07 | 文件预览 |\n| R08 | 权限管理 |\n| R09 | 文件分类 |\n| R10 | 文件删除 |\n| R11 | 操作日志 |\n| R12 | 用户反馈 |\n| R13 | 批量导出 |\n| R14 | 高级搜索筛选 |\n| R15 | 异常操作提示 |\n\n说明：该文件仅列出需求编号与名称，未包含详细描述；如需详细需求说明，请确认是否读取 PRD_v2.docx。",
+    "tool_logs": [
+      {
+        "tool_call_id": "call_00_S5nbuUkrKPpQA8GFVc1s7942",
+        "round": 1,
+        "tool_name": "read_file",
+        "arguments": {
+          "filename": "PRD_v2"
+        },
+        "raw_arguments": "{\"filename\": \"PRD_v2\"}",
+        "success": false,
+        "result": {
+          "success": false,
+          "error": "文件不存在"
+        },
+        "latency": 0.001397
+      },
+      {
+        "tool_call_id": "call_00_bTAtUi81kOuDXYVpvExr1630",
+        "round": 2,
+        "tool_name": "search_files",
+        "arguments": {
+          "keyword": "PRD_v2"
+        },
+        "raw_arguments": "{\"keyword\": \"PRD_v2\"}",
+        "success": true,
+        "result": {
+          "success": true,
+          "files": [
+            "PRD_v2.docx",
+            "PRD_v2.txt"
+          ]
+        },
+        "latency": 0.009637
+      },
+      {
+        "tool_call_id": "call_00_W7GWSkbUVIi6XXbf8sqo8741",
+        "round": 3,
+        "tool_name": "read_file",
+        "arguments": {
+          "filename": "PRD_v2.txt"
+        },
+        "raw_arguments": "{\"filename\": \"PRD_v2.txt\"}",
+        "success": true,
+        "result": {
+          "success": true,
+          "filename": "PRD_v2.txt",
+          "content": "CloudDrive 企业云盘产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+        },
+        "latency": 0.00178
+      }
+    ],
+    "response_logs": [
+      {
+        "round": 1,
+        "model_name": "deepseek-flash",
+        "latency": 0.933726,
+        "usage": {
+          "prompt_tokens": 744,
+          "completion_tokens": 44,
+          "total_tokens": 788
+        },
+        "finish_reason": "tool_calls"
+      },
+      {
+        "round": 2,
+        "model_name": "deepseek-flash",
+        "latency": 1.538825,
+        "usage": {
+          "prompt_tokens": 812,
+          "completion_tokens": 40,
+          "total_tokens": 852
+        },
+        "finish_reason": "tool_calls"
+      },
+      {
+        "round": 3,
+        "model_name": "deepseek-flash",
+        "latency": 1.279519,
+        "usage": {
+          "prompt_tokens": 886,
+          "completion_tokens": 41,
+          "total_tokens": 927
+        },
+        "finish_reason": "tool_calls"
+      },
+      {
+        "round": 4,
+        "model_name": "deepseek-flash",
+        "latency": 1.573402,
+        "usage": {
+          "prompt_tokens": 1066,
+          "completion_tokens": 230,
+          "total_tokens": 1296
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "latency": 5.406441,
+    "prompt_tokens": 3508,
+    "completion_tokens": 355,
+    "total_tokens": 3863,
+    "status": "completed",
+    "error": "",
+    "effective_config": {
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0.1,
+      "requested_temperature": 0.1,
+      "max_output_tokens": 2000,
+      "token_parameter": "max_tokens",
+      "max_tool_rounds": 6,
+      "timeout": 60.0,
+      "max_retries": 0,
+      "parameter_handling": [],
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "usage_complete": true,
+    "actual_model_name": "deepseek-flash",
+    "user_input": "从PRD_v2中提取全部15项功能需求。"
+  },
+  "evaluation": {
+    "experiment_id": "day3_20261130T102517_d73b4191db",
+    "timestamp": "2026-11-30T10:25:48.644784+00:00",
+    "provider": "deepseek",
+    "model_name": "deepseek-flash",
+    "case_id": "T06",
+    "category": "extraction",
+    "prompt_version": "C",
+    "task_success": 1,
+    "auto_task_success": 0,
+    "task_success_source": "source_and_artifact_fields_v1",
+    "accuracy_rate": null,
+    "keyword_coverage": 1.0,
+    "required_tool_coverage": 1.0,
+    "successful_required_tool_coverage": 1.0,
+    "tool_execution_success_rate": 0.6666666666666666,
+    "latency": 5.406441,
+    "model_response_latency": 5.325472,
+    "prompt_tokens": 3508,
+    "completion_tokens": 355,
+    "total_tokens": 3863,
+    "tool_call_count": 3,
+    "usage_complete": true,
+    "failure_type": "none",
+    "status": "completed",
+    "error": "",
+    "answer": "已从 `PRD_v2.txt` 提取全部 15 项功能需求（`PRD_v2` 无扩展名不存在，实际文件为 PRD_v2.txt / PRD_v2.docx，已读取 txt 版）：\n\n**CloudDrive 企业云盘产品需求 V2.0**\n\n| 编号 | 功能需求 |\n|---|---|\n| R01 | 用户登录 |\n| R02 | 用户注册 |\n| R03 | 个人资料管理 |\n| R04 | 文件上传 |\n| R05 | 文件下载 |\n| R06 | 文件搜索 |\n| R07 | 文件预览 |\n| R08 | 权限管理 |\n| R09 | 文件分类 |\n| R10 | 文件删除 |\n| R11 | 操作日志 |\n| R12 | 用户反馈 |\n| R13 | 批量导出 |\n| R14 | 高级搜索筛选 |\n| R15 | 异常操作提示 |\n\n说明：该文件仅列出需求编号与名称，未包含详细描述；如需详细需求说明，请确认是否读取 PRD_v2.docx。",
+    "raw_tool_logs": "[{\"tool_call_id\": \"call_00_S5nbuUkrKPpQA8GFVc1s7942\", \"round\": 1, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v2\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v2\\\"}\", \"success\": false, \"result\": {\"success\": false, \"error\": \"文件不存在\"}, \"latency\": 0.001397}, {\"tool_call_id\": \"call_00_bTAtUi81kOuDXYVpvExr1630\", \"round\": 2, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"PRD_v2\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"PRD_v2\\\"}\", \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v2.docx\", \"PRD_v2.txt\"]}, \"latency\": 0.009637}, {\"tool_call_id\": \"call_00_W7GWSkbUVIi6XXbf8sqo8741\", \"round\": 3, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v2.txt\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v2.txt\\\"}\", \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v2.txt\", \"content\": \"CloudDrive 企业云盘产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}, \"latency\": 0.00178}]",
+    "expected_keywords": "[\"批量导出\", \"高级搜索筛选\", \"异常操作提示\"]",
+    "matched_keywords": "[\"批量导出\", \"高级搜索筛选\", \"异常操作提示\"]",
+    "review_status": "pending",
+    "human_task_success": null,
+    "human_accuracy_rate": null,
+    "reviewer": "",
+    "review_notes": "",
+    "specification": "specified",
+    "evaluation_track": "completion",
+    "content_fields": {
+      "R01": true,
+      "R02": true,
+      "R03": true,
+      "R04": true,
+      "R05": true,
+      "R06": true,
+      "R07": true,
+      "R08": true,
+      "R09": true,
+      "R10": true,
+      "R11": true,
+      "R12": true,
+      "R13": true,
+      "R14": true,
+      "R15": true
+    },
+    "content_field_coverage": 1.0,
+    "content_correct": 1,
+    "both_source_files_read": 1,
+    "artifact_verified_by_evaluator": null,
+    "search_call_count": 1,
+    "unnecessary_search_count": 0,
+    "read_file_call_count": 2,
+    "write_file_call_count": 0,
+    "append_file_call_count": 0,
+    "total_tool_calls": 3,
+    "artifact_verification": null,
+    "original_content_preserved": null,
+    "agent_original_content_verification": null,
+    "artifact_verification_read_indices": [],
+    "unnecessary_search_details": [],
+    "strategy_metric_version": "task_aware_strategy_v1",
+    "actual_model_name": "deepseek-flash",
+    "user_input": "从PRD_v2中提取全部15项功能需求。",
+    "source_files_unchanged": true,
+    "workspace": "workspaces\\deepseek\\C\\T06\\results\\mock_files",
+    "run_key": "deepseek_C_T06"
+  }
+}

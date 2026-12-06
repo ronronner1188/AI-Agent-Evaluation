@@ -1,0 +1,3 @@
+﻿provider,actual_model_name,runs,success_count,task_success_rate,file_operation_success_rate,content_validation_pass_rate,content_field_coverage,tool_selection_accuracy,average_latency,total_tokens,average_tokens,tool_calls,tool_errors,search_before_read_runs
+deepseek,deepseek-flash,6,6,1,1,1,1.0,1,4.738477,20602,3433.6666666666665,18,0,0
+qwen,qwen-plus,6,6,1,1,1,1.0,1,12.304589166666666,21339,3556.5,20,0,1

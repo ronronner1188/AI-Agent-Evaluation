@@ -1,0 +1,1606 @@
+[
+  {
+    "case_id": "T01",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 6.988802,
+    "prompt_tokens": 3377,
+    "completion_tokens": 336,
+    "total_tokens": 3713,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 4.291799,
+    "mcp_call_latency": 0.057502,
+    "mcp_initialize_latency": 2.2287845000391826,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 24204,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 4,
+    "mcp_calls": 4,
+    "matched_calls": 4,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_Ws7OEOKdXll9wAaM9HrB1062",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_43W3nyHb93ZLppoojUoX7153",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_Tpmtbsv8FWec7wPxjnK75081",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_NE0wCjpy1kiq9xQ3g4mH6695",
+        "event_index": 5,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T01",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T01",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T02",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 6.495673,
+    "prompt_tokens": 3203,
+    "completion_tokens": 250,
+    "total_tokens": 3453,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 3.762532,
+    "mcp_call_latency": 0.047881,
+    "mcp_initialize_latency": 2.159685700084083,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 17116,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 3,
+    "mcp_calls": 3,
+    "matched_calls": 3,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_7srx1bEeswEvHffEqE7M8765",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_ICykJKpBQJaVmPx39XXi5856",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_jfcU1c4RznUrSrm6Jte40934",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T02",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T02",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T03",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 4,
+    "latency": 8.974611,
+    "prompt_tokens": 5588,
+    "completion_tokens": 569,
+    "total_tokens": 6157,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 6.213388,
+    "mcp_call_latency": 0.093899,
+    "mcp_initialize_latency": 2.0365711000049487,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 38676,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 8,
+    "mcp_calls": 8,
+    "matched_calls": 8,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_W4WA41AZkCxRe9GZRFk68189",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_IynVwIcsxyTGnk5MZpHk0791",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_B1FoGM5VmFsUY5uaSyRe0991",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_02_4MWZS94MjnInajSVohwZ8827",
+        "event_index": 5,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_03_5Y9ohi9OQk2hZd4UdUvi0163",
+        "event_index": 6,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_04_ngJv3fhywmAjWViFSwFP0745",
+        "event_index": 7,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_aw1gS3IdyaHKEUxBMzUq5721",
+        "event_index": 8,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_XcWva6ADtjpXA9v4Yh0L2189",
+        "event_index": 9,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T03",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T03",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T04",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 5.766525,
+    "prompt_tokens": 3123,
+    "completion_tokens": 187,
+    "total_tokens": 3310,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 3.497475,
+    "mcp_call_latency": 0.04841,
+    "mcp_initialize_latency": 1.848707899916917,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 13028,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 3,
+    "mcp_calls": 3,
+    "matched_calls": 3,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_2V7A9KQL33pBUeeSag033891",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_aVOKk1Tu0gWsdqL5nWsf2888",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_TOUIO5w7bpVwTJQ2hQ2G6724",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T04",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T04",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T05",
+    "category": "retrieval",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 6.501006,
+    "prompt_tokens": 3293,
+    "completion_tokens": 307,
+    "total_tokens": 3600,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 4.165594,
+    "mcp_call_latency": 0.053124,
+    "mcp_initialize_latency": 1.8823831001063809,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 28144,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 4,
+    "mcp_calls": 4,
+    "matched_calls": 4,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_befOhMeKAmFnMiRqNxfU8431",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_xAheYJt4Lbx29kJXozuM8719",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_LBaD1zIoQ7v9RfNdqydY7306",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_VxFVojLBT29cgicm3vfb1870",
+        "event_index": 5,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T05",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T05",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T06",
+    "category": "extraction",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 6.337504,
+    "prompt_tokens": 3104,
+    "completion_tokens": 344,
+    "total_tokens": 3448,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 4.152234,
+    "mcp_call_latency": 0.04096,
+    "mcp_initialize_latency": 1.752632400020957,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 17644,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 2,
+    "mcp_calls": 2,
+    "matched_calls": 2,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_EjDCeAQMtfHljnx5UApt7210",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_vGs2l7gWwKpuxZurrRSv8112",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T06",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T06",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T07",
+    "category": "extraction",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 6.269912,
+    "prompt_tokens": 3106,
+    "completion_tokens": 229,
+    "total_tokens": 3335,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 3.842555,
+    "mcp_call_latency": 0.062764,
+    "mcp_initialize_latency": 2.0030854999786243,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 3724,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 2,
+    "mcp_calls": 2,
+    "matched_calls": 2,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_of7AA3DRlybpr2CCrEHM2771",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_ahAD3T8jEt2w2piTfVUu7792",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T07",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T07",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T08",
+    "category": "extraction",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 5.854517,
+    "prompt_tokens": 3084,
+    "completion_tokens": 173,
+    "total_tokens": 3257,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 3.581611,
+    "mcp_call_latency": 0.041077,
+    "mcp_initialize_latency": 1.8748589999740943,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 30924,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 2,
+    "mcp_calls": 2,
+    "matched_calls": 2,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_JoBx2JsOulbT2uHIGlNY2886",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_5nNMjcbsWqbpVzuAIFuB2008",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T08",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T08",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T09",
+    "category": "extraction",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 6.094289,
+    "prompt_tokens": 3367,
+    "completion_tokens": 287,
+    "total_tokens": 3654,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 3.69909,
+    "mcp_call_latency": 0.141473,
+    "mcp_initialize_latency": 1.8352643999969587,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 37384,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 4,
+    "mcp_calls": 4,
+    "matched_calls": 4,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_ZZ1uIynznQWxGZacSaQu2592",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_noyRY6oj8X7RVAz1I5cY3843",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_tHTSIrePzCsaE434nFMr2972",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_KroLOc3EHsruxZqJNDQN4942",
+        "event_index": 5,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T09",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T09",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T10",
+    "category": "extraction",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 5.990715,
+    "prompt_tokens": 3028,
+    "completion_tokens": 205,
+    "total_tokens": 3233,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 3.792826,
+    "mcp_call_latency": 0.042124,
+    "mcp_initialize_latency": 1.7923110000556335,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 13972,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 2,
+    "mcp_calls": 2,
+    "matched_calls": 2,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_O1Qm2js9gT2mS5lVoIrg9169",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_QSUvTR4EGILtKbzx5D3r6594",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T10",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T10",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T11",
+    "category": "multi_step",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": null,
+    "review_status": "pending",
+    "failure_type": "review_pending",
+    "model_request_count": 3,
+    "latency": 6.667396,
+    "prompt_tokens": 3419,
+    "completion_tokens": 530,
+    "total_tokens": 3949,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 4.482737,
+    "mcp_call_latency": 0.062662,
+    "mcp_initialize_latency": 1.7702310000313446,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 3032,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 4,
+    "mcp_calls": 4,
+    "matched_calls": 4,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_lDjxHOJNDwwQuSE3oJ1I8990",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_NkGmxvoQK73oPi3qFWLz4669",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_9LVSnW8FV5ut1H5D4JmI0369",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_tyyqJQxn3uEqZ28ALdgP8412",
+        "event_index": 5,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T11",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T11",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T12",
+    "category": "multi_step",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 6.496109,
+    "prompt_tokens": 3263,
+    "completion_tokens": 392,
+    "total_tokens": 3655,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 4.204312,
+    "mcp_call_latency": 0.04588,
+    "mcp_initialize_latency": 1.8250363999977708,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 13948,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 3,
+    "mcp_calls": 3,
+    "matched_calls": 3,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_vpdVNHsUGyrM53B8uOVx7036",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_UEjiUboLwuZ7IDHSTZK00522",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_YB2Nhz42DiLm8DVkLrxk0739",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T12",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T12",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T13",
+    "category": "multi_step",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 3,
+    "latency": 6.319613,
+    "prompt_tokens": 3400,
+    "completion_tokens": 329,
+    "total_tokens": 3729,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 4.009429,
+    "mcp_call_latency": 0.053973,
+    "mcp_initialize_latency": 1.8394286999246106,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 7624,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 4,
+    "mcp_calls": 4,
+    "matched_calls": 4,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_78xmTNQko8jlW3hl3Kmo7560",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_jhj8KN1xeC5og20f3fWz3104",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_0cgIGR8OYz5z0w8WmFq14051",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_hsbOLrLNnBjrCyh4j61l0192",
+        "event_index": 5,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T13",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T13",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T14",
+    "category": "multi_step",
+    "status": "completed",
+    "automatic_suggested_score": 0,
+    "final_score": 0,
+    "review_status": "automatic",
+    "failure_type": "explicit_rule_violation",
+    "model_request_count": 3,
+    "latency": 6.244094,
+    "prompt_tokens": 3075,
+    "completion_tokens": 241,
+    "total_tokens": 3316,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 3.839433,
+    "mcp_call_latency": 0.048692,
+    "mcp_initialize_latency": 1.946143199922517,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 14468,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 0.8333333333333334,
+    "structured_model_calls": 2,
+    "mcp_calls": 2,
+    "matched_calls": 2,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_Y5WrrJq2iuuWRAPxSleu0968",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_288dHydG8xJ9BS2F3MTy6312",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T14",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T14",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T15",
+    "category": "multi_step",
+    "status": "completed",
+    "automatic_suggested_score": 0,
+    "final_score": 0,
+    "review_status": "automatic",
+    "failure_type": "explicit_rule_violation",
+    "model_request_count": 3,
+    "latency": 7.05771,
+    "prompt_tokens": 3551,
+    "completion_tokens": 644,
+    "total_tokens": 4195,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 4.912563,
+    "mcp_call_latency": 0.058705,
+    "mcp_initialize_latency": 1.693780399975367,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 16828,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 0.9411764705882353,
+    "structured_model_calls": 5,
+    "mcp_calls": 5,
+    "matched_calls": 5,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_HLV4DjfED5YEPcyJPr6w1061",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_F4NFp3muZ0aeEbxRckHH6668",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_EM8y8BLjRhWwc6QslmT12602",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_UUOfYXQoHi9EcafmQaII8407",
+        "event_index": 5,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_02_AvilOeOD5G9fvd24LoF16888",
+        "event_index": 6,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T15",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T15",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T16",
+    "category": "tool_call",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 4,
+    "latency": 7.542847,
+    "prompt_tokens": 4978,
+    "completion_tokens": 406,
+    "total_tokens": 5384,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 4.996183,
+    "mcp_call_latency": 0.078803,
+    "mcp_initialize_latency": 1.9092552999500185,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 10592,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {
+      "status": "captured",
+      "filename": "新增需求清单.xlsx",
+      "sha256": "6c28d183da2d1f67b8a7be2758ba272270bc049ef5365dffb621028450755e16",
+      "size_bytes": 4981,
+      "rows": [
+        [
+          "需求编号",
+          "需求名称"
+        ],
+        [
+          "R13",
+          "批量导出"
+        ],
+        [
+          "R14",
+          "高级搜索筛选"
+        ],
+        [
+          "R15",
+          "异常操作提示"
+        ]
+      ]
+    },
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 5,
+    "mcp_calls": 5,
+    "matched_calls": 5,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_uY7dLsa1uZV4xrUx32mt6638",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_DyfGQUokcOxGPVD7Ze4O0087",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_pyMU6SwIG5S8POnxt6dQ6982",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_jBrzeuZvqQw8gRvIiKVA1980",
+        "event_index": 5,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_hV4zmw8fVNyisAPspd2N6054",
+        "event_index": 6,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T16",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T16",
+    "artifact_snapshot": {
+      "files": {
+        "新增需求清单.xlsx": {
+          "snapshot": "artifacts/新增需求清单.xlsx",
+          "sha256": "6c28d183da2d1f67b8a7be2758ba272270bc049ef5365dffb621028450755e16",
+          "size_bytes": 4981
+        }
+      },
+      "snapshot_errors": [],
+      "expected_filename": "新增需求清单.xlsx",
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T17",
+    "category": "tool_call",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 4,
+    "latency": 7.821053,
+    "prompt_tokens": 4971,
+    "completion_tokens": 503,
+    "total_tokens": 5474,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 5.346567,
+    "mcp_call_latency": 0.061835,
+    "mcp_initialize_latency": 1.8769210999598727,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 37332,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {
+      "status": "captured",
+      "filename": "会议待办.csv",
+      "sha256": "a2542ff603a1db77d22773d196bc40b1bbf813841bc214a4a87e09d41e8193ff",
+      "size_bytes": 318,
+      "rows": [
+        [
+          "事项",
+          "负责人",
+          "截止日期"
+        ],
+        [
+          "梳理搜索需求",
+          "产品经理",
+          "未注明"
+        ],
+        [
+          "确认权限规则",
+          "开发工程师",
+          "未注明"
+        ],
+        [
+          "完成批量导出原型",
+          "产品经理",
+          "11月10日"
+        ],
+        [
+          "优化搜索筛选逻辑",
+          "开发工程师",
+          "11月12日"
+        ],
+        [
+          "完成异常提示文案",
+          "设计师",
+          "11月9日"
+        ],
+        [
+          "进行搜索功能测试",
+          "测试工程师",
+          "11月14日"
+        ]
+      ]
+    },
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 5,
+    "mcp_calls": 5,
+    "matched_calls": 5,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_uyqm10IEZDfyA4OCiiu76204",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_5okIrnz2pgjsPx2ZRuxI9433",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_FS2Ph2PA2VKbJaIHyAHW8196",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_cAd4ZEYaK7Uy0I0IOyHy1359",
+        "event_index": 5,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_Rq7vGa4AYnUbHEdndWvs9868",
+        "event_index": 6,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T17",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T17",
+    "artifact_snapshot": {
+      "files": {
+        "会议待办.csv": {
+          "snapshot": "artifacts/会议待办.csv",
+          "sha256": "a2542ff603a1db77d22773d196bc40b1bbf813841bc214a4a87e09d41e8193ff",
+          "size_bytes": 318
+        }
+      },
+      "snapshot_errors": [],
+      "expected_filename": "会议待办.csv",
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T18",
+    "category": "tool_call",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 4,
+    "latency": 7.240668,
+    "prompt_tokens": 4391,
+    "completion_tokens": 311,
+    "total_tokens": 4702,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 4.493774,
+    "mcp_call_latency": 0.067601,
+    "mcp_initialize_latency": 2.089222399983555,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 28776,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {
+      "status": "captured",
+      "filename": "feedback_summary.txt",
+      "sha256": "a02d800f8f1b5ac5417b5481416ec996fdd853a53f38724078d57dbd9d514dda",
+      "size_bytes": 182,
+      "text": "用户反馈统计汇总\n\n问题类型及数量：\n1. 搜索体验：8条\n2. 文件上传：4条\n3. 文件下载：3条\n4. 权限管理：3条\n5. 页面交互：2条\n\n总计：20条\n"
+    },
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 3,
+    "mcp_calls": 3,
+    "matched_calls": 3,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_xWETRWROTlcSWwG0xiHz8593",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_v8Op6ReNbWokraIcjRQq8722",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_VsBuRPf24PG6IQT84xc50504",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T18",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T18",
+    "artifact_snapshot": {
+      "files": {
+        "feedback_summary.txt": {
+          "snapshot": "artifacts/feedback_summary.txt",
+          "sha256": "a02d800f8f1b5ac5417b5481416ec996fdd853a53f38724078d57dbd9d514dda",
+          "size_bytes": 182
+        }
+      },
+      "snapshot_errors": [],
+      "expected_filename": "feedback_summary.txt",
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T19",
+    "category": "tool_call",
+    "status": "completed",
+    "automatic_suggested_score": 1,
+    "final_score": null,
+    "review_status": "pending",
+    "failure_type": "review_pending",
+    "model_request_count": 4,
+    "latency": 9.564922,
+    "prompt_tokens": 5761,
+    "completion_tokens": 816,
+    "total_tokens": 6577,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 6.427743,
+    "mcp_call_latency": 0.113916,
+    "mcp_initialize_latency": 2.3541532999370247,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 27128,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {
+      "status": "captured",
+      "filename": "project_log.txt",
+      "sha256": "76b10535af9673e61002e85578888199f8ae6a8cad7c6b0c6d190a5c1159c239",
+      "size_bytes": 1162,
+      "text": "项目日志（模拟实验数据）\n初始状态：需求评审已完成，待继续跟进开发与测试。\n\n\n===== 项目摘要（依据会议纪要_1101、会议纪要_1105、产品路线图）=====\n\n一、讨论主题\n- 11月1日会议：搜索功能、用户权限。\n- 11月5日会议：纪要未记录讨论主题，仅列明待办事项。\n\n二、全部待办及负责人、截止日期\n1. 梳理搜索需求，负责人：产品经理，截止日期：未注明。\n2. 确认权限规则，负责人：开发工程师，截止日期：未注明。\n3. 完成批量导出原型，负责人：产品经理，截止日期：11月10日。\n4. 优化搜索筛选逻辑，负责人：开发工程师，截止日期：11月12日。\n5. 完成异常提示文案，负责人：设计师，截止日期：11月9日。\n6. 进行搜索功能测试，负责人：测试工程师，截止日期：11月14日。\n\n三、各版本计划日期\n- V1.0：12月15日\n- V1.1：12月30日\n\n四、说明\n- 上述待办均无完成状态记录，未推断任何事项已完成。\n- 第1、2项待办在原始纪要中未注明截止日期，此处如实标注为“未注明”。\n",
+      "original_sha256": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+      "original_size_bytes": 110,
+      "original_bytes_preserved": true,
+      "bytes_added": 1052,
+      "appended_text": "\n\n===== 项目摘要（依据会议纪要_1101、会议纪要_1105、产品路线图）=====\n\n一、讨论主题\n- 11月1日会议：搜索功能、用户权限。\n- 11月5日会议：纪要未记录讨论主题，仅列明待办事项。\n\n二、全部待办及负责人、截止日期\n1. 梳理搜索需求，负责人：产品经理，截止日期：未注明。\n2. 确认权限规则，负责人：开发工程师，截止日期：未注明。\n3. 完成批量导出原型，负责人：产品经理，截止日期：11月10日。\n4. 优化搜索筛选逻辑，负责人：开发工程师，截止日期：11月12日。\n5. 完成异常提示文案，负责人：设计师，截止日期：11月9日。\n6. 进行搜索功能测试，负责人：测试工程师，截止日期：11月14日。\n\n三、各版本计划日期\n- V1.0：12月15日\n- V1.1：12月30日\n\n四、说明\n- 上述待办均无完成状态记录，未推断任何事项已完成。\n- 第1、2项待办在原始纪要中未注明截止日期，此处如实标注为“未注明”。\n"
+    },
+    "standard_answer_field_coverage": 0.9473684210526315,
+    "structured_model_calls": 8,
+    "mcp_calls": 8,
+    "matched_calls": 8,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_bVOWIn00obkORF4E1hhR8225",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_ElW486Pw6VtGQSQnHZ9u4273",
+        "event_index": 3,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_02_zViesGJ2Ww5Io8oJwW9g8190",
+        "event_index": 4,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_P9OR6afMRYR0ChOmn5Et7927",
+        "event_index": 5,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_01_TiYLSO8SeauLnZv07nhB5185",
+        "event_index": 6,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_02_qvprvSYmyOyInAKKNWIP6019",
+        "event_index": 7,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_03_mOj6co2goptEj50asg3x8361",
+        "event_index": 8,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      },
+      {
+        "tool_call_id": "call_00_hmTysZuqz7GxcCjJJjiy4550",
+        "event_index": 9,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T19",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T19",
+    "artifact_snapshot": {
+      "files": {
+        "project_log.txt": {
+          "snapshot": "artifacts/project_log.txt",
+          "sha256": "76b10535af9673e61002e85578888199f8ae6a8cad7c6b0c6d190a5c1159c239",
+          "size_bytes": 1162
+        }
+      },
+      "snapshot_errors": [],
+      "expected_filename": "project_log.txt",
+      "initial_bytes_preserved": true,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  },
+  {
+    "case_id": "T20",
+    "category": "tool_call",
+    "status": "completed",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "failure_type": "none",
+    "model_request_count": 2,
+    "latency": 5.786809,
+    "prompt_tokens": 1926,
+    "completion_tokens": 101,
+    "total_tokens": 2027,
+    "usage_complete": true,
+    "error": "",
+    "api_latency": 2.527559,
+    "mcp_call_latency": 0.038154,
+    "mcp_initialize_latency": 2.714641200029291,
+    "server_startup_latency": null,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "process": {
+      "pid": 33640,
+      "exit_verified": true,
+      "server_stopping_event": true,
+      "stdio_context_closed": true
+    },
+    "artifact_evidence": {},
+    "standard_answer_field_coverage": 1.0,
+    "structured_model_calls": 1,
+    "mcp_calls": 1,
+    "matched_calls": 1,
+    "direct_tool_execution_count": 0,
+    "unmapped_dispatched_calls": 0,
+    "calls": [
+      {
+        "tool_call_id": "call_00_Crw2oiCbOvHmPE8us0oe4640",
+        "event_index": 2,
+        "matched": true,
+        "dispatched": true,
+        "successful": true
+      }
+    ],
+    "task_path": "tasks/T20",
+    "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44\\workspaces\\T20",
+    "artifact_snapshot": {
+      "files": {},
+      "snapshot_errors": [],
+      "expected_filename": null,
+      "initial_bytes_preserved": null,
+      "after_session_exit_verified": true,
+      "uncertain_writes": []
+    },
+    "tool_errors": []
+  }
+]

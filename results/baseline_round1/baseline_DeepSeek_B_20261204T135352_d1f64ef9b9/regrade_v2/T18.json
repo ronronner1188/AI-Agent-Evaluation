@@ -1,0 +1,160 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+  "timestamp": "2026-12-04T13:55:44.528214+00:00",
+  "started_at": "2026-12-04T13:55:44.528214+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T18",
+  "category": "tool_call",
+  "prompt_version": "B",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 6.249886,
+  "api_latency": 5.782535,
+  "tool_latency": 0.004416,
+  "model_response_latency": 5.782535,
+  "prompt_tokens": 3227,
+  "completion_tokens": 281,
+  "total_tokens": 3508,
+  "tool_call_count": 3,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "已完成。\n\n**读取结果（用户反馈.xlsx）**\n| 问题类型 | 数量 |\n|---|---|\n| 搜索体验 | 8 |\n| 文件上传 | 4 |\n| 文件下载 | 3 |\n| 权限管理 | 3 |\n| 页面交互 | 2 |\n| **总计** | **20** |\n\n已通过 write_file 将上述全部问题类型、各自数量及总数写入 `feedback_summary.txt`，文件创建成功。",
+  "raw_tool_logs": "[{\"tool_call_id\": \"call_00_2MxHOhk7DAZkViRhOXus2810\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"用户反馈\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"用户反馈\\\"}\", \"parsed_arguments\": {\"keyword\": \"用户反馈\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"用户反馈.xlsx\"]}, \"latency\": 0.00158}, {\"tool_call_id\": \"call_00_1bYeHnbdX39LrGA69Bgm3395\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"用户反馈.xlsx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"用户反馈.xlsx\\\"}\", \"parsed_arguments\": {\"filename\": \"用户反馈.xlsx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"用户反馈.xlsx\", \"content\": \"\\n用户反馈统计：\\n\\n搜索体验：8条\\n文件上传：4条\\n文件下载：3条\\n权限管理：3条\\n页面交互：2条\\n\\n总计：20条\\n\"}, \"latency\": 0.000121}, {\"tool_call_id\": \"call_00_1jKGmbfdXCC3A7PAVS6I8947\", \"round\": 3, \"tool_name\": \"write_file\", \"arguments\": {\"filename\": \"feedback_summary.txt\", \"content\": \"用户反馈汇总\\n\\n问题类型及数量：\\n搜索体验：8条\\n文件上传：4条\\n文件下载：3条\\n权限管理：3条\\n页面交互：2条\\n\\n总计：20条\\n\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"feedback_summary.txt\\\", \\\"content\\\": \\\"用户反馈汇总\\\\n\\\\n问题类型及数量：\\\\n搜索体验：8条\\\\n文件上传：4条\\\\n文件下载：3条\\\\n权限管理：3条\\\\n页面交互：2条\\\\n\\\\n总计：20条\\\\n\\\"}\", \"parsed_arguments\": {\"filename\": \"feedback_summary.txt\", \"content\": \"用户反馈汇总\\n\\n问题类型及数量：\\n搜索体验：8条\\n文件上传：4条\\n文件下载：3条\\n权限管理：3条\\n页面交互：2条\\n\\n总计：20条\\n\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"feedback_summary.txt\", \"message\": \"文件创建成功\"}, \"latency\": 0.002715}]",
+  "expected_keywords": "[\"feedback_summary.txt\"]",
+  "matched_keywords": "[\"feedback_summary.txt\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step5_revision2_record_boundaries",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "搜索体验:count",
+      "status": "correct",
+      "evidence": [
+        "搜索体验：8条\n"
+      ]
+    },
+    {
+      "field": "文件上传:count",
+      "status": "correct",
+      "evidence": [
+        "文件上传：4条\n"
+      ]
+    },
+    {
+      "field": "文件下载:count",
+      "status": "correct",
+      "evidence": [
+        "文件下载：3条\n"
+      ]
+    },
+    {
+      "field": "权限管理:count",
+      "status": "correct",
+      "evidence": [
+        "权限管理：3条\n"
+      ]
+    },
+    {
+      "field": "页面交互:count",
+      "status": "correct",
+      "evidence": [
+        "页面交互：2条\n\n"
+      ]
+    },
+    {
+      "field": "总计:count",
+      "status": "correct",
+      "evidence": [
+        "总计：20条\n"
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_2MxHOhk7DAZkViRhOXus2810",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_00_1bYeHnbdX39LrGA69Bgm3395",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 2,
+      "tool_call_id": "call_00_1jKGmbfdXCC3A7PAVS6I8947",
+      "name": "write_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 1.0,
+  "required_tool_evidence": {
+    "read_file": true,
+    "write_file": true
+  },
+  "source_read_evidence": {
+    "用户反馈.xlsx": true
+  },
+  "retrieval_evidence": {},
+  "source_read_coverage": 1.0,
+  "artifact_evidence": {
+    "status": "captured",
+    "filename": "feedback_summary.txt",
+    "sha256": "1c965032afd00d828f74e6c1bca86d34a70dac5c5f336eed79d6041642c1876d",
+    "size_bytes": 161,
+    "text": "用户反馈汇总\n\n问题类型及数量：\n搜索体验：8条\n文件上传：4条\n文件下载：3条\n权限管理：3条\n页面交互：2条\n\n总计：20条\n"
+  },
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "offline_only": true,
+  "revision_source_sha256": {
+    "src/structured_evaluation.py": "ff8355c33615c11f044d7e7b098b75d9a278b31a73f5935cd2010253baea2e93",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/regrade_baseline.py": "7e337388ee5125b20f1a7f10805ba6bd6b74c32cfc307a48cb5579ebc5fa4aba"
+  },
+  "original_score_path": "tasks/T18/score.json"
+}

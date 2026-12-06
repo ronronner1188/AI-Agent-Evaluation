@@ -1,0 +1,359 @@
+[
+  {
+    "round": 1,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "读取PRD_v1.docx和PRD_v2.docx，核对版本和需求数量，列出新增需求的编号、名称，并说明原有需求是否保留。"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    }
+  },
+  {
+    "round": 2,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "读取PRD_v1.docx和PRD_v2.docx，核对版本和需求数量，列出新增需求的编号、名称，并说明原有需求是否保留。"
+        },
+        {
+          "content": "我先搜索这两个文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_AHUB70W387G8uLLwHvpB4915",
+              "function": {
+                "arguments": "{\"keyword\": \"PRD_v1\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_No3n5axX0e8cCaWuwNFk3278",
+              "function": {
+                "arguments": "{\"keyword\": \"PRD_v2\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_AHUB70W387G8uLLwHvpB4915",
+          "content": "{\"success\": true, \"files\": [\"PRD_v1.docx\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_No3n5axX0e8cCaWuwNFk3278",
+          "content": "{\"success\": true, \"files\": [\"PRD_v2.docx\"]}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    }
+  },
+  {
+    "round": 3,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "读取PRD_v1.docx和PRD_v2.docx，核对版本和需求数量，列出新增需求的编号、名称，并说明原有需求是否保留。"
+        },
+        {
+          "content": "我先搜索这两个文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_AHUB70W387G8uLLwHvpB4915",
+              "function": {
+                "arguments": "{\"keyword\": \"PRD_v1\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_No3n5axX0e8cCaWuwNFk3278",
+              "function": {
+                "arguments": "{\"keyword\": \"PRD_v2\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_AHUB70W387G8uLLwHvpB4915",
+          "content": "{\"success\": true, \"files\": [\"PRD_v1.docx\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_No3n5axX0e8cCaWuwNFk3278",
+          "content": "{\"success\": true, \"files\": [\"PRD_v2.docx\"]}"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_P2FZUWoDz02imtFPbRos3115",
+              "function": {
+                "arguments": "{\"filename\": \"PRD_v1.docx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_ubzL6N9ZHjTS6HhT5eeJ0383",
+              "function": {
+                "arguments": "{\"filename\": \"PRD_v2.docx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_P2FZUWoDz02imtFPbRos3115",
+          "content": "{\"success\": true, \"filename\": \"PRD_v1.docx\", \"content\": \"\\n产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_ubzL6N9ZHjTS6HhT5eeJ0383",
+          "content": "{\"success\": true, \"filename\": \"PRD_v2.docx\", \"content\": \"\\n产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    }
+  }
+]

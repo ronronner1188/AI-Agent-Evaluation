@@ -1,0 +1,26 @@
+{
+  "final_score": 2,
+  "review_status": "automatic",
+  "connection_error": false,
+  "extra_writes": [],
+  "t03": {
+    "search_found_all": true,
+    "search_matches": [
+      "PRD_v1.docx",
+      "PRD_v2.docx",
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "用户反馈.xlsx"
+    ],
+    "final_list_complete": true,
+    "final_matching_names": [
+      "PRD_v1.docx",
+      "PRD_v2.docx",
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "用户反馈.xlsx"
+    ],
+    "textual_tool_marker": false,
+    "found_all_but_no_list": false
+  }
+}

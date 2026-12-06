@@ -1,0 +1,32 @@
+{"event": "task_start", "run_key": "deepseek_M01", "timestamp": "2026-11-30T14:02:13.140481+00:00"}
+{"event": "task_end", "run_key": "deepseek_M01", "task_success": 1, "timestamp": "2026-11-30T14:02:17.222507+00:00"}
+{"event": "task_start", "run_key": "qwen_M01", "timestamp": "2026-11-30T14:02:17.520959+00:00"}
+{"event": "task_end", "run_key": "qwen_M01", "task_success": 1, "timestamp": "2026-11-30T14:02:21.293751+00:00"}
+{"event": "task_start", "run_key": "qwen_M02", "timestamp": "2026-11-30T14:02:21.515915+00:00"}
+{"event": "task_end", "run_key": "qwen_M02", "task_success": 1, "timestamp": "2026-11-30T14:02:27.713540+00:00"}
+{"event": "task_start", "run_key": "deepseek_M02", "timestamp": "2026-11-30T14:02:27.959970+00:00"}
+{"event": "task_end", "run_key": "deepseek_M02", "task_success": 1, "timestamp": "2026-11-30T14:02:32.177105+00:00"}
+{"event": "task_start", "run_key": "deepseek_M03", "timestamp": "2026-11-30T14:02:32.384630+00:00"}
+{"event": "task_end", "run_key": "deepseek_M03", "task_success": 1, "timestamp": "2026-11-30T14:02:39.467757+00:00"}
+{"event": "task_start", "run_key": "qwen_M03", "timestamp": "2026-11-30T14:02:39.702255+00:00"}
+{"event": "task_end", "run_key": "qwen_M03", "task_success": 0, "timestamp": "2026-11-30T14:02:47.136228+00:00"}
+{"event": "task_start", "run_key": "qwen_M04", "timestamp": "2026-11-30T14:02:47.369856+00:00"}
+{"event": "task_end", "run_key": "qwen_M04", "task_success": 1, "timestamp": "2026-11-30T14:02:55.500238+00:00"}
+{"event": "task_start", "run_key": "deepseek_M04", "timestamp": "2026-11-30T14:02:55.740898+00:00"}
+{"event": "task_end", "run_key": "deepseek_M04", "task_success": 1, "timestamp": "2026-11-30T14:03:02.409238+00:00"}
+{"event": "task_start", "run_key": "deepseek_M05", "timestamp": "2026-11-30T14:03:02.632886+00:00"}
+{"event": "task_end", "run_key": "deepseek_M05", "task_success": 1, "timestamp": "2026-11-30T14:03:08.314163+00:00"}
+{"event": "task_start", "run_key": "qwen_M05", "timestamp": "2026-11-30T14:03:08.568928+00:00"}
+{"event": "task_end", "run_key": "qwen_M05", "task_success": 1, "timestamp": "2026-11-30T14:03:17.607314+00:00"}
+{"event": "task_start", "run_key": "qwen_M06", "timestamp": "2026-11-30T14:03:17.820967+00:00"}
+{"event": "task_end", "run_key": "qwen_M06", "task_success": 1, "timestamp": "2026-11-30T14:03:22.687430+00:00"}
+{"event": "task_start", "run_key": "deepseek_M06", "timestamp": "2026-11-30T14:03:22.921406+00:00"}
+{"event": "task_end", "run_key": "deepseek_M06", "task_success": 1, "timestamp": "2026-11-30T14:03:26.393464+00:00"}
+{"event": "task_start", "run_key": "deepseek_M07", "timestamp": "2026-11-30T14:03:26.600301+00:00"}
+{"event": "task_end", "run_key": "deepseek_M07", "task_success": 1, "timestamp": "2026-11-30T14:03:30.224780+00:00"}
+{"event": "task_start", "run_key": "qwen_M07", "timestamp": "2026-11-30T14:03:30.437927+00:00"}
+{"event": "task_end", "run_key": "qwen_M07", "task_success": 0, "timestamp": "2026-11-30T14:03:35.050575+00:00"}
+{"event": "task_start", "run_key": "qwen_M08", "timestamp": "2026-11-30T14:03:35.293070+00:00"}
+{"event": "task_end", "run_key": "qwen_M08", "task_success": 1, "timestamp": "2026-11-30T14:03:47.869381+00:00"}
+{"event": "task_start", "run_key": "deepseek_M08", "timestamp": "2026-11-30T14:03:48.096264+00:00"}
+{"event": "task_end", "run_key": "deepseek_M08", "task_success": 1, "timestamp": "2026-11-30T14:03:54.903890+00:00"}

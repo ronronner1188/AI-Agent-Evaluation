@@ -1,0 +1,11 @@
+﻿provider,model_name,case_id,status,failure_type
+deepseek,deepseek-flash,T01,completed,none
+deepseek,deepseek-flash,T06,completed,none
+deepseek,deepseek-flash,T09,completed,none
+deepseek,deepseek-flash,T16,completed,none
+deepseek,deepseek-flash,T19,completed,required_tools_missing
+qwen,qwen-plus,T01,completed,none
+qwen,qwen-plus,T06,completed,none
+qwen,qwen-plus,T09,completed,none
+qwen,qwen-plus,T16,completed,required_tools_missing
+qwen,qwen-plus,T19,completed,required_tools_missing

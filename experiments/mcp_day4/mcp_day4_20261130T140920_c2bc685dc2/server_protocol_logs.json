@@ -1,0 +1,198 @@
+[
+  {
+    "mode": "offline_real_mcp",
+    "tool": "search_files",
+    "arguments": {
+      "keyword": "PRD"
+    },
+    "mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": true, \"files\": [\"PRD_v1.txt\", \"PRD_v2.txt\"]}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "files": [
+          "PRD_v1.txt",
+          "PRD_v2.txt"
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "mode": "offline_real_mcp",
+    "tool": "read_file",
+    "arguments": {
+      "filename": "PRD_v2.txt"
+    },
+    "mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": true, \"filename\": \"PRD_v2.txt\", \"content\": \"CloudDrive 企业云盘产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "filename": "PRD_v2.txt",
+        "content": "CloudDrive 企业云盘产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+      },
+      "isError": false
+    }
+  },
+  {
+    "mode": "offline_real_mcp",
+    "tool": "write_file",
+    "arguments": {
+      "filename": "new.csv",
+      "content": "编号,名称\nR13,批量导出"
+    },
+    "mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": true, \"filename\": \"new.csv\", \"message\": \"文件创建成功\", \"verification\": {\"exists\": true}}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "filename": "new.csv",
+        "message": "文件创建成功",
+        "verification": {
+          "exists": true
+        }
+      },
+      "isError": false
+    }
+  },
+  {
+    "mode": "offline_real_mcp",
+    "tool": "append_file",
+    "arguments": {
+      "filename": "project_log.txt",
+      "content": "新记录"
+    },
+    "mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": true, \"filename\": \"project_log.txt\", \"message\": \"内容追加成功\", \"verification\": {\"original_content_preserved\": true, \"exact_append\": true}}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "filename": "project_log.txt",
+        "message": "内容追加成功",
+        "verification": {
+          "original_content_preserved": true,
+          "exact_append": true
+        }
+      },
+      "isError": false
+    }
+  },
+  {
+    "mode": "offline_real_mcp",
+    "tool": "read_file",
+    "arguments": {
+      "filename": "missing.txt"
+    },
+    "mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": false, \"error_code\": \"FILE_NOT_FOUND\", \"error\": \"文件不存在；未执行读取或追加\"}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": false,
+        "error_code": "FILE_NOT_FOUND",
+        "error": "文件不存在；未执行读取或追加"
+      },
+      "isError": true
+    }
+  },
+  {
+    "mode": "offline_real_mcp",
+    "tool": "read_file",
+    "arguments": {
+      "filename": "../outside.txt"
+    },
+    "mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": false, \"error_code\": \"PATH_FORBIDDEN\", \"error\": \"仅允许单层文件名；拒绝绝对路径、目录、穿越、设备名和数据流\"}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": false,
+        "error_code": "PATH_FORBIDDEN",
+        "error": "仅允许单层文件名；拒绝绝对路径、目录、穿越、设备名和数据流"
+      },
+      "isError": true
+    }
+  },
+  {
+    "mode": "offline_real_mcp",
+    "tool": "read_file",
+    "arguments": {
+      "filename": "PRD_v2.txt",
+      "extra": "reject"
+    },
+    "mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool read_file: 1 validation error for read_fileArguments\nextra\n  Extra inputs are not permitted [type=extra_forbidden, input_value='reject', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": true
+    }
+  },
+  {
+    "mode": "offline_real_mcp",
+    "tool": "read_file",
+    "arguments": {
+      "filename": 123
+    },
+    "mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool read_file: 1 validation error for read_fileArguments\nfilename\n  Input should be a valid string [type=string_type, input_value=123, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": null,
+      "isError": true
+    }
+  }
+]

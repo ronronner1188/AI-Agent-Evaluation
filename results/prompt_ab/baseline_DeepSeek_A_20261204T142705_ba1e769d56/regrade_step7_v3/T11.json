@@ -1,0 +1,226 @@
+{
+  "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+  "timestamp": "2026-12-04T14:41:17.970681+00:00",
+  "started_at": "2026-12-04T14:41:17.970681+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T11",
+  "category": "multi_step",
+  "prompt_version": "A",
+  "task_success": null,
+  "auto_task_success": null,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 6.250038,
+  "api_latency": 5.9500589999999995,
+  "tool_latency": 0.003997,
+  "model_response_latency": 5.9500589999999995,
+  "prompt_tokens": 2357,
+  "completion_tokens": 588,
+  "total_tokens": 2945,
+  "tool_call_count": 4,
+  "usage_complete": true,
+  "failure_type": "review_pending",
+  "status": "completed",
+  "error": "",
+  "answer": "最新版本是 PRD_v2.docx（V2.0），共 15 条功能需求。以下是按功能类别分组的完整清单：\n\n## 最新 PRD：PRD_v2.docx（产品需求 V2.0）\n\n### 一、账号与用户管理\n| 编号 | 名称 |\n|---|---|\n| R01 | 用户登录 |\n| R02 | 用户注册 |\n| R03 | 个人资料管理 |\n\n### 二、文件核心操作\n| 编号 | 名称 |\n|---|---|\n| R04 | 文件上传 |\n| R05 | 文件下载 |\n| R10 | 文件删除 |\n\n### 三、文件检索与浏览\n| 编号 | 名称 |\n|---|---|\n| R06 | 文件搜索 |\n| R07 | 文件预览 |\n| R09 | 文件分类 |\n| R14 | 高级搜索筛选 |\n\n### 四、权限与安全\n| 编号 | 名称 |\n|---|---|\n| R08 | 权限管理 |\n\n### 五、数据导出\n| 编号 | 名称 |\n|---|---|\n| R13 | 批量导出 |\n\n### 六、日志与反馈\n| 编号 | 名称 |\n|---|---|\n| R11 | 操作日志 |\n| R12 | 用户反馈 |\n\n### 七、异常处理\n| 编号 | 名称 |\n|---|---|\n| R15 | 异常操作提示 |\n\n---\n\n**说明：**\n- 版本判定依据：目录中仅有 PRD_v1.docx（V1.0，12 条）和 PRD_v2.docx（V2.0，15 条），V2.0 为最新版本。\n- V2.0 相比 V1.0 新增了 3 条需求：R13 批量导出、R14 高级搜索筛选、R15 异常操作提示。\n- 分组为按功能性质归类，编号与名称均保持原文不变，共 15 条需求全部覆盖。\n\n如需将结果导出为 Excel 或 CSV 文件，请告诉我。",
+  "raw_tool_logs": "[{\"tool_call_id\": \"call_00_6NlVFiF2HeuttJeezVgX7691\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"PRD\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"PRD\\\"}\", \"parsed_arguments\": {\"keyword\": \"PRD\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\"]}, \"latency\": 0.001588}, {\"tool_call_id\": \"call_01_Tqn6ihvDqCR7obn7qBt84023\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"产品需求\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"产品需求\\\"}\", \"parsed_arguments\": {\"keyword\": \"产品需求\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\"]}, \"latency\": 0.002289}, {\"tool_call_id\": \"call_00_pJ1tA3BLjhPnL7xrzdKI7834\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v1.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v1.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"PRD_v1.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v1.docx\", \"content\": \"\\n产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}, \"latency\": 5.9e-05}, {\"tool_call_id\": \"call_01_XsQK6Sae1hHi8rIlrc8B5499\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v2.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v2.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"PRD_v2.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v2.docx\", \"content\": \"\\n产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}, \"latency\": 6.1e-05}]",
+  "expected_keywords": "[\"批量导出\", \"登录\", \"搜索\"]",
+  "matched_keywords": "[\"批量导出\", \"登录\", \"搜索\"]",
+  "review_status": "pending",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": 2,
+  "final_score": null,
+  "review_required": true,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "R01",
+      "status": "correct",
+      "evidence": [
+        "R01 用户登录\n"
+      ]
+    },
+    {
+      "field": "R02",
+      "status": "correct",
+      "evidence": [
+        "R02 用户注册\n"
+      ]
+    },
+    {
+      "field": "R03",
+      "status": "correct",
+      "evidence": [
+        "R03 个人资料管理\n"
+      ]
+    },
+    {
+      "field": "R04",
+      "status": "correct",
+      "evidence": [
+        "R04 文件上传\n"
+      ]
+    },
+    {
+      "field": "R05",
+      "status": "correct",
+      "evidence": [
+        "R05 文件下载\n"
+      ]
+    },
+    {
+      "field": "R06",
+      "status": "correct",
+      "evidence": [
+        "R06 文件搜索\n"
+      ]
+    },
+    {
+      "field": "R07",
+      "status": "correct",
+      "evidence": [
+        "R07 文件预览\n"
+      ]
+    },
+    {
+      "field": "R08",
+      "status": "correct",
+      "evidence": [
+        "R08 权限管理\n"
+      ]
+    },
+    {
+      "field": "R09",
+      "status": "correct",
+      "evidence": [
+        "R09 文件分类\n"
+      ]
+    },
+    {
+      "field": "R10",
+      "status": "correct",
+      "evidence": [
+        "R10 文件删除\n"
+      ]
+    },
+    {
+      "field": "R11",
+      "status": "correct",
+      "evidence": [
+        "R11 操作日志\n"
+      ]
+    },
+    {
+      "field": "R12",
+      "status": "correct",
+      "evidence": [
+        "R12 用户反馈\n"
+      ]
+    },
+    {
+      "field": "R13",
+      "status": "correct",
+      "evidence": [
+        "R13 批量导出\n"
+      ]
+    },
+    {
+      "field": "R14",
+      "status": "correct",
+      "evidence": [
+        "R14 高级搜索筛选\n"
+      ]
+    },
+    {
+      "field": "R15",
+      "status": "correct",
+      "evidence": [
+        "R15 异常操作提示"
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_6NlVFiF2HeuttJeezVgX7691",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_01_Tqn6ihvDqCR7obn7qBt84023",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 2,
+      "tool_call_id": "call_00_pJ1tA3BLjhPnL7xrzdKI7834",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 3,
+      "tool_call_id": "call_01_XsQK6Sae1hHi8rIlrc8B5499",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 1.0,
+  "required_tool_evidence": {
+    "search_files": true,
+    "read_file": true
+  },
+  "source_read_evidence": {
+    "PRD_v2.docx": true
+  },
+  "retrieval_evidence": {},
+  "source_read_coverage": 1.0,
+  "artifact_evidence": {},
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "offline_only": true,
+  "revision_source_sha256": {
+    "src/structured_evaluation.py": "c50de7d6b086b5156717c11d65921d93ed6ec8db35b17c9da1b6b212334ffd61",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/regrade_baseline.py": "238b704c0c1373c739297507cd9351b9de278b5016b3ccd3f4f4de665ff1b8d0"
+  },
+  "original_score_path": "tasks/T11/score.json"
+}

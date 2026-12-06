@@ -1,0 +1,178 @@
+{
+  "experiment_id": "stability_DeepSeek_AB_20261204T150503_7446d0ce81",
+  "timestamp": "2026-12-04T15:07:59.847285+00:00",
+  "started_at": "2026-12-04T15:07:59.847321+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T03",
+  "category": "retrieval",
+  "prompt_version": "B",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 8.970382,
+  "api_latency": 8.258901999999999,
+  "tool_latency": 0.004098,
+  "model_response_latency": 8.258901999999999,
+  "prompt_tokens": 4456,
+  "completion_tokens": 542,
+  "total_tokens": 4998,
+  "tool_call_count": 8,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "## 结论\n\n在六份模拟源文件中，内容涉及搜索功能的文件共 **5 个**：\n\n| 文件 | 涉及搜索的内容 |\n|---|---|\n| PRD_v1.docx | R06 文件搜索 |\n| PRD_v2.docx | R06 文件搜索、R14 高级搜索筛选 |\n| 会议纪要_1101.docx | 讨论内容含“搜索功能”；待办“梳理搜索需求” |\n| 会议纪要_1105.docx | 待办“优化搜索筛选逻辑”“进行搜索功能测试” |\n| 用户反馈.xlsx | “搜索体验：8条” |\n\n## 说明\n\n- 已通过“搜索”“检索”“筛选”三个关键词交叉检索，结果一致，无遗漏。\n- 未发现历史生成文件被纳入（检索结果中无生成类文件）。\n- 六份源文件中，仅 1 份未涉及搜索功能（未出现在任何检索结果中）。",
+  "raw_tool_logs": "[{\"tool_call_id\": \"call_00_NMw8P2IuwfEx8q839SQj3351\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"搜索\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"搜索\\\"}\", \"parsed_arguments\": {\"keyword\": \"搜索\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"会议纪要_1101.docx\", \"会议纪要_1105.docx\", \"用户反馈.xlsx\"]}, \"latency\": 0.002424}, {\"tool_call_id\": \"call_00_4EZ6CrINZTbWWTpepO5N0139\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v1.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v1.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"PRD_v1.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v1.docx\", \"content\": \"\\n产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}, \"latency\": 5.4e-05}, {\"tool_call_id\": \"call_01_peDh9JGw1NNnN2GQTloA9226\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v2.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v2.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"PRD_v2.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v2.docx\", \"content\": \"\\n产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}, \"latency\": 5.6e-05}, {\"tool_call_id\": \"call_02_7AVokUTwrERhCrWzBhR29515\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"会议纪要_1101.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"会议纪要_1101.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"会议纪要_1101.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"会议纪要_1101.docx\", \"content\": \"\\n11月1日会议纪要\\n\\n讨论内容：搜索功能、用户权限。\\n\\n待办：\\n1. 梳理搜索需求，负责人：产品经理\\n2. 确认权限规则，负责人：开发工程师\\n\"}, \"latency\": 6e-05}, {\"tool_call_id\": \"call_03_PieaMHnPZ2v7ZBCIz4oM0211\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"会议纪要_1105.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"会议纪要_1105.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"会议纪要_1105.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"会议纪要_1105.docx\", \"content\": \"\\n11月5日会议纪要\\n\\n待办：\\n1. 完成批量导出原型，负责人：产品经理，截止11月10日\\n2. 优化搜索筛选逻辑，负责人：开发工程师，截止11月12日\\n3. 完成异常提示文案，负责人：设计师，截止11月9日\\n4. 进行搜索功能测试，负责人：测试工程师，截止11月14日\\n\"}, \"latency\": 7.5e-05}, {\"tool_call_id\": \"call_04_FFCKrdbMR87tjbfk5XeM5774\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"用户反馈.xlsx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"用户反馈.xlsx\\\"}\", \"parsed_arguments\": {\"filename\": \"用户反馈.xlsx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"用户反馈.xlsx\", \"content\": \"\\n用户反馈统计：\\n\\n搜索体验：8条\\n文件上传：4条\\n文件下载：3条\\n权限管理：3条\\n页面交互：2条\\n\\n总计：20条\\n\"}, \"latency\": 5.3e-05}, {\"tool_call_id\": \"call_00_jo9MSEEu8IbPGLobvGta7132\", \"round\": 3, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"检索\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"检索\\\"}\", \"parsed_arguments\": {\"keyword\": \"检索\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": []}, \"latency\": 0.000784}, {\"tool_call_id\": \"call_01_x9F07fnLrY1RdEvx4brk9945\", \"round\": 3, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"筛选\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"筛选\\\"}\", \"parsed_arguments\": {\"keyword\": \"筛选\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v2.docx\", \"会议纪要_1105.docx\"]}, \"latency\": 0.000592}]",
+  "expected_keywords": "[\"PRD_v1\", \"PRD_v2\"]",
+  "matched_keywords": "[\"PRD_v1\", \"PRD_v2\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "PRD_v1.docx",
+      "status": "correct",
+      "evidence": "## 结论\n\n在六份模拟源文件中，内容涉及搜索功能的文件共 **5 个**：\n\n| 文件 | 涉及搜索的内容 |\n|---|---|\n| PRD_v1.docx | R06 文件搜索 |\n| PRD_v2.docx | R06 文件搜索、R14 高级搜索筛选 |\n| 会议纪要_1101.docx | 讨论内容含“搜索功能”；待办“梳理搜索需求” |\n| 会议纪要_1105.docx | 待办“优化搜索筛选逻辑”“进行搜索功能测试” |\n| 用户反馈.xlsx | “搜索体验：8条” |\n\n## 说明\n\n- 已通过“搜索”“检索”“筛选”三个关键词交叉检索，结果一致，无遗漏。\n- 未发现历史生成文件被纳入（检索结果中无生成类文件）。\n- 六份源文件中，仅 1 份未涉及搜索功能（未出现在任何检索结果中）。"
+    },
+    {
+      "field": "PRD_v2.docx",
+      "status": "correct",
+      "evidence": "## 结论\n\n在六份模拟源文件中，内容涉及搜索功能的文件共 **5 个**：\n\n| 文件 | 涉及搜索的内容 |\n|---|---|\n| PRD_v1.docx | R06 文件搜索 |\n| PRD_v2.docx | R06 文件搜索、R14 高级搜索筛选 |\n| 会议纪要_1101.docx | 讨论内容含“搜索功能”；待办“梳理搜索需求” |\n| 会议纪要_1105.docx | 待办“优化搜索筛选逻辑”“进行搜索功能测试” |\n| 用户反馈.xlsx | “搜索体验：8条” |\n\n## 说明\n\n- 已通过“搜索”“检索”“筛选”三个关键词交叉检索，结果一致，无遗漏。\n- 未发现历史生成文件被纳入（检索结果中无生成类文件）。\n- 六份源文件中，仅 1 份未涉及搜索功能（未出现在任何检索结果中）。"
+    },
+    {
+      "field": "会议纪要_1101.docx",
+      "status": "correct",
+      "evidence": "## 结论\n\n在六份模拟源文件中，内容涉及搜索功能的文件共 **5 个**：\n\n| 文件 | 涉及搜索的内容 |\n|---|---|\n| PRD_v1.docx | R06 文件搜索 |\n| PRD_v2.docx | R06 文件搜索、R14 高级搜索筛选 |\n| 会议纪要_1101.docx | 讨论内容含“搜索功能”；待办“梳理搜索需求” |\n| 会议纪要_1105.docx | 待办“优化搜索筛选逻辑”“进行搜索功能测试” |\n| 用户反馈.xlsx | “搜索体验：8条” |\n\n## 说明\n\n- 已通过“搜索”“检索”“筛选”三个关键词交叉检索，结果一致，无遗漏。\n- 未发现历史生成文件被纳入（检索结果中无生成类文件）。\n- 六份源文件中，仅 1 份未涉及搜索功能（未出现在任何检索结果中）。"
+    },
+    {
+      "field": "会议纪要_1105.docx",
+      "status": "correct",
+      "evidence": "## 结论\n\n在六份模拟源文件中，内容涉及搜索功能的文件共 **5 个**：\n\n| 文件 | 涉及搜索的内容 |\n|---|---|\n| PRD_v1.docx | R06 文件搜索 |\n| PRD_v2.docx | R06 文件搜索、R14 高级搜索筛选 |\n| 会议纪要_1101.docx | 讨论内容含“搜索功能”；待办“梳理搜索需求” |\n| 会议纪要_1105.docx | 待办“优化搜索筛选逻辑”“进行搜索功能测试” |\n| 用户反馈.xlsx | “搜索体验：8条” |\n\n## 说明\n\n- 已通过“搜索”“检索”“筛选”三个关键词交叉检索，结果一致，无遗漏。\n- 未发现历史生成文件被纳入（检索结果中无生成类文件）。\n- 六份源文件中，仅 1 份未涉及搜索功能（未出现在任何检索结果中）。"
+    },
+    {
+      "field": "用户反馈.xlsx",
+      "status": "correct",
+      "evidence": "## 结论\n\n在六份模拟源文件中，内容涉及搜索功能的文件共 **5 个**：\n\n| 文件 | 涉及搜索的内容 |\n|---|---|\n| PRD_v1.docx | R06 文件搜索 |\n| PRD_v2.docx | R06 文件搜索、R14 高级搜索筛选 |\n| 会议纪要_1101.docx | 讨论内容含“搜索功能”；待办“梳理搜索需求” |\n| 会议纪要_1105.docx | 待办“优化搜索筛选逻辑”“进行搜索功能测试” |\n| 用户反馈.xlsx | “搜索体验：8条” |\n\n## 说明\n\n- 已通过“搜索”“检索”“筛选”三个关键词交叉检索，结果一致，无遗漏。\n- 未发现历史生成文件被纳入（检索结果中无生成类文件）。\n- 六份源文件中，仅 1 份未涉及搜索功能（未出现在任何检索结果中）。"
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_NMw8P2IuwfEx8q839SQj3351",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_00_4EZ6CrINZTbWWTpepO5N0139",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 2,
+      "tool_call_id": "call_01_peDh9JGw1NNnN2GQTloA9226",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 3,
+      "tool_call_id": "call_02_7AVokUTwrERhCrWzBhR29515",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 4,
+      "tool_call_id": "call_03_PieaMHnPZ2v7ZBCIz4oM0211",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 5,
+      "tool_call_id": "call_04_FFCKrdbMR87tjbfk5XeM5774",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 6,
+      "tool_call_id": "call_00_jo9MSEEu8IbPGLobvGta7132",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": false,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 7,
+      "tool_call_id": "call_01_x9F07fnLrY1RdEvx4brk9945",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 0.875,
+  "required_tool_evidence": {
+    "search_files": true
+  },
+  "source_read_evidence": {},
+  "retrieval_evidence": {
+    "PRD_v1.docx": true,
+    "PRD_v2.docx": true,
+    "会议纪要_1101.docx": true,
+    "会议纪要_1105.docx": true,
+    "用户反馈.xlsx": true
+  },
+  "source_read_coverage": null,
+  "artifact_evidence": {},
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "frozen_scorer_sha256": "c50de7d6b086b5156717c11d65921d93ed6ec8db35b17c9da1b6b212334ffd61"
+}

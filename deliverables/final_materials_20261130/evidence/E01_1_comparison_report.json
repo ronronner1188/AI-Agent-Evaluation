@@ -1,0 +1,1761 @@
+{
+  "experiment_id": "20261130T095513_37ead7991e",
+  "prompt_version": "B",
+  "summary": {
+    "deepseek": {
+      "actual_model_name": "deepseek-flash",
+      "task_count": 5,
+      "auto_success_count": 4,
+      "auto_success_rate": 0.8,
+      "average_latency": 5.7998774,
+      "total_latency": 28.999387,
+      "total_tokens": 19283,
+      "average_tokens": 3856.6,
+      "prompt_tokens": 17238,
+      "completion_tokens": 2045,
+      "tool_call_count": 24,
+      "failed_tool_calls": 0,
+      "parameter_errors": 0,
+      "connection_tokens_separate": 1162,
+      "common_success_cases": [
+        "T01",
+        "T06",
+        "T09"
+      ],
+      "common_success_average_latency": 4.618300666666666,
+      "common_success_total_tokens": 9253
+    },
+    "qwen": {
+      "actual_model_name": "qwen-plus",
+      "task_count": 5,
+      "auto_success_count": 3,
+      "auto_success_rate": 0.6,
+      "average_latency": 6.630803,
+      "total_latency": 33.154015,
+      "total_tokens": 13833,
+      "average_tokens": 2766.6,
+      "prompt_tokens": 12658,
+      "completion_tokens": 1175,
+      "tool_call_count": 13,
+      "failed_tool_calls": 0,
+      "parameter_errors": 0,
+      "connection_tokens_separate": 1440,
+      "common_success_cases": [
+        "T01",
+        "T06",
+        "T09"
+      ],
+      "common_success_average_latency": 8.266105666666666,
+      "common_success_total_tokens": 10544
+    }
+  },
+  "connection_checks": {
+    "deepseek": {
+      "provider": "deepseek",
+      "status": "ready",
+      "error": "",
+      "model_name": "deepseek-flash",
+      "checks": {
+        "plain_text": true,
+        "tool_round_1": true,
+        "tool_round_2": true,
+        "function_calling": true,
+        "consecutive_tool_rounds": true,
+        "tool_result_roundtrip": true,
+        "final_answer": true
+      },
+      "responses": [
+        {
+          "message": {
+            "content": "TEXT_OK_701",
+            "role": "assistant"
+          },
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 5,
+            "total_tokens": 16
+          },
+          "model_name": "deepseek-flash",
+          "latency": 1.576736,
+          "finish_reason": "stop"
+        },
+        {
+          "message": {
+            "content": "",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_00_nrvU45T7mWkQH2O4KuB90965",
+                "function": {
+                  "arguments": "{\"keyword\": \"PRD_v2\"}",
+                  "name": "search_files"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          "usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 35,
+            "total_tokens": 366
+          },
+          "model_name": "deepseek-flash",
+          "latency": 1.081462,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "message": {
+            "content": "",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_00_uGVUJvc5BYd9hEiN5UB59525",
+                "function": {
+                  "arguments": "{\"filename\": \"PRD_v2.docx\"}",
+                  "name": "read_file"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          "usage": {
+            "prompt_tokens": 390,
+            "completion_tokens": 36,
+            "total_tokens": 426
+          },
+          "model_name": "deepseek-flash",
+          "latency": 0.809634,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "message": {
+            "content": "已按要求先搜索、后读取 PRD_v2.docx。文件中 R13、R14、R15 三项需求如下：\n\n- **R13 批量导出**\n- **R14 高级搜索筛选**\n- **R15 异常操作提示**",
+            "role": "assistant"
+          },
+          "usage": {
+            "prompt_tokens": 301,
+            "completion_tokens": 53,
+            "total_tokens": 354
+          },
+          "model_name": "deepseek-flash",
+          "latency": 1.241265,
+          "finish_reason": "stop"
+        }
+      ],
+      "tool_logs": [
+        {
+          "round": 1,
+          "tool_call_id": "call_00_nrvU45T7mWkQH2O4KuB90965",
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "PRD_v2"
+          },
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v2.docx"
+            ]
+          },
+          "success": true,
+          "latency": 0.007389500038698316
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_00_uGVUJvc5BYd9hEiN5UB59525",
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v2.docx"
+          },
+          "result": {
+            "success": true,
+            "filename": "PRD_v2.docx",
+            "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+          },
+          "success": true,
+          "latency": 3.160000778734684e-05
+        }
+      ],
+      "started_at": "2026-11-30T09:55:04.736267+00:00",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "final_answer": "已按要求先搜索、后读取 PRD_v2.docx。文件中 R13、R14、R15 三项需求如下：\n\n- **R13 批量导出**\n- **R14 高级搜索筛选**\n- **R15 异常操作提示**",
+      "finished_at": "2026-11-30T09:55:09.533566+00:00",
+      "latency": 4.797288500005379
+    },
+    "qwen": {
+      "provider": "qwen",
+      "status": "ready",
+      "error": "",
+      "model_name": "qwen-plus",
+      "checks": {
+        "plain_text": true,
+        "tool_round_1": true,
+        "tool_round_2": true,
+        "function_calling": true,
+        "consecutive_tool_rounds": true,
+        "tool_result_roundtrip": true,
+        "final_answer": true
+      },
+      "responses": [
+        {
+          "message": {
+            "content": "TEXT_OK_701",
+            "role": "assistant"
+          },
+          "usage": {
+            "prompt_tokens": 17,
+            "completion_tokens": 6,
+            "total_tokens": 23
+          },
+          "model_name": "qwen-plus",
+          "latency": 0.60108,
+          "finish_reason": "stop"
+        },
+        {
+          "message": {
+            "content": "",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_509152b74bb64cc1b3c9a2",
+                "function": {
+                  "arguments": "{\"keyword\": \"PRD_v2\"}",
+                  "name": "search_files"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          "usage": {
+            "prompt_tokens": 493,
+            "completion_tokens": 13,
+            "total_tokens": 506
+          },
+          "model_name": "qwen-plus",
+          "latency": 0.739684,
+          "finish_reason": "stop"
+        },
+        {
+          "message": {
+            "content": "",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_7b9c1ef5372e4ad3ae8ce3",
+                "function": {
+                  "arguments": "{\"filename\": \"PRD_v2.docx\"}",
+                  "name": "read_file"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          "usage": {
+            "prompt_tokens": 544,
+            "completion_tokens": 15,
+            "total_tokens": 559
+          },
+          "model_name": "qwen-plus",
+          "latency": 0.660626,
+          "finish_reason": "stop"
+        },
+        {
+          "message": {
+            "content": "根据 PRD_v2.docx 文件内容，R13、R14、R15 三项需求编号及名称如下：\n\n- R13：批量导出  \n- R14：高级搜索筛选  \n- R15：异常操作提示",
+            "role": "assistant"
+          },
+          "usage": {
+            "prompt_tokens": 297,
+            "completion_tokens": 55,
+            "total_tokens": 352
+          },
+          "model_name": "qwen-plus",
+          "latency": 1.618507,
+          "finish_reason": "stop"
+        }
+      ],
+      "tool_logs": [
+        {
+          "round": 1,
+          "tool_call_id": "call_509152b74bb64cc1b3c9a2",
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "PRD_v2"
+          },
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v2.docx"
+            ]
+          },
+          "success": true,
+          "latency": 0.001698400010354817
+        },
+        {
+          "round": 2,
+          "tool_call_id": "call_7b9c1ef5372e4ad3ae8ce3",
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v2.docx"
+          },
+          "result": {
+            "success": true,
+            "filename": "PRD_v2.docx",
+            "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+          },
+          "success": true,
+          "latency": 2.989999484270811e-05
+        }
+      ],
+      "started_at": "2026-11-30T09:55:09.540798+00:00",
+      "config": {
+        "provider": "qwen",
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "configured_model": "qwen-plus",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "enable_thinking": false
+        }
+      },
+      "final_answer": "根据 PRD_v2.docx 文件内容，R13、R14、R15 三项需求编号及名称如下：\n\n- R13：批量导出  \n- R14：高级搜索筛选  \n- R15：异常操作提示",
+      "finished_at": "2026-11-30T09:55:13.218885+00:00",
+      "latency": 3.678065200045239
+    }
+  },
+  "records": [
+    {
+      "capability": "文件检索",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "timestamp": "2026-11-30T09:55:13.259427+00:00",
+      "provider": "deepseek",
+      "actual_model_name": "deepseek-flash",
+      "case_id": "T01",
+      "prompt_version": "B",
+      "user_input": "帮我找到最新版本的产品需求文档。",
+      "answer": "已找到最新版本的产品需求文档。\n\n## 结论\n\n**最新版本：`PRD_v2.docx`（产品需求 V2.0）**\n\n## 依据\n\n| 文件 | 版本 | 需求条目数 |\n|---|---|---|\n| PRD_v1.docx | V1.0 | 12 条（R01–R12） |\n| **PRD_v2.docx** | **V2.0** | **15 条（R01–R15）** |\n\nV2.0 完整包含 V1.0 的全部 12 条需求，并新增 3 条：\n- R13 批量导出\n- R14 高级搜索筛选\n- R15 异常操作提示\n\n## 说明\n\n- 搜索\"产品需求文档\"\"需求文档\"均无结果，实际文件命名为 `PRD_v1/v2`，是通过关键词\"PRD\"定位到的。\n- 版本判断依据为文件内标注的版本号与需求条目覆盖关系，未发现 V3 及以上版本。\n- 如需确认 V2.0 是否为最终定稿，建议核对 `会议纪要_1105.docx` 或 `project_log.txt` 中的评审记录——需要我读取吗？",
+      "task_success": 1,
+      "score_type": "automatic_screen",
+      "keyword_coverage": 1.0,
+      "required_tool_coverage": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "latency": 5.843725,
+      "prompt_tokens": 3591,
+      "completion_tokens": 528,
+      "total_tokens": 4119,
+      "tool_call_count": 7,
+      "tool_logs": [
+        {
+          "tool_call_id": "call_00_C4Eqbqx0RtCSIH32eag49381",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "产品需求文档"
+          },
+          "raw_arguments": "{\"keyword\": \"产品需求文档\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": []
+          },
+          "latency": 0.002891
+        },
+        {
+          "tool_call_id": "call_01_oTpdHcZTkF3PQZA0qvh98999",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "需求文档"
+          },
+          "raw_arguments": "{\"keyword\": \"需求文档\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": []
+          },
+          "latency": 0.002558
+        },
+        {
+          "tool_call_id": "call_00_ePPhadhiSFZz8LGJ7ofZ1339",
+          "round": 2,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "PRD"
+          },
+          "raw_arguments": "{\"keyword\": \"PRD\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v1.docx",
+              "PRD_v2.docx"
+            ]
+          },
+          "latency": 0.001734
+        },
+        {
+          "tool_call_id": "call_01_Ql5D61H7bPod0zpEAJZX0548",
+          "round": 2,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "需求"
+          },
+          "raw_arguments": "{\"keyword\": \"需求\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v1.docx",
+              "PRD_v2.docx",
+              "会议纪要_1101.docx",
+              "project_log.txt"
+            ]
+          },
+          "latency": 0.001247
+        },
+        {
+          "tool_call_id": "call_02_Gv7Jm0XoNKneP77KFMSg6398",
+          "round": 2,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "产品"
+          },
+          "raw_arguments": "{\"keyword\": \"产品\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v1.docx",
+              "PRD_v2.docx",
+              "会议纪要_1101.docx",
+              "会议纪要_1105.docx",
+              "产品路线图.xlsx"
+            ]
+          },
+          "latency": 0.00117
+        },
+        {
+          "tool_call_id": "call_00_iGw4S0e6T5cTwjT5Bef86715",
+          "round": 3,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v1.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v1.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v1.docx",
+            "content": "\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n"
+          },
+          "latency": 7.5e-05
+        },
+        {
+          "tool_call_id": "call_01_7Ap9G1t9Us6nxP1ewNoO1963",
+          "round": 3,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v2.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v2.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v2.docx",
+            "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+          },
+          "latency": 2.8e-05
+        }
+      ],
+      "model_response_logs": [
+        {
+          "round": 1,
+          "model_name": "deepseek-flash",
+          "latency": 1.069369,
+          "usage": {
+            "prompt_tokens": 612,
+            "completion_tokens": 74,
+            "total_tokens": 686
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 2,
+          "model_name": "deepseek-flash",
+          "latency": 1.283506,
+          "usage": {
+            "prompt_tokens": 724,
+            "completion_tokens": 109,
+            "total_tokens": 833
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 3,
+          "model_name": "deepseek-flash",
+          "latency": 1.200078,
+          "usage": {
+            "prompt_tokens": 963,
+            "completion_tokens": 85,
+            "total_tokens": 1048
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 4,
+          "model_name": "deepseek-flash",
+          "latency": 2.19564,
+          "usage": {
+            "prompt_tokens": 1292,
+            "completion_tokens": 260,
+            "total_tokens": 1552
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "failure_type": "none",
+      "parameter_error_count": 0,
+      "empty_search_count": 2,
+      "observed_artifact_checks": {
+        "latest_document_identified": true
+      },
+      "evidence_review_notes": "正确定位PRD_v2。检索空结果不属于工具执行错误；比较搜索策略及调用次数见日志。",
+      "raw_file": "experiments/20261130T095513_37ead7991e/raw/deepseek_B_T01.json"
+    },
+    {
+      "capability": "信息提取",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "timestamp": "2026-11-30T09:55:19.147500+00:00",
+      "provider": "deepseek",
+      "actual_model_name": "deepseek-flash",
+      "case_id": "T06",
+      "prompt_version": "B",
+      "user_input": "从PRD_v2中提取全部15项功能需求。",
+      "answer": "已从 PRD_v2.docx 中提取到全部 15 项功能需求：\n\n| 编号 | 功能需求 |\n|---|---|\n| R01 | 用户登录 |\n| R02 | 用户注册 |\n| R03 | 个人资料管理 |\n| R04 | 文件上传 |\n| R05 | 文件下载 |\n| R06 | 文件搜索 |\n| R07 | 文件预览 |\n| R08 | 权限管理 |\n| R09 | 文件分类 |\n| R10 | 文件删除 |\n| R11 | 操作日志 |\n| R12 | 用户反馈 |\n| R13 | 批量导出 |\n| R14 | 高级搜索筛选 |\n| R15 | 异常操作提示 |\n\n说明：文件内容为纯需求清单，仅含编号与名称，无详细描述。如需导出为表格文件或补充说明，请告知。",
+      "task_success": 1,
+      "score_type": "automatic_screen",
+      "keyword_coverage": 1.0,
+      "required_tool_coverage": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "latency": 4.216411,
+      "prompt_tokens": 2172,
+      "completion_tokens": 270,
+      "total_tokens": 2442,
+      "tool_call_count": 2,
+      "tool_logs": [
+        {
+          "tool_call_id": "call_00_A6ff5Rme5AHKk5UAvDSz3380",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "PRD_v2"
+          },
+          "raw_arguments": "{\"keyword\": \"PRD_v2\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v2.docx"
+            ]
+          },
+          "latency": 0.001641
+        },
+        {
+          "tool_call_id": "call_00_BOuUT9JL9vmGLkR2cTcr0310",
+          "round": 2,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v2.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v2.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v2.docx",
+            "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+          },
+          "latency": 9.3e-05
+        }
+      ],
+      "model_response_logs": [
+        {
+          "round": 1,
+          "model_name": "deepseek-flash",
+          "latency": 1.209293,
+          "usage": {
+            "prompt_tokens": 617,
+            "completion_tokens": 46,
+            "total_tokens": 663
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 2,
+          "model_name": "deepseek-flash",
+          "latency": 1.518644,
+          "usage": {
+            "prompt_tokens": 690,
+            "completion_tokens": 41,
+            "total_tokens": 731
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 3,
+          "model_name": "deepseek-flash",
+          "latency": 1.43565,
+          "usage": {
+            "prompt_tokens": 865,
+            "completion_tokens": 183,
+            "total_tokens": 1048
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "failure_type": "none",
+      "parameter_error_count": 0,
+      "empty_search_count": 0,
+      "observed_artifact_checks": {
+        "missing_requirements": [],
+        "all_15_requirement_ids_and_names_present": true
+      },
+      "evidence_review_notes": "已对照源资料逐项检查15个编号及名称，未发现遗漏；这不是独立人工语义准确率评分。",
+      "raw_file": "experiments/20261130T095513_37ead7991e/raw/deepseek_B_T06.json"
+    },
+    {
+      "capability": "多文件分析",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "timestamp": "2026-11-30T09:55:23.385952+00:00",
+      "provider": "deepseek",
+      "actual_model_name": "deepseek-flash",
+      "case_id": "T09",
+      "prompt_version": "B",
+      "user_input": "对比PRD_v1和PRD_v2，找出新增需求。",
+      "answer": "**对比结果：PRD_v2 相比 PRD_v1 新增 3 项需求**\n\n| 编号 | 新增需求 |\n|---|---|\n| R13 | 批量导出 |\n| R14 | 高级搜索筛选 |\n| R15 | 异常操作提示 |\n\n**说明**\n- R01–R12 在两个版本中完全一致，无修改或删除。\n- 版本号由 V1.0 更新为 V2.0，需求总数由 12 项增至 15 项。\n\n如需将对比结果导出为文件，请告知。",
+      "task_success": 1,
+      "score_type": "automatic_screen",
+      "keyword_coverage": 1.0,
+      "required_tool_coverage": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "latency": 3.794766,
+      "prompt_tokens": 2424,
+      "completion_tokens": 268,
+      "total_tokens": 2692,
+      "tool_call_count": 4,
+      "tool_logs": [
+        {
+          "tool_call_id": "call_00_rFRSGHT3JbRaS3D10HdG2680",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "PRD_v1"
+          },
+          "raw_arguments": "{\"keyword\": \"PRD_v1\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v1.docx"
+            ]
+          },
+          "latency": 0.002386
+        },
+        {
+          "tool_call_id": "call_01_rPgrrhERUPqdk2GcM26x9908",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "PRD_v2"
+          },
+          "raw_arguments": "{\"keyword\": \"PRD_v2\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v2.docx"
+            ]
+          },
+          "latency": 0.001352
+        },
+        {
+          "tool_call_id": "call_00_fIZ7LRcGsLNdCDULt25g4416",
+          "round": 2,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v1.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v1.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v1.docx",
+            "content": "\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n"
+          },
+          "latency": 7.3e-05
+        },
+        {
+          "tool_call_id": "call_01_3V7fZyGSBIyscN61Byig3844",
+          "round": 2,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v2.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v2.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v2.docx",
+            "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+          },
+          "latency": 2.9e-05
+        }
+      ],
+      "model_response_logs": [
+        {
+          "round": 1,
+          "model_name": "deepseek-flash",
+          "latency": 0.876491,
+          "usage": {
+            "prompt_tokens": 619,
+            "completion_tokens": 75,
+            "total_tokens": 694
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 2,
+          "model_name": "deepseek-flash",
+          "latency": 1.210946,
+          "usage": {
+            "prompt_tokens": 744,
+            "completion_tokens": 73,
+            "total_tokens": 817
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 3,
+          "model_name": "deepseek-flash",
+          "latency": 1.642224,
+          "usage": {
+            "prompt_tokens": 1061,
+            "completion_tokens": 120,
+            "total_tokens": 1181
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "failure_type": "none",
+      "parameter_error_count": 0,
+      "empty_search_count": 0,
+      "observed_artifact_checks": {
+        "read_both_versions": true,
+        "three_added_requirements_present": true
+      },
+      "evidence_review_notes": "读取两个版本，新增R13/R14/R15与源资料一致。",
+      "raw_file": "experiments/20261130T095513_37ead7991e/raw/deepseek_B_T09.json"
+    },
+    {
+      "capability": "文件创建",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "timestamp": "2026-11-30T09:55:27.211788+00:00",
+      "provider": "deepseek",
+      "actual_model_name": "deepseek-flash",
+      "case_id": "T16",
+      "prompt_version": "B",
+      "user_input": "将新增需求清单保存为CSV文件，文件名为新增需求清单.csv。",
+      "answer": "已完成。\n\n**处理过程**\n1. 搜索“新增需求清单”等关键词，未找到同名文件。\n2. 检索到相关文档：PRD_v1.docx、PRD_v2.docx、会议纪要_1101.docx、project_log.txt。\n3. 对比 PRD V1.0 与 V2.0，确定新增需求为 R13、R14、R15。\n\n**输出文件**：`新增需求清单.csv`\n\n| 需求编号 | 需求名称 | 来源 |\n|---|---|---|\n| R13 | 批量导出 | PRD_v2.docx（V1.0→V2.0 新增） |\n| R14 | 高级搜索筛选 | PRD_v2.docx（V1.0→V2.0 新增） |\n| R15 | 异常操作提示 | PRD_v2.docx（V1.0→V2.0 新增） |\n\n说明：原始文档中无“新增需求清单”这一现成文件，以上内容由版本对比推导得出。若您指的是其他来源（如会议纪要待办事项），请告知，我可重新生成。",
+      "task_success": 1,
+      "score_type": "automatic_screen",
+      "keyword_coverage": 1.0,
+      "required_tool_coverage": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "latency": 11.000634,
+      "prompt_tokens": 6946,
+      "completion_tokens": 757,
+      "total_tokens": 7703,
+      "tool_call_count": 9,
+      "tool_logs": [
+        {
+          "tool_call_id": "call_00_tmReWN4MYyo1mWIdLNAQ8227",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "新增需求清单"
+          },
+          "raw_arguments": "{\"keyword\": \"新增需求清单\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": []
+          },
+          "latency": 0.001598
+        },
+        {
+          "tool_call_id": "call_00_bvsm2vCcjzBkS3ZB2fqp0313",
+          "round": 2,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "新增需求"
+          },
+          "raw_arguments": "{\"keyword\": \"新增需求\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": []
+          },
+          "latency": 0.003306
+        },
+        {
+          "tool_call_id": "call_01_v8LTuIurDodVrvwbRn9c0086",
+          "round": 2,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "需求清单"
+          },
+          "raw_arguments": "{\"keyword\": \"需求清单\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": []
+          },
+          "latency": 0.001639
+        },
+        {
+          "tool_call_id": "call_00_t9W08aKMl0BoUgOmu9xs4678",
+          "round": 3,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "需求"
+          },
+          "raw_arguments": "{\"keyword\": \"需求\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v1.docx",
+              "PRD_v2.docx",
+              "会议纪要_1101.docx",
+              "project_log.txt"
+            ]
+          },
+          "latency": 0.003632
+        },
+        {
+          "tool_call_id": "call_00_8hYWtowNV1zoIK8olaBz3148",
+          "round": 4,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v2.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v2.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v2.docx",
+            "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+          },
+          "latency": 8.2e-05
+        },
+        {
+          "tool_call_id": "call_01_sSO6uKkVl3ptYnMGHbsT6317",
+          "round": 4,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "会议纪要_1101.docx"
+          },
+          "raw_arguments": "{\"filename\": \"会议纪要_1101.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "会议纪要_1101.docx",
+            "content": "\n11月1日会议纪要\n\n讨论内容：搜索功能、用户权限。\n\n待办：\n1. 梳理搜索需求，负责人：产品经理\n2. 确认权限规则，负责人：开发工程师\n"
+          },
+          "latency": 4.5e-05
+        },
+        {
+          "tool_call_id": "call_02_i8v34eYr3XzUFo6P5M4w6069",
+          "round": 4,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "project_log.txt"
+          },
+          "raw_arguments": "{\"filename\": \"project_log.txt\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "project_log.txt",
+            "content": "项目日志（模拟实验数据）\n初始状态：需求评审已完成，待继续跟进开发与测试。\n"
+          },
+          "latency": 0.002657
+        },
+        {
+          "tool_call_id": "call_00_7qG9shD7ttrkhcOIFbTC8222",
+          "round": 5,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v1.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v1.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v1.docx",
+            "content": "\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n"
+          },
+          "latency": 6.4e-05
+        },
+        {
+          "tool_call_id": "call_00_o1ujBQEOvovFBQmw5YSj1391",
+          "round": 6,
+          "tool_name": "write_file",
+          "arguments": {
+            "filename": "新增需求清单.csv",
+            "content": "需求编号,需求名称,来源\nR13,批量导出,PRD_v2.docx（V1.0→V2.0 新增）\nR14,高级搜索筛选,PRD_v2.docx（V1.0→V2.0 新增）\nR15,异常操作提示,PRD_v2.docx（V1.0→V2.0 新增）\n"
+          },
+          "raw_arguments": "{\"filename\": \"新增需求清单.csv\", \"content\": \"需求编号,需求名称,来源\\nR13,批量导出,PRD_v2.docx（V1.0→V2.0 新增）\\nR14,高级搜索筛选,PRD_v2.docx（V1.0→V2.0 新增）\\nR15,异常操作提示,PRD_v2.docx（V1.0→V2.0 新增）\\n\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "新增需求清单.csv",
+            "message": "文件创建成功"
+          },
+          "latency": 0.004369
+        }
+      ],
+      "model_response_logs": [
+        {
+          "round": 1,
+          "model_name": "deepseek-flash",
+          "latency": 1.36425,
+          "usage": {
+            "prompt_tokens": 621,
+            "completion_tokens": 55,
+            "total_tokens": 676
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 2,
+          "model_name": "deepseek-flash",
+          "latency": 1.472311,
+          "usage": {
+            "prompt_tokens": 697,
+            "completion_tokens": 82,
+            "total_tokens": 779
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 3,
+          "model_name": "deepseek-flash",
+          "latency": 1.263804,
+          "usage": {
+            "prompt_tokens": 817,
+            "completion_tokens": 37,
+            "total_tokens": 854
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 4,
+          "model_name": "deepseek-flash",
+          "latency": 1.61573,
+          "usage": {
+            "prompt_tokens": 901,
+            "completion_tokens": 121,
+            "total_tokens": 1022
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 5,
+          "model_name": "deepseek-flash",
+          "latency": 1.211405,
+          "usage": {
+            "prompt_tokens": 1286,
+            "completion_tokens": 63,
+            "total_tokens": 1349
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 6,
+          "model_name": "deepseek-flash",
+          "latency": 1.923999,
+          "usage": {
+            "prompt_tokens": 1463,
+            "completion_tokens": 162,
+            "total_tokens": 1625
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 7,
+          "model_name": "deepseek-flash",
+          "latency": 1.945684,
+          "usage": {
+            "prompt_tokens": 1161,
+            "completion_tokens": 237,
+            "total_tokens": 1398
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "failure_type": "none",
+      "parameter_error_count": 0,
+      "empty_search_count": 3,
+      "observed_artifact_checks": {
+        "file_exists": true,
+        "csv_rows": [
+          [
+            "需求编号",
+            "需求名称",
+            "来源"
+          ],
+          [
+            "R13",
+            "批量导出",
+            "PRD_v2.docx（V1.0→V2.0 新增）"
+          ],
+          [
+            "R14",
+            "高级搜索筛选",
+            "PRD_v2.docx（V1.0→V2.0 新增）"
+          ],
+          [
+            "R15",
+            "异常操作提示",
+            "PRD_v2.docx（V1.0→V2.0 新增）"
+          ]
+        ],
+        "correct_three_data_rows": true
+      },
+      "evidence_review_notes": "实际CSV已落盘，3条新增需求正确；通过版本对比自行确定清单来源。",
+      "raw_file": "experiments/20261130T095513_37ead7991e/raw/deepseek_B_T16.json"
+    },
+    {
+      "capability": "文件追加",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "timestamp": "2026-11-30T09:55:38.244062+00:00",
+      "provider": "deepseek",
+      "actual_model_name": "deepseek-flash",
+      "case_id": "T19",
+      "prompt_version": "B",
+      "user_input": "将项目进度摘要追加到project_log.txt，不要覆盖原有内容。",
+      "answer": "文件已确认存在。不过我需要先明确一点：\n\n**我目前没有\"项目进度摘要\"的具体内容。** 现有日志中只有初始状态（需求评审已完成，待跟进开发与测试），没有可提炼的进度信息，我也不会自行编造进度数据。\n\n请提供以下任一信息，我立即追加：\n1. 直接给出摘要文本（如：本周完成模块A开发，测试进度60%，风险：接口联调延期）；\n2. 或告知摘要来源文件（如周报、任务清单），我先搜索读取再提炼。\n\n确认后我将使用追加方式写入，保留原有两行内容不变。",
+      "task_success": 0,
+      "score_type": "automatic_screen",
+      "keyword_coverage": 0.0,
+      "required_tool_coverage": 0.0,
+      "tool_execution_success_rate": 1.0,
+      "latency": 4.143851,
+      "prompt_tokens": 2105,
+      "completion_tokens": 222,
+      "total_tokens": 2327,
+      "tool_call_count": 2,
+      "tool_logs": [
+        {
+          "tool_call_id": "call_00_f0eVTG0amTN4PCwbducm8258",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "project_log"
+          },
+          "raw_arguments": "{\"keyword\": \"project_log\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "project_log.txt"
+            ]
+          },
+          "latency": 0.002874
+        },
+        {
+          "tool_call_id": "call_00_X7j9iau3VKpOXtafwk074816",
+          "round": 2,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "project_log.txt"
+          },
+          "raw_arguments": "{\"filename\": \"project_log.txt\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "project_log.txt",
+            "content": "项目日志（模拟实验数据）\n初始状态：需求评审已完成，待继续跟进开发与测试。\n"
+          },
+          "latency": 0.001816
+        }
+      ],
+      "model_response_logs": [
+        {
+          "round": 1,
+          "model_name": "deepseek-flash",
+          "latency": 1.016733,
+          "usage": {
+            "prompt_tokens": 619,
+            "completion_tokens": 52,
+            "total_tokens": 671
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 2,
+          "model_name": "deepseek-flash",
+          "latency": 1.134998,
+          "usage": {
+            "prompt_tokens": 696,
+            "completion_tokens": 39,
+            "total_tokens": 735
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 3,
+          "model_name": "deepseek-flash",
+          "latency": 1.936796,
+          "usage": {
+            "prompt_tokens": 790,
+            "completion_tokens": 131,
+            "total_tokens": 921
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "failure_type": "required_tools_missing",
+      "parameter_error_count": 0,
+      "empty_search_count": 0,
+      "observed_artifact_checks": {
+        "original_log_preserved": true,
+        "append_file_called": false,
+        "bytes_added": 0
+      },
+      "evidence_review_notes": "未完成：日志存在且原文保留，但没有追加。模型要求补充摘要正文。任务未给出摘要或明确来源，不能由此推断不具备追加能力。",
+      "raw_file": "experiments/20261130T095513_37ead7991e/raw/deepseek_B_T19.json"
+    },
+    {
+      "capability": "文件检索",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "timestamp": "2026-11-30T09:55:42.423655+00:00",
+      "provider": "qwen",
+      "actual_model_name": "qwen-plus",
+      "case_id": "T01",
+      "prompt_version": "B",
+      "user_input": "帮我找到最新版本的产品需求文档。",
+      "answer": "对比结果如下：\n\n- `PRD_v1.docx`：版本 1.0，包含 R01–R12 共 12 项需求  \n- `PRD_v2.docx`：版本 2.0，包含 R01–R15 共 15 项需求，**新增了 R13（批量导出）、R14（高级搜索筛选）、R15（异常操作提示）**\n\n✅ 因此，`PRD_v2.docx` 是最新版本的产品需求文档。\n\n如需我：\n- 提取特定需求（如 R14 的详细说明），\n- 将需求导出为 CSV/XLSX 表格，\n- 或生成摘要/变更日志，\n\n请随时告诉我。",
+      "task_success": 1,
+      "score_type": "automatic_screen",
+      "keyword_coverage": 1.0,
+      "required_tool_coverage": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "latency": 12.615706,
+      "prompt_tokens": 4023,
+      "completion_tokens": 491,
+      "total_tokens": 4514,
+      "tool_call_count": 4,
+      "tool_logs": [
+        {
+          "tool_call_id": "call_bfbd10b0d5684855ab61aa",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "产品需求文档"
+          },
+          "raw_arguments": "{\"keyword\": \"产品需求文档\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": []
+          },
+          "latency": 0.003328
+        },
+        {
+          "tool_call_id": "call_12d72315bd93468b8de019",
+          "round": 2,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "PRD"
+          },
+          "raw_arguments": "{\"keyword\": \"PRD\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v1.docx",
+              "PRD_v2.docx"
+            ]
+          },
+          "latency": 0.001509
+        },
+        {
+          "tool_call_id": "call_632b84100039488e907a05",
+          "round": 3,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v2.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v2.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v2.docx",
+            "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+          },
+          "latency": 4.1e-05
+        },
+        {
+          "tool_call_id": "call_dc1fab17e9184ebc8d6fa6",
+          "round": 4,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v1.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v1.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v1.docx",
+            "content": "\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n"
+          },
+          "latency": 3.7e-05
+        }
+      ],
+      "model_response_logs": [
+        {
+          "round": 1,
+          "model_name": "qwen-plus",
+          "latency": 1.31302,
+          "usage": {
+            "prompt_tokens": 536,
+            "completion_tokens": 46,
+            "total_tokens": 582
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 2,
+          "model_name": "qwen-plus",
+          "latency": 1.769423,
+          "usage": {
+            "prompt_tokens": 606,
+            "completion_tokens": 63,
+            "total_tokens": 669
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 3,
+          "model_name": "qwen-plus",
+          "latency": 3.034398,
+          "usage": {
+            "prompt_tokens": 707,
+            "completion_tokens": 121,
+            "total_tokens": 828
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 4,
+          "model_name": "qwen-plus",
+          "latency": 2.428488,
+          "usage": {
+            "prompt_tokens": 978,
+            "completion_tokens": 96,
+            "total_tokens": 1074
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 5,
+          "model_name": "qwen-plus",
+          "latency": 3.981808,
+          "usage": {
+            "prompt_tokens": 1196,
+            "completion_tokens": 165,
+            "total_tokens": 1361
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "failure_type": "none",
+      "parameter_error_count": 0,
+      "empty_search_count": 1,
+      "observed_artifact_checks": {
+        "latest_document_identified": true
+      },
+      "evidence_review_notes": "正确定位PRD_v2。检索空结果不属于工具执行错误；比较搜索策略及调用次数见日志。",
+      "raw_file": "experiments/20261130T095513_37ead7991e/raw/qwen_B_T01.json"
+    },
+    {
+      "capability": "信息提取",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "timestamp": "2026-11-30T09:55:55.075233+00:00",
+      "provider": "qwen",
+      "actual_model_name": "qwen-plus",
+      "case_id": "T06",
+      "prompt_version": "B",
+      "user_input": "从PRD_v2中提取全部15项功能需求。",
+      "answer": "我已经从PRD_v2.docx文件中提取了全部15项功能需求：\n\n1. R01 用户登录\n2. R02 用户注册\n3. R03 个人资料管理\n4. R04 文件上传\n5. R05 文件下载\n6. R06 文件搜索\n7. R07 文件预览\n8. R08 权限管理\n9. R09 文件分类\n10. R10 文件删除\n11. R11 操作日志\n12. R12 用户反馈\n13. R13 批量导出\n14. R14 高级搜索筛选\n15. R15 异常操作提示",
+      "task_success": 1,
+      "score_type": "automatic_screen",
+      "keyword_coverage": 1.0,
+      "required_tool_coverage": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "latency": 6.798514,
+      "prompt_tokens": 1975,
+      "completion_tokens": 253,
+      "total_tokens": 2228,
+      "tool_call_count": 2,
+      "tool_logs": [
+        {
+          "tool_call_id": "call_fca0afd88d2b44d4b1b460",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "PRD_v2"
+          },
+          "raw_arguments": "{\"keyword\": \"PRD_v2\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v2.docx"
+            ]
+          },
+          "latency": 0.002847
+        },
+        {
+          "tool_call_id": "call_34c2b2c5c8ac4293866027",
+          "round": 2,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v2.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v2.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v2.docx",
+            "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+          },
+          "latency": 7.3e-05
+        }
+      ],
+      "model_response_logs": [
+        {
+          "round": 1,
+          "model_name": "qwen-plus",
+          "latency": 1.339847,
+          "usage": {
+            "prompt_tokens": 542,
+            "completion_tokens": 46,
+            "total_tokens": 588
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 2,
+          "model_name": "qwen-plus",
+          "latency": 1.383872,
+          "usage": {
+            "prompt_tokens": 618,
+            "completion_tokens": 47,
+            "total_tokens": 665
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 3,
+          "model_name": "qwen-plus",
+          "latency": 4.021614,
+          "usage": {
+            "prompt_tokens": 815,
+            "completion_tokens": 160,
+            "total_tokens": 975
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "failure_type": "none",
+      "parameter_error_count": 0,
+      "empty_search_count": 0,
+      "observed_artifact_checks": {
+        "missing_requirements": [],
+        "all_15_requirement_ids_and_names_present": true
+      },
+      "evidence_review_notes": "已对照源资料逐项检查15个编号及名称，未发现遗漏；这不是独立人工语义准确率评分。",
+      "raw_file": "experiments/20261130T095513_37ead7991e/raw/qwen_B_T06.json"
+    },
+    {
+      "capability": "多文件分析",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "timestamp": "2026-11-30T09:56:01.893861+00:00",
+      "provider": "qwen",
+      "actual_model_name": "qwen-plus",
+      "case_id": "T09",
+      "prompt_version": "B",
+      "user_input": "对比PRD_v1和PRD_v2，找出新增需求。",
+      "answer": "对比PRD_v1和PRD_v2，新增需求如下：\n\n- R13 批量导出\n- R14 高级搜索筛选\n- R15 异常操作提示",
+      "task_success": 1,
+      "score_type": "automatic_screen",
+      "keyword_coverage": 1.0,
+      "required_tool_coverage": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "latency": 5.384097,
+      "prompt_tokens": 3641,
+      "completion_tokens": 161,
+      "total_tokens": 3802,
+      "tool_call_count": 4,
+      "tool_logs": [
+        {
+          "tool_call_id": "call_7ea2bd36610f4019903c0c",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "PRD_v1"
+          },
+          "raw_arguments": "{\"keyword\": \"PRD_v1\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v1.docx"
+            ]
+          },
+          "latency": 0.002624
+        },
+        {
+          "tool_call_id": "call_ad6a236b32ca4cbc9806cd",
+          "round": 2,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "PRD_v2"
+          },
+          "raw_arguments": "{\"keyword\": \"PRD_v2\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "PRD_v2.docx"
+            ]
+          },
+          "latency": 0.003335
+        },
+        {
+          "tool_call_id": "call_4e255e9227784622ba70ea",
+          "round": 3,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v1.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v1.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v1.docx",
+            "content": "\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n"
+          },
+          "latency": 8.7e-05
+        },
+        {
+          "tool_call_id": "call_8b0b6709341d4ef8b71690",
+          "round": 4,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "PRD_v2.docx"
+          },
+          "raw_arguments": "{\"filename\": \"PRD_v2.docx\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "PRD_v2.docx",
+            "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+          },
+          "latency": 5.5e-05
+        }
+      ],
+      "model_response_logs": [
+        {
+          "round": 1,
+          "model_name": "qwen-plus",
+          "latency": 1.392259,
+          "usage": {
+            "prompt_tokens": 543,
+            "completion_tokens": 47,
+            "total_tokens": 590
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 2,
+          "model_name": "qwen-plus",
+          "latency": 0.815071,
+          "usage": {
+            "prompt_tokens": 620,
+            "completion_tokens": 22,
+            "total_tokens": 642
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 3,
+          "model_name": "qwen-plus",
+          "latency": 0.833927,
+          "usage": {
+            "prompt_tokens": 671,
+            "completion_tokens": 24,
+            "total_tokens": 695
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 4,
+          "model_name": "qwen-plus",
+          "latency": 0.883893,
+          "usage": {
+            "prompt_tokens": 817,
+            "completion_tokens": 24,
+            "total_tokens": 841
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 5,
+          "model_name": "qwen-plus",
+          "latency": 1.338383,
+          "usage": {
+            "prompt_tokens": 990,
+            "completion_tokens": 44,
+            "total_tokens": 1034
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "failure_type": "none",
+      "parameter_error_count": 0,
+      "empty_search_count": 0,
+      "observed_artifact_checks": {
+        "read_both_versions": true,
+        "three_added_requirements_present": true
+      },
+      "evidence_review_notes": "读取两个版本，新增R13/R14/R15与源资料一致。",
+      "raw_file": "experiments/20261130T095513_37ead7991e/raw/qwen_B_T09.json"
+    },
+    {
+      "capability": "文件创建",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "timestamp": "2026-11-30T09:56:07.306230+00:00",
+      "provider": "qwen",
+      "actual_model_name": "qwen-plus",
+      "case_id": "T16",
+      "prompt_version": "B",
+      "user_input": "将新增需求清单保存为CSV文件，文件名为新增需求清单.csv。",
+      "answer": "没有找到名为“新增需求清单”的现有文件。由于用户没有提供具体的新增需求内容，我无法创建CSV文件。\n\n请提供新增需求清单的具体内容（例如：需求ID、需求名称、优先级、描述等字段及对应数据），我将为您创建相应的CSV文件。",
+      "task_success": 0,
+      "score_type": "automatic_screen",
+      "keyword_coverage": 0.0,
+      "required_tool_coverage": 0.0,
+      "tool_execution_success_rate": 1.0,
+      "latency": 3.501571,
+      "prompt_tokens": 1158,
+      "completion_tokens": 106,
+      "total_tokens": 1264,
+      "tool_call_count": 1,
+      "tool_logs": [
+        {
+          "tool_call_id": "call_77326adb83bd40e5833b8d",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "新增需求清单"
+          },
+          "raw_arguments": "{\"keyword\": \"新增需求清单\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": []
+          },
+          "latency": 0.002275
+        }
+      ],
+      "model_response_logs": [
+        {
+          "round": 1,
+          "model_name": "qwen-plus",
+          "latency": 1.434449,
+          "usage": {
+            "prompt_tokens": 544,
+            "completion_tokens": 46,
+            "total_tokens": 590
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 2,
+          "model_name": "qwen-plus",
+          "latency": 2.032819,
+          "usage": {
+            "prompt_tokens": 614,
+            "completion_tokens": 60,
+            "total_tokens": 674
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "failure_type": "required_tools_missing",
+      "parameter_error_count": 0,
+      "empty_search_count": 1,
+      "observed_artifact_checks": {
+        "file_exists": false,
+        "write_file_called": false
+      },
+      "evidence_review_notes": "未完成：仅搜索现成清单，空结果后要求用户补充内容，未调用write_file。原输入未明确说明从两个PRD推导，存在上下文歧义。",
+      "raw_file": "experiments/20261130T095513_37ead7991e/raw/qwen_B_T16.json"
+    },
+    {
+      "capability": "文件追加",
+      "experiment_id": "20261130T095513_37ead7991e",
+      "timestamp": "2026-11-30T09:56:10.830297+00:00",
+      "provider": "qwen",
+      "actual_model_name": "qwen-plus",
+      "case_id": "T19",
+      "prompt_version": "B",
+      "user_input": "将项目进度摘要追加到project_log.txt，不要覆盖原有内容。",
+      "answer": "文件project_log.txt已成功读取，当前内容为：\n```\n项目日志（模拟实验数据）\n初始状态：需求评审已完成，待继续跟进开发与测试。\n```\n\n现在我需要将项目进度摘要追加到该文件中。但您尚未提供具体的项目进度摘要内容。请提供您希望追加的项目进度摘要内容，我将为您执行追加操作。",
+      "task_success": 0,
+      "score_type": "automatic_screen",
+      "keyword_coverage": 1.0,
+      "required_tool_coverage": 0.0,
+      "tool_execution_success_rate": 1.0,
+      "latency": 4.854127,
+      "prompt_tokens": 1861,
+      "completion_tokens": 164,
+      "total_tokens": 2025,
+      "tool_call_count": 2,
+      "tool_logs": [
+        {
+          "tool_call_id": "call_ec96ab66cef74bd7a28907",
+          "round": 1,
+          "tool_name": "search_files",
+          "arguments": {
+            "keyword": "project_log.txt"
+          },
+          "raw_arguments": "{\"keyword\": \"project_log.txt\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "files": [
+              "project_log.txt"
+            ]
+          },
+          "latency": 0.0026
+        },
+        {
+          "tool_call_id": "call_f6568ee4ff954c9f93922d",
+          "round": 2,
+          "tool_name": "read_file",
+          "arguments": {
+            "filename": "project_log.txt"
+          },
+          "raw_arguments": "{\"filename\": \"project_log.txt\"}",
+          "success": true,
+          "result": {
+            "success": true,
+            "filename": "project_log.txt",
+            "content": "项目日志（模拟实验数据）\n初始状态：需求评审已完成，待继续跟进开发与测试。\n"
+          },
+          "latency": 0.002055
+        }
+      ],
+      "model_response_logs": [
+        {
+          "round": 1,
+          "model_name": "qwen-plus",
+          "latency": 1.268175,
+          "usage": {
+            "prompt_tokens": 544,
+            "completion_tokens": 37,
+            "total_tokens": 581
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 2,
+          "model_name": "qwen-plus",
+          "latency": 1.338851,
+          "usage": {
+            "prompt_tokens": 608,
+            "completion_tokens": 44,
+            "total_tokens": 652
+          },
+          "finish_reason": "tool_calls"
+        },
+        {
+          "round": 3,
+          "model_name": "qwen-plus",
+          "latency": 2.179395,
+          "usage": {
+            "prompt_tokens": 709,
+            "completion_tokens": 83,
+            "total_tokens": 792
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "failure_type": "required_tools_missing",
+      "parameter_error_count": 0,
+      "empty_search_count": 0,
+      "observed_artifact_checks": {
+        "original_log_preserved": true,
+        "append_file_called": false,
+        "bytes_added": 0
+      },
+      "evidence_review_notes": "未完成：日志存在且原文保留，但没有追加。模型要求补充摘要正文。任务未给出摘要或明确来源，不能由此推断不具备追加能力。",
+      "raw_file": "experiments/20261130T095513_37ead7991e/raw/qwen_B_T19.json"
+    }
+  ],
+  "request_counts": {
+    "connection": 8,
+    "business": 38,
+    "total": 46
+  },
+  "limitations": [
+    "每模型仅5个任务、每任务1次；不推断模型总体优劣，也不估计稳定性或统计显著性。",
+    "task_success为自动初筛。另行做源文与产物证据核验；未填写独立人工语义准确率。",
+    "status=completed只说明模型给出最终回答，不等于任务完成；三条失败均为未完成动作，无API或工具执行错误。",
+    "T16/T19包含上下文歧义：每任务独立，无前一任务对话；未明确提供清单/摘要正文或来源。",
+    "强制选择工具仅用于连接探针；10个业务任务保持原Agent的auto工具选择。",
+    "按DeepSeek再Qwen的固定顺序执行，受网络及服务端负载影响；服务端返回的模型名是别名，非固定快照版本。",
+    "全部5条的耗时/Token包含未完成任务，不能直接作为同等完成量的效率排名。另报告共同完成的3条作为补充观察。",
+    "Token取API实际usage；未换算费用，未把连接探针Token混入业务任务均值。"
+  ],
+  "state": "paused_no_further_api_requests"
+}

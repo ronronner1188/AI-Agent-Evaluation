@@ -1,0 +1,92 @@
+{
+  "key_status": "已配置",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "effective_config": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0.1,
+    "requested_temperature": 0.1,
+    "max_output_tokens": 2000,
+    "token_parameter": "max_tokens",
+    "max_tool_rounds": 6,
+    "timeout": 60.0,
+    "max_retries": 0,
+    "parameter_handling": [],
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "sdk_max_retries": 0,
+  "billable_preflight": false,
+  "max_requests": 6,
+  "max_total_requests": 36,
+  "max_tokens": 2000,
+  "prompt_version": "BC",
+  "prompt_variants": {
+    "B": "frozen_step8_B",
+    "C": "C_delivery_evidence_v1"
+  },
+  "case_ids": [
+    "T03"
+  ],
+  "task_count": 6,
+  "repeats": 3,
+  "tool_backend": "python_mock",
+  "scorer_version": "step7_revision3_table_fields",
+  "source_sha256": {
+    "config.py": "13709913ca27a26d9da940cfba3301c1552e4aed959a0d90e8a0a9c87967ad26",
+    "data/test_cases.json": "443f5a5b66ec69446a459df41c6dbf681530da0628eca053a78205ef98f08e18",
+    "src/run_baseline.py": "249394f5655867d6d8431920814d4f5cd4480abba6aeeb62a9dbca8f7507e16c",
+    "src/agent.py": "c169667cf3737f46c55bbd89d7cfedbef1023dd45ffeba37bb22fcedc8206e2f",
+    "src/model_client.py": "a2ba3b7c0e00a879e210b8ad904a1dae9050a897f738378f22bb7547db6e6abf",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/structured_evaluation.py": "c50de7d6b086b5156717c11d65921d93ed6ec8db35b17c9da1b6b212334ffd61",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/result_store.py": "a919a38117f67ca63227744b8f80b320b8cafdc96ba87d88b7ca66889cc1e5fe",
+    "src/baseline_gate.py": "8e80c0034b79b8f76d7aca0bfcb9fcc031eb730249c86fc16569a79f25303e67",
+    "tools/mock_tools.py": "b87137182c0e4a3aa256e2696523c13ec0e71c23d469fb8e0d497cd5a689e382",
+    "docs/prompt_bc_experiment_plan.md": "fa87ef069b9badde4935265a46d324293cc03c4d6be47466ab7c3c35efefc6c7",
+    "docs/prompt_c_delivery_evidence.txt": "bddff7c5aa27d64b687c1f52f39a6f2f6ecba6e1abfe1388484688fbbf831cbf",
+    "docs/test_case_design.md": "3ec73aa9a1f8124089112731923152593be2d589a807c65b65497a0d2ee46aa3",
+    "requirements.txt": "24e3f5293bcba9c3c874d7457ee65e4d2a4ae5964d2a40393f4a457fc07a3c8f",
+    "src/run_prompt_bc.py": "d7fe3e96e41365e1eb0d685cdef25e9dbd4b020912413462f2be4ace1624f614",
+    "src/run_prompt_ab_stability.py": "47bcbcf657113730c90134293eed83c19dd80365d679780a182d7ea83d85097b",
+    "src/run_prompt_a.py": "2e0ffdfe6fd8a6cfb730b20f95af392db4ea9344341b641b60f76fc1ddb92eb4",
+    "src/prompt_bc_evidence.py": "454c4d9ea115c44723ddd1a174716f77f06827be403e7aebf090f5fd710292ca"
+  },
+  "historical_B": [
+    {
+      "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+      "successes": 1,
+      "resolved": 1
+    },
+    {
+      "experiment_id": "stability_DeepSeek_AB_20261204T150503_7446d0ce81",
+      "successes": 2,
+      "resolved": 3
+    }
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "experiment_id": "validation_DeepSeek_T03_BC_20261205T092940_3b36b08231",
+  "execution_mode": "live_api",
+  "started_at": "2026-12-05T09:29:40.052907+00:00",
+  "status": "completed",
+  "model_requests": 25,
+  "plan_sha256": "020557960b126753ca6159880ce640583414e176916826399628c0128f8b1b48",
+  "freeze_manifest_sha256": "59d717b0ad96ef0a230dfe34bcebd9213b0bfc77445c15a171ce1c7540cef349",
+  "stop_reason": null,
+  "finished_at": "2026-12-05T09:30:28.796045+00:00",
+  "elapsed_seconds": 48.662265,
+  "actual_models": [
+    "deepseek-flash"
+  ],
+  "attempted_tasks": 6
+}

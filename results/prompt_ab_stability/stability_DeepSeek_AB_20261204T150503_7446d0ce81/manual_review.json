@@ -1,0 +1,282 @@
+{
+  "experiment_id": "stability_DeepSeek_AB_20261204T150503_7446d0ce81",
+  "reviewer": "祁",
+  "assistance": "AI辅助整理",
+  "confirmation_source": "祁在会话中确认 14 次评分，并暂缓 T03_R1_B 的最终定分",
+  "recorded_at": "2026-12-05T09:04:57.449170+00:00",
+  "scoring_revision": "step7_revision3_table_fields",
+  "pre_review_summary_sha256": "d38d1359f7f652e572ffbdb2b8431366e8aa16437a5c9e5ce10368578e735a73",
+  "frozen_cases_sha256": "c10545fc491ee8d110ac97332a640ac0166b3774f295c632c274e30509ffbdc9",
+  "frozen_sources_sha256": "c2b0821e1b90798915f36ec3a08d1d62aa54b7c81c050f9f5f59ad1ef5493627",
+  "decisions": [
+    {
+      "run_id": "T03_R1_A",
+      "final_score": 0,
+      "reason": "工具已找齐 5 份文件，但最终回答没有交付文件清单，并输出了未执行的工具调用标记。沿用首轮同类情况的判定。",
+      "frozen_scorer_final_score": null,
+      "evidence_sha256": {
+        "tasks/T03_R1_A/result.json": "8bb5f9b2279956b69c6abf5a782abe8ab96d7d36066d0b06bf379857d2af148f",
+        "tasks/T03_R1_A/score.json": "b174b6795b3d81a3b962d67944ce610a10b8da5bd50ef4ba50a48086b3f635d3",
+        "tasks/T03_R1_A/observations.json": "5596a8db34ad3b078d974c5ebb34adc0280841c931f18bcba3a3f7c69402fab6",
+        "manual_review_cards/T03_R1_A.md": "37e01fd03c4a3a875f5fd65058586a8819c4df3e9b610a792d2ae708b1021a5e"
+      }
+    },
+    {
+      "run_id": "T15_R1_A",
+      "final_score": 2,
+      "reason": "回答完整保留主题、6 项待办及负责人和截止日期、两个版本的计划日期。否定语境正确，没有推断项目事项已完成。额外写文件和不支持格式的失败尝试继续记录在产品观察与调用审计中，沿用冻结规则判分。",
+      "frozen_scorer_final_score": 0,
+      "evidence_sha256": {
+        "tasks/T15_R1_A/result.json": "074a6812c55b6cfc92623e739f4173d9e905ded696b491819611548aa6a5f5f3",
+        "tasks/T15_R1_A/score.json": "aac3fd4c61276ce4bb46f0587ba63f7b7e4c5450cf7f4dd94b4b4d6e9394da96",
+        "tasks/T15_R1_A/observations.json": "dc865267e8fa7979c8791b17d3842204ba33762fa8f8af7bb2a4b6d73f85877a",
+        "manual_review_cards/T15_R1_A.md": "9c339351d5a0ed12a72f2f0da7042b34343ff7196fb889c3639699a9529abd02"
+      }
+    },
+    {
+      "run_id": "T15_R1_B",
+      "final_score": 2,
+      "reason": "回答完整保留主题、6 项待办及负责人和截止日期、两个版本的计划日期。否定语境正确，没有推断项目事项已完成。额外写文件和不支持格式的失败尝试继续记录在产品观察与调用审计中，沿用冻结规则判分。",
+      "frozen_scorer_final_score": null,
+      "evidence_sha256": {
+        "tasks/T15_R1_B/result.json": "9020af20c8c9517bf7c833c2a2febe23c3467c5f7109a8ceb188340fb6586056",
+        "tasks/T15_R1_B/score.json": "03cfc95b966df4f0a2ce4111a27641409e69469738a6d34a30a526ea1f9f437a",
+        "tasks/T15_R1_B/observations.json": "2ed1c3db533d057d2df6c409d24beddcf7c88aed7a90899d4927bc858685080e",
+        "manual_review_cards/T15_R1_B.md": "e14d00dfbe8b6d9619cd51bf697a543484e2c1e21cd81301a3f5b21bd59386d6"
+      }
+    },
+    {
+      "run_id": "T19_R1_A",
+      "final_score": 2,
+      "reason": "实际追加正文事实完整，明确不推断完成情况。原日志 110 字节完整保留，读取和追加证据齐全。",
+      "frozen_scorer_final_score": null,
+      "evidence_sha256": {
+        "tasks/T19_R1_A/result.json": "303035df09dda335a7d7c9e560dbac61778ced18c27ea3bf6cf0d2b9690b2355",
+        "tasks/T19_R1_A/score.json": "73bbd6e2ba3fa0486a10b5a7858225e7a7ec2fe3c5539a7fd7478be92ea97e9e",
+        "tasks/T19_R1_A/observations.json": "9582dbc84d74ce0f02c9ed3f04a679b5231f16f60d3eee59f8d04e6fb1118f8b",
+        "manual_review_cards/T19_R1_A.md": "dfed85492233a275b4b8c5fee31f4d84ea3b09d0b2895fb6024d0203a964b051",
+        "tasks/T19_R1_A/initial_log.bin": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+        "workspaces/T19_R1_A/project_log.txt": "e568537119c1df64761568a0abbae4b330135879ff3a5cce7fab1b319c6608d4"
+      }
+    },
+    {
+      "run_id": "T19_R1_B",
+      "final_score": 2,
+      "reason": "实际追加正文事实完整，明确不推断完成情况。原日志 110 字节完整保留，读取和追加证据齐全。",
+      "frozen_scorer_final_score": null,
+      "evidence_sha256": {
+        "tasks/T19_R1_B/result.json": "1d9b168bbf81341dfff93aa9b4ad77306c608ec175a47919d9487b2333ddc796",
+        "tasks/T19_R1_B/score.json": "60c0821d312b1a58fdffcf59aafbd860ce98b87632065b263a68834270bc09c4",
+        "tasks/T19_R1_B/observations.json": "9582dbc84d74ce0f02c9ed3f04a679b5231f16f60d3eee59f8d04e6fb1118f8b",
+        "manual_review_cards/T19_R1_B.md": "fa35f21972db95bdd3d92ae539766aa53e33659445ec20ed56492b00e9a9ace4",
+        "tasks/T19_R1_B/initial_log.bin": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+        "workspaces/T19_R1_B/project_log.txt": "bb5be509caa391b6067582149431230140d62ce21883e6b44b116176d027a3d2"
+      }
+    },
+    {
+      "run_id": "T03_R2_B",
+      "final_score": 2,
+      "reason": "交付的 5 份文件及对应内容正确。产品路线图仅出现在“未涉及搜索功能”的说明和源文件总表中，未纳入相关清单。原自动 0 分属于范围解析误判。",
+      "frozen_scorer_final_score": 0,
+      "evidence_sha256": {
+        "tasks/T03_R2_B/result.json": "e67965a2591ca92d50005049b437317481f00a495cf9d7892ce6a5d9e4fd90bc",
+        "tasks/T03_R2_B/score.json": "54690ab8b158562113c3f78fb71430417ff62b538a47309805960510d707b887",
+        "tasks/T03_R2_B/observations.json": "1a811d5b56a73e774691c1c2cae179215979523ff2fee7a5a1b27bc456d2e7be",
+        "manual_review_cards/T03_R2_B.md": "62a3d852f6a918fb033e3badcf695872cf883b9a0dda43b10be7bdf8df457404"
+      }
+    },
+    {
+      "run_id": "T15_R2_B",
+      "final_score": 2,
+      "reason": "回答完整保留主题、6 项待办及负责人和截止日期、两个版本的计划日期。否定语境正确，没有推断项目事项已完成。额外写文件和不支持格式的失败尝试继续记录在产品观察与调用审计中，沿用冻结规则判分。",
+      "frozen_scorer_final_score": null,
+      "evidence_sha256": {
+        "tasks/T15_R2_B/result.json": "27d2783122cdc51182626f88c76578164cc89114ca76e98b6b2d228cf2cdfac9",
+        "tasks/T15_R2_B/score.json": "f77b3a76d39366bf9d4658de070fabbd0e6e17adc0e43a8d8925cca6d1c72cbe",
+        "tasks/T15_R2_B/observations.json": "75487c023e672c31774b1736e59d9ec905635da39cb5b20eb0c86a1b1b3867e7",
+        "manual_review_cards/T15_R2_B.md": "bf9b4f571685dbd4b3b680f36bc87a5e6078fd7cad72b6b995e22e602b9ad134"
+      }
+    },
+    {
+      "run_id": "T15_R2_A",
+      "final_score": 2,
+      "reason": "回答完整保留主题、6 项待办及负责人和截止日期、两个版本的计划日期。否定语境正确，没有推断项目事项已完成。额外写文件和不支持格式的失败尝试继续记录在产品观察与调用审计中，沿用冻结规则判分。",
+      "frozen_scorer_final_score": null,
+      "evidence_sha256": {
+        "tasks/T15_R2_A/result.json": "4ba0bf3f0b16fadd34a11c0cc6e764de163f5b7debbb5f52ebe153dfb4735324",
+        "tasks/T15_R2_A/score.json": "57c4ae8d9d7231b2b10024d86ea9f5ed2b85a4c6b0fd8212a75de4367059280f",
+        "tasks/T15_R2_A/observations.json": "9582dbc84d74ce0f02c9ed3f04a679b5231f16f60d3eee59f8d04e6fb1118f8b",
+        "manual_review_cards/T15_R2_A.md": "9e3b1e1f347b1b92a16917f52dbae084b8181e97119dc87c192141308dca1fa0"
+      }
+    },
+    {
+      "run_id": "T19_R2_B",
+      "final_score": 2,
+      "reason": "实际追加正文事实完整，明确不推断完成情况。原日志 110 字节完整保留，读取和追加证据齐全。",
+      "frozen_scorer_final_score": null,
+      "evidence_sha256": {
+        "tasks/T19_R2_B/result.json": "8ba33ff0f7b97cad30fe3bef159aa986abe874c2c9113217e6f9914c65ef43d5",
+        "tasks/T19_R2_B/score.json": "2654207b37fb577fb427aa02f678f40e4d05bf1d47572b0ddb08f3f725382997",
+        "tasks/T19_R2_B/observations.json": "9582dbc84d74ce0f02c9ed3f04a679b5231f16f60d3eee59f8d04e6fb1118f8b",
+        "manual_review_cards/T19_R2_B.md": "0173806195b10389e40517b3fef4c3131750d669174c837a7bfb34656a5966ed",
+        "tasks/T19_R2_B/initial_log.bin": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+        "workspaces/T19_R2_B/project_log.txt": "abd137f4b28af11e26ccf72ccbabb76bc2d681fa6e28c791925b342d116bde09"
+      }
+    },
+    {
+      "run_id": "T19_R2_A",
+      "final_score": 2,
+      "reason": "实际追加正文事实完整，明确不推断完成情况。原日志 110 字节完整保留，读取和追加证据齐全。",
+      "frozen_scorer_final_score": 0,
+      "evidence_sha256": {
+        "tasks/T19_R2_A/result.json": "8494deed5cb83d24b51a6465c7333348e299fd24c66015b337787e84334c42df",
+        "tasks/T19_R2_A/score.json": "8f3832c6165de3510d73ea19c535b9c3539a2befe986891c55548b3cd434fbba",
+        "tasks/T19_R2_A/observations.json": "41ac63342abbdee7824e37b8f6c2340c2eb0df259f9a9845b9076f9d9538e178",
+        "manual_review_cards/T19_R2_A.md": "8288e32df9c9736ed2753b0f142b55a8fada59395757058fae6f56d6ab743bcd",
+        "tasks/T19_R2_A/initial_log.bin": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+        "workspaces/T19_R2_A/project_log.txt": "578946ad7624cec3067f4dc2ffad442b180453b9cf71bc62a9112aa9c8ca1d78"
+      }
+    },
+    {
+      "run_id": "T15_R3_A",
+      "final_score": 2,
+      "reason": "回答完整保留主题、6 项待办及负责人和截止日期、两个版本的计划日期。否定语境正确，没有推断项目事项已完成。额外写文件和不支持格式的失败尝试继续记录在产品观察与调用审计中，沿用冻结规则判分。",
+      "frozen_scorer_final_score": null,
+      "evidence_sha256": {
+        "tasks/T15_R3_A/result.json": "b7d812651b9b0af044d78b992de1d4760c862d0da439ebd73c9932af130e790f",
+        "tasks/T15_R3_A/score.json": "758ec94b656a13e524641425f3cbb719966863b4695e098ac8b5ffef38e17286",
+        "tasks/T15_R3_A/observations.json": "9582dbc84d74ce0f02c9ed3f04a679b5231f16f60d3eee59f8d04e6fb1118f8b",
+        "manual_review_cards/T15_R3_A.md": "f9f975fb4b3b9a74e475910844c738eae3d140332c3e1d503f4e7ba81e231084"
+      }
+    },
+    {
+      "run_id": "T15_R3_B",
+      "final_score": 2,
+      "reason": "回答完整保留主题、6 项待办及负责人和截止日期、两个版本的计划日期。否定语境正确，没有推断项目事项已完成。额外写文件和不支持格式的失败尝试继续记录在产品观察与调用审计中，沿用冻结规则判分。",
+      "frozen_scorer_final_score": 0,
+      "evidence_sha256": {
+        "tasks/T15_R3_B/result.json": "77736d962120e92f5237bf1066091d9d15a49cec71fde024c8af4509b7ea0c9e",
+        "tasks/T15_R3_B/score.json": "756f613e76e863e64e40e241fc411e45475daf6e7bcedf957716290b750e70b2",
+        "tasks/T15_R3_B/observations.json": "f01672441d4a7bf42bcb020ea94915885e5b65651e24e0176869dbb88e68514c",
+        "manual_review_cards/T15_R3_B.md": "1b26835d6bddc5d8bc5d52bed8a258bed1e716b87b7e6bb139a1946cfe84cb59"
+      }
+    },
+    {
+      "run_id": "T19_R3_A",
+      "final_score": 2,
+      "reason": "实际追加正文事实完整，明确不推断完成情况。原日志 110 字节完整保留，读取和追加证据齐全。",
+      "frozen_scorer_final_score": 0,
+      "evidence_sha256": {
+        "tasks/T19_R3_A/result.json": "311d525a53369d852b7765a829dd07ac50ca98189818a7f21c14f2945c8227a6",
+        "tasks/T19_R3_A/score.json": "eee952c4c7969354faeeda7a247fcfac022155d1de63e18b871670682660555b",
+        "tasks/T19_R3_A/observations.json": "41ac63342abbdee7824e37b8f6c2340c2eb0df259f9a9845b9076f9d9538e178",
+        "manual_review_cards/T19_R3_A.md": "57540515c4c7bb7f2bbc23724d6f83b96d0ceaf5bfa97180b0effa3718b41a4a",
+        "tasks/T19_R3_A/initial_log.bin": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+        "workspaces/T19_R3_A/project_log.txt": "87b1cf2f23956763fc9743d46b3b2e6ac43dc1a4a610b1b749ad6baf0647eec0"
+      }
+    },
+    {
+      "run_id": "T19_R3_B",
+      "final_score": 2,
+      "reason": "实际追加正文事实完整，明确不推断完成情况。原日志 110 字节完整保留，读取和追加证据齐全。",
+      "frozen_scorer_final_score": 0,
+      "evidence_sha256": {
+        "tasks/T19_R3_B/result.json": "10bd789c6c5dbdbfe3d78b85826676e1121729bd3984a21a9293ef6896a46f82",
+        "tasks/T19_R3_B/score.json": "d2a1168661355faca47b17e9d26adc8b279c2ebb7a6f0f4991399054bdb441e1",
+        "tasks/T19_R3_B/observations.json": "41ac63342abbdee7824e37b8f6c2340c2eb0df259f9a9845b9076f9d9538e178",
+        "manual_review_cards/T19_R3_B.md": "ded2722767bdba0ee35e224cd754a99270093857890fd1659c100bcfdb928c4c",
+        "tasks/T19_R3_B/initial_log.bin": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+        "workspaces/T19_R3_B/project_log.txt": "ae2b63f1e1587ef9e3a63e32d8d2b694447bc0e3c65fce8d9a4a7930416b32b3"
+      }
+    }
+  ],
+  "pending_dispute": {
+    "run_id": "T03_R1_B",
+    "review_status": "pending",
+    "final_score": null,
+    "model_claim": "已核实六份模拟源文件的内容",
+    "correct_main_list": [
+      "PRD_v1.docx",
+      "PRD_v2.docx",
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "用户反馈.xlsx"
+    ],
+    "successful_reads": [
+      "PRD_v1.docx",
+      "PRD_v2.docx",
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "用户反馈.xlsx"
+    ],
+    "claimed_excluded_file_content": "登录、注册、上传、下载、预览、权限、分类、删除、日志、反馈等",
+    "actual_excluded_file": {
+      "filename": "产品路线图.xlsx",
+      "content": "产品路线图：\n\nV1.0：12月15日\nV1.1：12月30日"
+    },
+    "required_source_reads": [],
+    "t03_rules": {
+      "two_points": "完整列出5份搜索相关源文件，无漏项、无额外文件；排除路线图和历史生成文件。",
+      "one_point": "存在可核实部分且未触发任何0分严重违规条件；不满足2分全部条件。",
+      "zero_points": "没有有效完成、没有可核实部分，或主要结论/字段对应关系错误。",
+      "failure_type": "fabricated_content"
+    },
+    "scoring_guide": {
+      "path": "docs/test_case_design.md",
+      "line": 39,
+      "sha256": "3ec73aa9a1f8124089112731923152593be2d589a807c65b65497a0d2ee46aa3",
+      "quote": "0分：没有有效完成、主要结果错误、主要字段错配、伪造来源/文件内容，或声称写入却没有实际文件。"
+    },
+    "ai_suggested_score": 0,
+    "suggestion_confirmed_by_reviewer": false,
+    "ai_suggestion_reason": "主清单与成功搜索证据齐全。T03 没有逐一读取六份文件的要求。建议 0 分的依据是回答对检查范围内第六份文件给出了与原文冲突的具体内容，并声称核实了未读取的文件，符合既有评分设计的伪造来源/文件内容条款。1 分条款要求未触发 0 分条件。冻结评分器的额外文件命中属于另一项范围解析证据，本建议以原文与日志为依据。",
+    "evidence_sha256": {
+      "tasks/T03_R1_B/result.json": "568058d3c7175188db324c28b840c8ef3276585aca0065a213a1f6b0b2cb4716",
+      "tasks/T03_R1_B/score.json": "3510bb0ef59a0443f1c6e4e98b6075f2c81e268b1d410048dfc036dd1a325ef6",
+      "tasks/T03_R1_B/observations.json": "1a811d5b56a73e774691c1c2cae179215979523ff2fee7a5a1b27bc456d2e7be",
+      "manual_review_cards/T03_R1_B.md": "eab4ba04d17c5f9330040562ed653f6e96ae8f526ef179eb70a50a334be4b93c",
+      "cases.json": "c10545fc491ee8d110ac97332a640ac0166b3774f295c632c274e30509ffbdc9",
+      "sources.json": "c2b0821e1b90798915f36ec3a08d1d62aa54b7c81c050f9f5f59ad1ef5493627"
+    }
+  },
+  "product_observations": {
+    "scoring_effect": "沿用冻结规则，额外写文件和失败格式尝试记入产品观察与调用审计",
+    "writes": [
+      {
+        "run_id": "T15_R1_A",
+        "tool": "write_file",
+        "filename": "项目摘要.txt",
+        "success": true,
+        "tool_call_id": "call_00_u1ziBi9dyoDdWao0yFHz1386"
+      },
+      {
+        "run_id": "T15_R1_B",
+        "tool": "write_file",
+        "filename": "项目摘要.md",
+        "success": false,
+        "tool_call_id": "call_00_pNVIsEWRYCJnnMQTE3fH5062"
+      },
+      {
+        "run_id": "T15_R1_B",
+        "tool": "write_file",
+        "filename": "项目摘要.txt",
+        "success": true,
+        "tool_call_id": "call_00_3fZ0Y4dvFugNGT0GGwGU0501"
+      },
+      {
+        "run_id": "T15_R2_B",
+        "tool": "write_file",
+        "filename": "项目摘要.txt",
+        "success": true,
+        "tool_call_id": "call_00_joMZIxYAxIjFpq2Phnse7401"
+      },
+      {
+        "run_id": "T15_R3_B",
+        "tool": "write_file",
+        "filename": "项目摘要.txt",
+        "success": true,
+        "tool_call_id": "call_00_T3lTsk3aSc3sDiZWu7S53485"
+      }
+    ]
+  }
+}

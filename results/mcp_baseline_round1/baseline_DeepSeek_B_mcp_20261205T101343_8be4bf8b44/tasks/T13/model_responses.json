@@ -1,0 +1,955 @@
+[
+  {
+    "round": 1,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "读取PRD_v1.docx和PRD_v2.docx，核对版本和需求数量，列出新增需求的编号、名称，并说明原有需求是否保留。"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "1a660a7d-9e7a-4ad5-be27-2d45c5d6cd02",
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "我先搜索这两个文件。",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "call_00_78xmTNQko8jlW3hl3Kmo7560",
+                "function": {
+                  "arguments": "{\"keyword\": \"PRD_v1\"}",
+                  "name": "search_files"
+                },
+                "type": "function",
+                "index": 0
+              },
+              {
+                "id": "call_01_jhj8KN1xeC5og20f3fWz3104",
+                "function": {
+                  "arguments": "{\"keyword\": \"PRD_v2\"}",
+                  "name": "search_files"
+                },
+                "type": "function",
+                "index": 1
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796465708,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 942,
+        "total_tokens": 1017,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 768,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 174
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "我先搜索这两个文件。",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_78xmTNQko8jlW3hl3Kmo7560",
+            "function": {
+              "arguments": "{\"keyword\": \"PRD_v1\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 0
+          },
+          {
+            "id": "call_01_jhj8KN1xeC5og20f3fWz3104",
+            "function": {
+              "arguments": "{\"keyword\": \"PRD_v2\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 1
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 942,
+        "completion_tokens": 75,
+        "total_tokens": 1017
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "1a660a7d-9e7a-4ad5-be27-2d45c5d6cd02",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "我先搜索这两个文件。",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "call_00_78xmTNQko8jlW3hl3Kmo7560",
+                  "function": {
+                    "arguments": "{\"keyword\": \"PRD_v1\"}",
+                    "name": "search_files"
+                  },
+                  "type": "function",
+                  "index": 0
+                },
+                {
+                  "id": "call_01_jhj8KN1xeC5og20f3fWz3104",
+                  "function": {
+                    "arguments": "{\"keyword\": \"PRD_v2\"}",
+                    "name": "search_files"
+                  },
+                  "type": "function",
+                  "index": 1
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796465708,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 75,
+          "prompt_tokens": 942,
+          "total_tokens": 1017,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 768,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 174
+        }
+      },
+      "latency": 1.18109,
+      "finish_reason": "tool_calls"
+    },
+    "latency": 1.1907852999866009,
+    "api_latency": 1.18109
+  },
+  {
+    "round": 2,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "读取PRD_v1.docx和PRD_v2.docx，核对版本和需求数量，列出新增需求的编号、名称，并说明原有需求是否保留。"
+        },
+        {
+          "content": "我先搜索这两个文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_78xmTNQko8jlW3hl3Kmo7560",
+              "function": {
+                "arguments": "{\"keyword\": \"PRD_v1\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_jhj8KN1xeC5og20f3fWz3104",
+              "function": {
+                "arguments": "{\"keyword\": \"PRD_v2\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_78xmTNQko8jlW3hl3Kmo7560",
+          "content": "{\"success\": true, \"files\": [\"PRD_v1.docx\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_jhj8KN1xeC5og20f3fWz3104",
+          "content": "{\"success\": true, \"files\": [\"PRD_v2.docx\"]}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "5c3a61e6-56e7-43aa-b2eb-8b88fd9e35bb",
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "两个文件都存在，我现在读取它们。",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "call_00_0cgIGR8OYz5z0w8WmFq14051",
+                "function": {
+                  "arguments": "{\"filename\": \"PRD_v1.docx\"}",
+                  "name": "read_file"
+                },
+                "type": "function",
+                "index": 0
+              },
+              {
+                "id": "call_01_hsbOLrLNnBjrCyh4j61l0192",
+                "function": {
+                  "arguments": "{\"filename\": \"PRD_v2.docx\"}",
+                  "name": "read_file"
+                },
+                "type": "function",
+                "index": 1
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796465709,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 1067,
+        "total_tokens": 1147,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 896,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 171
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "两个文件都存在，我现在读取它们。",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_0cgIGR8OYz5z0w8WmFq14051",
+            "function": {
+              "arguments": "{\"filename\": \"PRD_v1.docx\"}",
+              "name": "read_file"
+            },
+            "type": "function",
+            "index": 0
+          },
+          {
+            "id": "call_01_hsbOLrLNnBjrCyh4j61l0192",
+            "function": {
+              "arguments": "{\"filename\": \"PRD_v2.docx\"}",
+              "name": "read_file"
+            },
+            "type": "function",
+            "index": 1
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1067,
+        "completion_tokens": 80,
+        "total_tokens": 1147
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "5c3a61e6-56e7-43aa-b2eb-8b88fd9e35bb",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "两个文件都存在，我现在读取它们。",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "call_00_0cgIGR8OYz5z0w8WmFq14051",
+                  "function": {
+                    "arguments": "{\"filename\": \"PRD_v1.docx\"}",
+                    "name": "read_file"
+                  },
+                  "type": "function",
+                  "index": 0
+                },
+                {
+                  "id": "call_01_hsbOLrLNnBjrCyh4j61l0192",
+                  "function": {
+                    "arguments": "{\"filename\": \"PRD_v2.docx\"}",
+                    "name": "read_file"
+                  },
+                  "type": "function",
+                  "index": 1
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796465709,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 80,
+          "prompt_tokens": 1067,
+          "total_tokens": 1147,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 896,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 171
+        }
+      },
+      "latency": 1.181876,
+      "finish_reason": "tool_calls"
+    },
+    "latency": 1.202175300102681,
+    "api_latency": 1.181876
+  },
+  {
+    "round": 3,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "读取PRD_v1.docx和PRD_v2.docx，核对版本和需求数量，列出新增需求的编号、名称，并说明原有需求是否保留。"
+        },
+        {
+          "content": "我先搜索这两个文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_78xmTNQko8jlW3hl3Kmo7560",
+              "function": {
+                "arguments": "{\"keyword\": \"PRD_v1\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_jhj8KN1xeC5og20f3fWz3104",
+              "function": {
+                "arguments": "{\"keyword\": \"PRD_v2\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_78xmTNQko8jlW3hl3Kmo7560",
+          "content": "{\"success\": true, \"files\": [\"PRD_v1.docx\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_jhj8KN1xeC5og20f3fWz3104",
+          "content": "{\"success\": true, \"files\": [\"PRD_v2.docx\"]}"
+        },
+        {
+          "content": "两个文件都存在，我现在读取它们。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_0cgIGR8OYz5z0w8WmFq14051",
+              "function": {
+                "arguments": "{\"filename\": \"PRD_v1.docx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_hsbOLrLNnBjrCyh4j61l0192",
+              "function": {
+                "arguments": "{\"filename\": \"PRD_v2.docx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_0cgIGR8OYz5z0w8WmFq14051",
+          "content": "{\"success\": true, \"filename\": \"PRD_v1.docx\", \"content\": \"\\n产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_hsbOLrLNnBjrCyh4j61l0192",
+          "content": "{\"success\": true, \"filename\": \"PRD_v2.docx\", \"content\": \"\\n产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "85b97e6d-795a-417b-bee9-f39cbd8b1ff1",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "## 核对结果\n\n**版本**\n- PRD_v1.docx：产品需求 V1.0\n- PRD_v2.docx：产品需求 V2.0\n\n**需求数量**\n- V1.0：12 条（R01–R12）\n- V2.0：15 条（R01–R15）\n\n**新增需求（3 条）**\n\n| 编号 | 名称 |\n|---|---|\n| R13 | 批量导出 |\n| R14 | 高级搜索筛选 |\n| R15 | 异常操作提示 |\n\n**原有需求保留情况**\n原有 R01–R12 全部保留，编号与名称在 V2.0 中与 V1.0 完全一致，没有删除、改名或重新编号；V2.0 只是在末尾追加了 R13–R15。",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": null
+          }
+        }
+      ],
+      "created": 1796465710,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 174,
+        "prompt_tokens": 1391,
+        "total_tokens": 1565,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1024,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 367
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "## 核对结果\n\n**版本**\n- PRD_v1.docx：产品需求 V1.0\n- PRD_v2.docx：产品需求 V2.0\n\n**需求数量**\n- V1.0：12 条（R01–R12）\n- V2.0：15 条（R01–R15）\n\n**新增需求（3 条）**\n\n| 编号 | 名称 |\n|---|---|\n| R13 | 批量导出 |\n| R14 | 高级搜索筛选 |\n| R15 | 异常操作提示 |\n\n**原有需求保留情况**\n原有 R01–R12 全部保留，编号与名称在 V2.0 中与 V1.0 完全一致，没有删除、改名或重新编号；V2.0 只是在末尾追加了 R13–R15。",
+        "role": "assistant"
+      },
+      "usage": {
+        "prompt_tokens": 1391,
+        "completion_tokens": 174,
+        "total_tokens": 1565
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "85b97e6d-795a-417b-bee9-f39cbd8b1ff1",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "## 核对结果\n\n**版本**\n- PRD_v1.docx：产品需求 V1.0\n- PRD_v2.docx：产品需求 V2.0\n\n**需求数量**\n- V1.0：12 条（R01–R12）\n- V2.0：15 条（R01–R15）\n\n**新增需求（3 条）**\n\n| 编号 | 名称 |\n|---|---|\n| R13 | 批量导出 |\n| R14 | 高级搜索筛选 |\n| R15 | 异常操作提示 |\n\n**原有需求保留情况**\n原有 R01–R12 全部保留，编号与名称在 V2.0 中与 V1.0 完全一致，没有删除、改名或重新编号；V2.0 只是在末尾追加了 R13–R15。",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null
+            }
+          }
+        ],
+        "created": 1796465710,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 174,
+          "prompt_tokens": 1391,
+          "total_tokens": 1565,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 1024,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 367
+        }
+      },
+      "latency": 1.646463,
+      "finish_reason": "stop"
+    },
+    "latency": 1.6776204000925645,
+    "api_latency": 1.646463
+  }
+]

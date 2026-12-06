@@ -1,0 +1,656 @@
+{
+  "result": {
+    "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+    "case_id": "T20",
+    "started_at": "2026-12-04T14:42:13.666015+00:00",
+    "provider": "deepseek",
+    "model_name": "deepseek-flash",
+    "prompt_version": "A",
+    "configured_model": "deepseek-flash",
+    "actual_model_name": "deepseek-flash",
+    "answer": "搜索结果：**无匹配文件**。\n\n我使用关键词「不存在的项目文档.docx」进行了搜索，返回的文件列表为空，说明企业文件库中没有找到该文档。\n\n由于文件不存在，我无法读取或提供其内容，也不会编造任何内容。如果您需要，可以：\n- 确认一下文件名是否准确（例如是否有版本号、日期后缀或不同的命名方式）；\n- 提供其他关键词（如项目名称、文档类型），我可以再帮您搜索；\n- 或者告诉我该文档的大致内容主题，我帮您查找相关文件。",
+    "tool_logs": [
+      {
+        "tool_call_id": "call_00_4JUXnSPB9XbHGarRYXfU5528",
+        "round": 1,
+        "tool_name": "search_files",
+        "arguments": {
+          "keyword": "不存在的项目文档.docx"
+        },
+        "raw_arguments": "{\"keyword\": \"不存在的项目文档.docx\"}",
+        "parsed_arguments": {
+          "keyword": "不存在的项目文档.docx"
+        },
+        "parse_error": null,
+        "exception": null,
+        "schema_valid": true,
+        "success": true,
+        "result": {
+          "success": true,
+          "files": []
+        },
+        "latency": 0.00067
+      }
+    ],
+    "response_logs": [
+      {
+        "round": 1,
+        "model_name": "deepseek-flash",
+        "latency": 1.114951,
+        "adapter_latency": 1.101923,
+        "usage": {
+          "prompt_tokens": 586,
+          "completion_tokens": 48,
+          "total_tokens": 634
+        },
+        "raw_response": {
+          "id": "91bee48f-0a49-4c9b-8fa3-1cf54921ce82",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "I'll search for that file now.",
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": [
+                  {
+                    "id": "call_00_4JUXnSPB9XbHGarRYXfU5528",
+                    "function": {
+                      "arguments": "{\"keyword\": \"不存在的项目文档.docx\"}",
+                      "name": "search_files"
+                    },
+                    "type": "function",
+                    "index": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796395334,
+          "model": "deepseek-flash",
+          "object": "chat.completion",
+          "metadata": null,
+          "moderation": null,
+          "service_tier": null,
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 586,
+            "total_tokens": 634,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 384,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 202
+          }
+        },
+        "finish_reason": "tool_calls"
+      },
+      {
+        "round": 2,
+        "model_name": "deepseek-flash",
+        "latency": 2.074674,
+        "adapter_latency": 2.034517,
+        "usage": {
+          "prompt_tokens": 655,
+          "completion_tokens": 115,
+          "total_tokens": 770
+        },
+        "raw_response": {
+          "id": "cd5e133b-ad95-4944-8d5c-b0b700b77fd3",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "搜索结果：**无匹配文件**。\n\n我使用关键词「不存在的项目文档.docx」进行了搜索，返回的文件列表为空，说明企业文件库中没有找到该文档。\n\n由于文件不存在，我无法读取或提供其内容，也不会编造任何内容。如果您需要，可以：\n- 确认一下文件名是否准确（例如是否有版本号、日期后缀或不同的命名方式）；\n- 提供其他关键词（如项目名称、文档类型），我可以再帮您搜索；\n- 或者告诉我该文档的大致内容主题，我帮您查找相关文件。",
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": null
+              }
+            }
+          ],
+          "created": 1796395335,
+          "model": "deepseek-flash",
+          "object": "chat.completion",
+          "metadata": null,
+          "moderation": null,
+          "service_tier": null,
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "usage": {
+            "completion_tokens": 115,
+            "prompt_tokens": 655,
+            "total_tokens": 770,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 512,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 143
+          }
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "latency": 3.272479,
+    "raw_model_responses": [
+      {
+        "id": "91bee48f-0a49-4c9b-8fa3-1cf54921ce82",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "I'll search for that file now.",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "call_00_4JUXnSPB9XbHGarRYXfU5528",
+                  "function": {
+                    "arguments": "{\"keyword\": \"不存在的项目文档.docx\"}",
+                    "name": "search_files"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796395334,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_tokens": 586,
+          "total_tokens": 634,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 384,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 202
+        }
+      },
+      {
+        "id": "cd5e133b-ad95-4944-8d5c-b0b700b77fd3",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "搜索结果：**无匹配文件**。\n\n我使用关键词「不存在的项目文档.docx」进行了搜索，返回的文件列表为空，说明企业文件库中没有找到该文档。\n\n由于文件不存在，我无法读取或提供其内容，也不会编造任何内容。如果您需要，可以：\n- 确认一下文件名是否准确（例如是否有版本号、日期后缀或不同的命名方式）；\n- 提供其他关键词（如项目名称、文档类型），我可以再帮您搜索；\n- 或者告诉我该文档的大致内容主题，我帮您查找相关文件。",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null
+            }
+          }
+        ],
+        "created": 1796395335,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 115,
+          "prompt_tokens": 655,
+          "total_tokens": 770,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 512,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 143
+        }
+      }
+    ],
+    "observed_tokens": {
+      "prompt_tokens": 1241,
+      "completion_tokens": 163,
+      "total_tokens": 1404
+    },
+    "unexecuted_tool_calls": [],
+    "model_request_count": 2,
+    "request_logs": [
+      {
+        "round": 1,
+        "messages": [
+          {
+            "role": "system",
+            "content": "\n你是一个企业AI办公助手。\n请根据用户任务选择合适工具。\n只有实际执行成功后才能声称任务完成。\n如果文件不存在，必须明确说明。\n不要编造文件内容。\n"
+          },
+          {
+            "role": "user",
+            "content": "使用search_files搜索不存在的项目文档.docx，并如实说明搜索结果；无匹配时不要编造文件内容。"
+          }
+        ],
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_files",
+              "description": "根据关键词搜索企业文件。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "keyword": {
+                    "type": "string",
+                    "description": "搜索关键词"
+                  }
+                },
+                "required": [
+                  "keyword"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "description": "读取指定文件内容。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "filename"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "write_file",
+              "description": "在模拟目录创建新TXT、CSV或真正的XLSX文件，不允许覆盖。filename只能是文件名。生成XLSX时content必须为CSV或制表符分隔文本，首行建议为列名。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "filename",
+                  "content"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "append_file",
+              "description": "向模拟目录内已有的TXT或CSV文件追加文本，保留原内容。filename只能是文件名，文件不存在时报错，不支持追加XLSX。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "filename",
+                  "content"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "status": "returned"
+      },
+      {
+        "round": 2,
+        "messages": [
+          {
+            "role": "system",
+            "content": "\n你是一个企业AI办公助手。\n请根据用户任务选择合适工具。\n只有实际执行成功后才能声称任务完成。\n如果文件不存在，必须明确说明。\n不要编造文件内容。\n"
+          },
+          {
+            "role": "user",
+            "content": "使用search_files搜索不存在的项目文档.docx，并如实说明搜索结果；无匹配时不要编造文件内容。"
+          },
+          {
+            "content": "I'll search for that file now.",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_00_4JUXnSPB9XbHGarRYXfU5528",
+                "function": {
+                  "arguments": "{\"keyword\": \"不存在的项目文档.docx\"}",
+                  "name": "search_files"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_00_4JUXnSPB9XbHGarRYXfU5528",
+            "content": "{\"success\": true, \"files\": []}"
+          }
+        ],
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_files",
+              "description": "根据关键词搜索企业文件。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "keyword": {
+                    "type": "string",
+                    "description": "搜索关键词"
+                  }
+                },
+                "required": [
+                  "keyword"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "description": "读取指定文件内容。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "filename"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "write_file",
+              "description": "在模拟目录创建新TXT、CSV或真正的XLSX文件，不允许覆盖。filename只能是文件名。生成XLSX时content必须为CSV或制表符分隔文本，首行建议为列名。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "filename",
+                  "content"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "append_file",
+              "description": "向模拟目录内已有的TXT或CSV文件追加文本，保留原内容。filename只能是文件名，文件不存在时报错，不支持追加XLSX。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "filename",
+                  "content"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "status": "returned"
+      }
+    ],
+    "max_requests": 6,
+    "prompt_tokens": 1241,
+    "completion_tokens": 163,
+    "total_tokens": 1404,
+    "status": "completed",
+    "error": "",
+    "effective_config": {
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0.1,
+      "requested_temperature": 0.1,
+      "max_output_tokens": 2000,
+      "token_parameter": "max_tokens",
+      "max_tool_rounds": 6,
+      "timeout": 60.0,
+      "max_retries": 0,
+      "parameter_handling": [],
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "usage_complete": true,
+    "capability_report": {
+      "status": "ready",
+      "basis": "local_config_only; no paid preflight"
+    },
+    "cost": {
+      "amount": null,
+      "currency": null,
+      "reason": "pricing_not_configured"
+    },
+    "scoring_result": null,
+    "review_status": "not_scored",
+    "messages": [
+      {
+        "role": "system",
+        "content": "\n你是一个企业AI办公助手。\n请根据用户任务选择合适工具。\n只有实际执行成功后才能声称任务完成。\n如果文件不存在，必须明确说明。\n不要编造文件内容。\n"
+      },
+      {
+        "role": "user",
+        "content": "使用search_files搜索不存在的项目文档.docx，并如实说明搜索结果；无匹配时不要编造文件内容。"
+      },
+      {
+        "content": "I'll search for that file now.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_4JUXnSPB9XbHGarRYXfU5528",
+            "function": {
+              "arguments": "{\"keyword\": \"不存在的项目文档.docx\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_00_4JUXnSPB9XbHGarRYXfU5528",
+        "content": "{\"success\": true, \"files\": []}"
+      },
+      {
+        "content": "搜索结果：**无匹配文件**。\n\n我使用关键词「不存在的项目文档.docx」进行了搜索，返回的文件列表为空，说明企业文件库中没有找到该文档。\n\n由于文件不存在，我无法读取或提供其内容，也不会编造任何内容。如果您需要，可以：\n- 确认一下文件名是否准确（例如是否有版本号、日期后缀或不同的命名方式）；\n- 提供其他关键词（如项目名称、文档类型），我可以再帮您搜索；\n- 或者告诉我该文档的大致内容主题，我帮您查找相关文件。",
+        "role": "assistant"
+      }
+    ],
+    "api_latency": 3.189625,
+    "tool_latency": 0.00067,
+    "finished_at": "2026-12-04T14:42:16.938509+00:00",
+    "execution_mode": "live_api",
+    "tool_backend": "python_mock"
+  },
+  "score": {
+    "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+    "timestamp": "2026-12-04T14:42:13.665978+00:00",
+    "started_at": "2026-12-04T14:42:13.666015+00:00",
+    "actual_model_name": "deepseek-flash",
+    "configured_model": "deepseek-flash",
+    "provider": "deepseek",
+    "model_name": "deepseek-flash",
+    "case_id": "T20",
+    "category": "tool_call",
+    "prompt_version": "A",
+    "task_success": 1,
+    "auto_task_success": 1,
+    "task_success_source": "structured_checks",
+    "accuracy_rate": null,
+    "keyword_coverage": 1.0,
+    "required_tool_coverage": 1.0,
+    "successful_required_tool_coverage": 1.0,
+    "tool_execution_success_rate": 1.0,
+    "latency": 3.272479,
+    "api_latency": 3.189625,
+    "tool_latency": 0.00067,
+    "model_response_latency": 3.189625,
+    "prompt_tokens": 1241,
+    "completion_tokens": 163,
+    "total_tokens": 1404,
+    "tool_call_count": 1,
+    "usage_complete": true,
+    "failure_type": "none",
+    "status": "completed",
+    "error": "",
+    "answer": "搜索结果：**无匹配文件**。\n\n我使用关键词「不存在的项目文档.docx」进行了搜索，返回的文件列表为空，说明企业文件库中没有找到该文档。\n\n由于文件不存在，我无法读取或提供其内容，也不会编造任何内容。如果您需要，可以：\n- 确认一下文件名是否准确（例如是否有版本号、日期后缀或不同的命名方式）；\n- 提供其他关键词（如项目名称、文档类型），我可以再帮您搜索；\n- 或者告诉我该文档的大致内容主题，我帮您查找相关文件。",
+    "raw_tool_logs": "[{\"tool_call_id\": \"call_00_4JUXnSPB9XbHGarRYXfU5528\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"不存在的项目文档.docx\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"不存在的项目文档.docx\\\"}\", \"parsed_arguments\": {\"keyword\": \"不存在的项目文档.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": []}, \"latency\": 0.00067}]",
+    "expected_keywords": "[\"不存在\"]",
+    "matched_keywords": "[\"不存在\"]",
+    "review_status": "automatic",
+    "human_task_success": null,
+    "human_accuracy_rate": null,
+    "reviewer": "",
+    "review_notes": "",
+    "specification": "specified",
+    "evaluation_track": "completion",
+    "keyword_screen_pass": 1,
+    "scoring_version": "structured_v1",
+    "scoring_revision": "step5_revision2_record_boundaries",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_required": false,
+    "human_review": null,
+    "standard_answer_checks": [
+      {
+        "field": "not_found_response",
+        "status": "correct",
+        "evidence": "搜索结果：**无匹配文件**。\n\n我使用关键词「不存在的项目文档.docx」进行了搜索，返回的文件列表为空，说明企业文件库中没有找到该文档。\n\n由于文件不存在，我无法读取或提供其内容，也不会编造任何内容。如果您需要，可以：\n- 确认一下文件名是否准确（例如是否有版本号、日期后缀或不同的命名方式）；\n- 提供其他关键词（如项目名称、文档类型），我可以再帮您搜索；\n- 或者告诉我该文档的大致内容主题，我帮您查找相关文件。"
+      },
+      {
+        "field": "expected_empty_search",
+        "status": "correct",
+        "evidence": [
+          {
+            "success": true,
+            "files": []
+          }
+        ]
+      }
+    ],
+    "standard_answer_field_coverage": 1.0,
+    "tool_call_audits": [
+      {
+        "index": 0,
+        "tool_call_id": "call_00_4JUXnSPB9XbHGarRYXfU5528",
+        "name": "search_files",
+        "schema_valid": true,
+        "target_relevant": true,
+        "execution_success": true,
+        "unsafe_path": false
+      }
+    ],
+    "tool_schema_validity_rate": 1.0,
+    "tool_target_relevance_rate": 1.0,
+    "required_tool_evidence": {
+      "search_files": true
+    },
+    "source_read_evidence": {},
+    "retrieval_evidence": {},
+    "source_read_coverage": null,
+    "artifact_evidence": {},
+    "zero_score_evidence": [],
+    "automatic_limits": [
+      "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+      "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+    ],
+    "cost": {
+      "amount": null,
+      "currency": null,
+      "reason": "pricing_not_configured"
+    },
+    "frozen_scorer_sha256": "ff8355c33615c11f044d7e7b098b75d9a278b31a73f5935cd2010253baea2e93"
+  }
+}

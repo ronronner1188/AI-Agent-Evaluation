@@ -1,0 +1,859 @@
+[
+  {
+    "round": 1,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "读取用户反馈.xlsx的模拟汇总数据，完整列出各问题类型及其对应数量，并核对总数。"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "2f428763-aeef-479e-9d2a-8b05e7d143a2",
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "我先搜索该文件。",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "call_00_Y5WrrJq2iuuWRAPxSleu0968",
+                "function": {
+                  "arguments": "{\"keyword\": \"用户反馈\"}",
+                  "name": "search_files"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796465714,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 932,
+        "total_tokens": 974,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 768,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 164
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "我先搜索该文件。",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_Y5WrrJq2iuuWRAPxSleu0968",
+            "function": {
+              "arguments": "{\"keyword\": \"用户反馈\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 932,
+        "completion_tokens": 42,
+        "total_tokens": 974
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "2f428763-aeef-479e-9d2a-8b05e7d143a2",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "我先搜索该文件。",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "call_00_Y5WrrJq2iuuWRAPxSleu0968",
+                  "function": {
+                    "arguments": "{\"keyword\": \"用户反馈\"}",
+                    "name": "search_files"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796465714,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 42,
+          "prompt_tokens": 932,
+          "total_tokens": 974,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 768,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 164
+        }
+      },
+      "latency": 1.090344,
+      "finish_reason": "tool_calls"
+    },
+    "latency": 1.101773799979128,
+    "api_latency": 1.090344
+  },
+  {
+    "round": 2,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "读取用户反馈.xlsx的模拟汇总数据，完整列出各问题类型及其对应数量，并核对总数。"
+        },
+        {
+          "content": "我先搜索该文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_Y5WrrJq2iuuWRAPxSleu0968",
+              "function": {
+                "arguments": "{\"keyword\": \"用户反馈\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_Y5WrrJq2iuuWRAPxSleu0968",
+          "content": "{\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"用户反馈.xlsx\"]}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "27b4ce24-69e9-4604-9e8d-60c881abd7b5",
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "call_00_288dHydG8xJ9BS2F3MTy6312",
+                "function": {
+                  "arguments": "{\"filename\": \"用户反馈.xlsx\"}",
+                  "name": "read_file"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796465716,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 1014,
+        "total_tokens": 1054,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 768,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 246
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_288dHydG8xJ9BS2F3MTy6312",
+            "function": {
+              "arguments": "{\"filename\": \"用户反馈.xlsx\"}",
+              "name": "read_file"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1014,
+        "completion_tokens": 40,
+        "total_tokens": 1054
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "27b4ce24-69e9-4604-9e8d-60c881abd7b5",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "call_00_288dHydG8xJ9BS2F3MTy6312",
+                  "function": {
+                    "arguments": "{\"filename\": \"用户反馈.xlsx\"}",
+                    "name": "read_file"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796465716,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 40,
+          "prompt_tokens": 1014,
+          "total_tokens": 1054,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 768,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 246
+        }
+      },
+      "latency": 1.065602,
+      "finish_reason": "tool_calls"
+    },
+    "latency": 1.086976999999024,
+    "api_latency": 1.065602
+  },
+  {
+    "round": 3,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "读取用户反馈.xlsx的模拟汇总数据，完整列出各问题类型及其对应数量，并核对总数。"
+        },
+        {
+          "content": "我先搜索该文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_Y5WrrJq2iuuWRAPxSleu0968",
+              "function": {
+                "arguments": "{\"keyword\": \"用户反馈\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_Y5WrrJq2iuuWRAPxSleu0968",
+          "content": "{\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"用户反馈.xlsx\"]}"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_288dHydG8xJ9BS2F3MTy6312",
+              "function": {
+                "arguments": "{\"filename\": \"用户反馈.xlsx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_288dHydG8xJ9BS2F3MTy6312",
+          "content": "{\"success\": true, \"filename\": \"用户反馈.xlsx\", \"content\": \"\\n用户反馈统计：\\n\\n搜索体验：8条\\n文件上传：4条\\n文件下载：3条\\n权限管理：3条\\n页面交互：2条\\n\\n总计：20条\\n\"}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "a2d59d15-a170-4af7-ad90-ad30832c69de",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "已读取 `用户反馈.xlsx`，内容如下：\n\n## 各问题类型及数量\n\n| 问题类型 | 数量 |\n|---|---|\n| 搜索体验 | 8 |\n| 文件上传 | 4 |\n| 文件下载 | 3 |\n| 权限管理 | 3 |\n| 页面交互 | 2 |\n\n## 总数核对\n\n- 分项合计：8 + 4 + 3 + 3 + 2 = **20 条**\n- 文件标注总计：**20 条**\n- 结论：✅ 一致，无差异。\n\n补充说明：该文件为纯文本形式的汇总数据（非标准表格结构），仅含上述 5 类问题与总计，未包含明细记录或时间维度信息。",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": null
+          }
+        }
+      ],
+      "created": 1796465717,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 159,
+        "prompt_tokens": 1129,
+        "total_tokens": 1288,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 896,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 233
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "已读取 `用户反馈.xlsx`，内容如下：\n\n## 各问题类型及数量\n\n| 问题类型 | 数量 |\n|---|---|\n| 搜索体验 | 8 |\n| 文件上传 | 4 |\n| 文件下载 | 3 |\n| 权限管理 | 3 |\n| 页面交互 | 2 |\n\n## 总数核对\n\n- 分项合计：8 + 4 + 3 + 3 + 2 = **20 条**\n- 文件标注总计：**20 条**\n- 结论：✅ 一致，无差异。\n\n补充说明：该文件为纯文本形式的汇总数据（非标准表格结构），仅含上述 5 类问题与总计，未包含明细记录或时间维度信息。",
+        "role": "assistant"
+      },
+      "usage": {
+        "prompt_tokens": 1129,
+        "completion_tokens": 159,
+        "total_tokens": 1288
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "a2d59d15-a170-4af7-ad90-ad30832c69de",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "已读取 `用户反馈.xlsx`，内容如下：\n\n## 各问题类型及数量\n\n| 问题类型 | 数量 |\n|---|---|\n| 搜索体验 | 8 |\n| 文件上传 | 4 |\n| 文件下载 | 3 |\n| 权限管理 | 3 |\n| 页面交互 | 2 |\n\n## 总数核对\n\n- 分项合计：8 + 4 + 3 + 3 + 2 = **20 条**\n- 文件标注总计：**20 条**\n- 结论：✅ 一致，无差异。\n\n补充说明：该文件为纯文本形式的汇总数据（非标准表格结构），仅含上述 5 类问题与总计，未包含明细记录或时间维度信息。",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null
+            }
+          }
+        ],
+        "created": 1796465717,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 159,
+          "prompt_tokens": 1129,
+          "total_tokens": 1288,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 896,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 233
+        }
+      },
+      "latency": 1.683487,
+      "finish_reason": "stop"
+    },
+    "latency": 1.7036949000321329,
+    "api_latency": 1.683487
+  }
+]

@@ -1,0 +1,135 @@
+{
+  "key_status": "已配置",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "max_requests": 6,
+  "max_tokens": 2000,
+  "sdk_max_retries": 0,
+  "billable_preflight": false,
+  "thinking": "disabled",
+  "temperature": 0.1,
+  "case_id": "T13",
+  "prompt_version": "B",
+  "execution_mode": "live_api",
+  "tool_backend": "python_mock",
+  "official_docs": [
+    "https://api-docs.deepseek.com/guides/tool_calls/",
+    "https://api-docs.deepseek.com/api/create-chat-completion/"
+  ],
+  "case_ids": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20"
+  ],
+  "max_total_requests": 120,
+  "task_count": 20,
+  "price_configured": false,
+  "gate": [
+    {
+      "check": "correct_项",
+      "passed": true,
+      "automatic_suggested_score": 2,
+      "final_score": 2,
+      "review_status": "automatic"
+    },
+    {
+      "check": "old_item_in_new_项",
+      "passed": true,
+      "automatic_suggested_score": 0,
+      "final_score": 0,
+      "review_status": "automatic"
+    },
+    {
+      "check": "missing_new_项",
+      "passed": true,
+      "automatic_suggested_score": 1,
+      "final_score": 1,
+      "review_status": "automatic"
+    },
+    {
+      "check": "swapped_names_项",
+      "passed": true,
+      "automatic_suggested_score": 0,
+      "final_score": 0,
+      "review_status": "automatic"
+    },
+    {
+      "check": "correct_条",
+      "passed": true,
+      "automatic_suggested_score": 2,
+      "final_score": 2,
+      "review_status": "automatic"
+    },
+    {
+      "check": "old_item_in_new_条",
+      "passed": true,
+      "automatic_suggested_score": 0,
+      "final_score": 0,
+      "review_status": "automatic"
+    },
+    {
+      "check": "missing_new_条",
+      "passed": true,
+      "automatic_suggested_score": 1,
+      "final_score": 1,
+      "review_status": "automatic"
+    },
+    {
+      "check": "swapped_names_条",
+      "passed": true,
+      "automatic_suggested_score": 0,
+      "final_score": 0,
+      "review_status": "automatic"
+    },
+    {
+      "check": "no_heading_retained_range",
+      "passed": true,
+      "automatic_suggested_score": 2,
+      "final_score": 2,
+      "review_status": "automatic"
+    },
+    {
+      "check": "ambiguous_language",
+      "passed": true,
+      "automatic_suggested_score": 1,
+      "final_score": null,
+      "review_status": "pending"
+    }
+  ],
+  "source_sha256": {
+    "config.py": "13709913ca27a26d9da940cfba3301c1552e4aed959a0d90e8a0a9c87967ad26",
+    "data/test_cases.json": "443f5a5b66ec69446a459df41c6dbf681530da0628eca053a78205ef98f08e18",
+    "src/run_baseline.py": "c64f8dc647d0bb03f23b840785f2906020bd7236caa2a09118e12e7ac8c74d63",
+    "src/agent.py": "c169667cf3737f46c55bbd89d7cfedbef1023dd45ffeba37bb22fcedc8206e2f",
+    "src/model_client.py": "a2ba3b7c0e00a879e210b8ad904a1dae9050a897f738378f22bb7547db6e6abf",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/structured_evaluation.py": "8e9458f4fbfb5226b92b832a40555ddb56e5e00ccc1308de6801ddd2efcd7691",
+    "src/tool_audit.py": "67d018732a69b7e0dbcfdc0a1e8f1bb113b26e8674b0d3ae90b560939c5ea691",
+    "src/result_store.py": "a919a38117f67ca63227744b8f80b320b8cafdc96ba87d88b7ca66889cc1e5fe",
+    "src/baseline_gate.py": "8e80c0034b79b8f76d7aca0bfcb9fcc031eb730249c86fc16569a79f25303e67",
+    "tools/mock_tools.py": "b87137182c0e4a3aa256e2696523c13ec0e71c23d469fb8e0d497cd5a689e382"
+  },
+  "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+  "started_at": "2026-12-04T13:53:52.977427+00:00",
+  "status": "running",
+  "model_requests": 0,
+  "scorer_version": "structured_v1_step5_frozen"
+}

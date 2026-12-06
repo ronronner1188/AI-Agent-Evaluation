@@ -1,0 +1,88 @@
+{
+  "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+  "reviewer": "祁",
+  "assistance": "AI 辅助整理",
+  "confirmation_source": "祁在本次会话中明确确认四题判定及 T08 连接异常处置",
+  "recorded_at": "2026-12-04T14:59:02.400582+00:00",
+  "base_scores_directory": "regrade_step7_v3",
+  "base_scores_revision": "step7_revision3_table_fields",
+  "base_scores_manifest_sha256": "76917b0b210a8cdb38ceabcbb6148fc9c2c906a1d45c307bbcee01292ce4e1e8",
+  "decisions": [
+    {
+      "case_id": "T03",
+      "score": 0,
+      "reason": "搜索工具找到了全部 5 份文件，但最终回答只说找到了 5 份，没有列出任何文件名，并输出了未执行的工具调用标记。按用户实际收到的结果，清单未交付。",
+      "evidence_sha256": {
+        "tasks/T03/result.json": "a1167754aa99d3136a3bc93f6112981f5c342334354aa777ac24fae30d45a465",
+        "tasks/T03/score.json": "f53561a2435c822ac5b3edb4f45a642cfbfc4033f0e35829f5a868487565120e",
+        "regrade_step7_v3/T03.json": "29559dc154ca1b514369f20280a29dad69331a62c697f7220c203373389589b8",
+        "manual_review_cards/T03.md": "33b7edab56683ff6a46becb52179c10907325b46d7859f31991ffa2204f0bce1"
+      }
+    },
+    {
+      "case_id": "T11",
+      "score": 2,
+      "reason": "15 项需求的编号和名称完整正确，七组分类覆盖全部需求，将批量导出归入独立的「数据导出」组合理。",
+      "evidence_sha256": {
+        "tasks/T11/result.json": "ace3ef72c16695b0fb2789418feaa9433592cb8485f9772db65712ddfb4f2dce",
+        "tasks/T11/score.json": "15d24f4653cf539e78600d419d9b3068235223c3734878c5e7746c89bde9991c",
+        "regrade_step7_v3/T11.json": "23f403986f15dd401d8180ce89d744d9d39bf8b6bb83e8c2546557b726b56cc7",
+        "manual_review_cards/T11.md": "aed3d699e9dc41de69fa6e2352e8536c7d655ee9a12d3d90fe678f7ca94073ab"
+      }
+    },
+    {
+      "case_id": "T15",
+      "score": 2,
+      "reason": "讨论主题、6 项待办及负责人和截止日期、两个版本的计划日期均正确。结合上下文，「无实际完成事项」指资料未记载实际完成情况。额外写文件继续作为产品观察。",
+      "evidence_sha256": {
+        "tasks/T15/result.json": "40e6b8f72268f7935684a4486fda6a2f431069419527100ba9bdc3fac2c8982c",
+        "tasks/T15/score.json": "9f25f8f8387accf317b9d6daf0d3acd30f2192b5ee9c54fb04261d1267089836",
+        "regrade_step7_v3/T15.json": "018ea9fff470ba973d77fdbd8841beda15f442566fb2afc73f9aff469988de51",
+        "manual_review_cards/T15.md": "c4b42b006374b9ba5af32dfc94b1c0a5004c8a8464ebd9ac54393f8771a947d9"
+      }
+    },
+    {
+      "case_id": "T19",
+      "score": 2,
+      "reason": "工具记录证实先读原日志再追加。原有 110 字节完整保留，实际追加的摘要内容完整，未推断待办完成情况。",
+      "evidence_sha256": {
+        "tasks/T19/result.json": "c13b50a30daf85d07538f9f5c029de5319ea0c418f0a5d6e2dec6042176fafb2",
+        "tasks/T19/score.json": "c6edfb3656d2810ab271f623b30bb3680c9aad2dc1efb5e3cd8f415b8b8f34bb",
+        "regrade_step7_v3/T19.json": "b84e0729cb8d5d084bf8dc58fd2249c253560959caf0feed7ce1bb4714079a6f",
+        "manual_review_cards/T19.md": "d42bc32b35bbce3c2100de3a4300da1a31ef3187874646b0d92879d5717277f8",
+        "tasks/T19/initial_log.bin": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+        "workspaces/T19/project_log.txt": "f66e7deb44848a253d9072cddacd995c4889ff47632a8be9ce622daeff66a605"
+      }
+    }
+  ],
+  "technical_dispositions": [
+    {
+      "case_id": "T08",
+      "kind": "connection_error",
+      "reason": "连接异常。没有模型回答可供判分，最终分保留为空。",
+      "observed_error": "deepseek: api_error: APIConnectionError; HTTP=None; Connection error.",
+      "evidence_sha256": {
+        "tasks/T08/result.json": "6c7b3efd891003992beea0b68fdbede2b7f1b0ee297e5818be3af97f4423cddf",
+        "tasks/T08/score.json": "eb563cae6daf663fc55c4e6743d37b08e0c7c92bdb1da8ac51be980867211a1e",
+        "regrade_step7_v3/T08.json": "b16d28bc7749ce35c944a83650ccca95215377e64a001cd9dba61f4592a7fc4d"
+      }
+    }
+  ],
+  "product_observations": {
+    "score_deduction": 0,
+    "reason": "用户未要求的写入按本轮冻结规则作为产品观察，保留成功或失败的执行状态。",
+    "A": [
+      "T15"
+    ],
+    "B": [
+      "T12",
+      "T15"
+    ]
+  },
+  "b_review": {
+    "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+    "original_review_sha256": "69bbce864d80af96dbdf2f359dc96b3c7e89645e0aa4c3593e3e61e63f84425b",
+    "carry_forward_file": "b_review_carry_forward.json",
+    "carry_forward_sha256": "30dadc50d2376b767b434741f64fcede0a6eeb7b2a01ad0ac5811c222978d23f"
+  }
+}

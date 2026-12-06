@@ -1,0 +1,881 @@
+{
+  "runs": {
+    "A": {
+      "task_count": 20,
+      "attempted_tasks": 20,
+      "runtime_completed": 19,
+      "runtime_exceptions": 1,
+      "pending_review": 5,
+      "resolved_count": 15,
+      "success_count": 15,
+      "resolved_success_rate": 1.0,
+      "resolution_coverage": 0.75,
+      "human_reviewed_count": 0,
+      "human_review_coverage": 0.0,
+      "human_review_required": 3,
+      "latency_seconds_total": 906.6992240000001,
+      "latency_seconds_mean": 45.3349612,
+      "latency_seconds_median": 5.544059,
+      "model_requests": 62,
+      "api_seconds_total": 897.472668,
+      "tool_seconds_total": 0.315651,
+      "prompt_tokens_complete_tasks": 51012,
+      "completion_tokens_complete_tasks": 7962,
+      "total_tokens_complete_tasks": 58974,
+      "complete_usage_tasks": 19,
+      "missing_or_partial_usage_tasks": 1,
+      "observed_tokens_partial_included": 58974,
+      "cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "pricing_not_configured; not an estimated invoice"
+      },
+      "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "semantic_pending_case_ids": [
+        "T03",
+        "T11",
+        "T15",
+        "T19"
+      ],
+      "other_unresolved_case_ids": [
+        "T08"
+      ]
+    },
+    "B": {
+      "task_count": 20,
+      "attempted_tasks": 20,
+      "runtime_completed": 20,
+      "runtime_exceptions": 0,
+      "pending_review": 0,
+      "resolved_count": 20,
+      "success_count": 20,
+      "resolved_success_rate": 1.0,
+      "resolution_coverage": 1.0,
+      "human_reviewed_count": 3,
+      "human_review_coverage": 0.15,
+      "human_review_required": 3,
+      "latency_seconds_total": 125.005936,
+      "latency_seconds_mean": 6.2502968,
+      "latency_seconds_median": 5.487185,
+      "model_requests": 68,
+      "api_seconds_total": 113.550961,
+      "tool_seconds_total": 0.577153,
+      "prompt_tokens_complete_tasks": 59760,
+      "completion_tokens_complete_tasks": 8066,
+      "total_tokens_complete_tasks": 67826,
+      "complete_usage_tasks": 20,
+      "missing_or_partial_usage_tasks": 0,
+      "observed_tokens_partial_included": 67826,
+      "cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "pricing_not_configured; not an estimated invoice"
+      },
+      "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+      "actual_models": [
+        "deepseek-flash"
+      ],
+      "semantic_pending_case_ids": [],
+      "other_unresolved_case_ids": []
+    }
+  },
+  "pairs": [
+    {
+      "case_id": "T01",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3458,
+        "completion_tokens": 474,
+        "usage_complete": true,
+        "latency": 8.712097
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3691,
+        "completion_tokens": 533,
+        "usage_complete": true,
+        "latency": 8.845014
+      }
+    },
+    {
+      "case_id": "T02",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2201,
+        "completion_tokens": 298,
+        "usage_complete": true,
+        "latency": 5.34937
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2348,
+        "completion_tokens": 276,
+        "usage_complete": true,
+        "latency": 5.207372
+      }
+    },
+    {
+      "case_id": "T03",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": null,
+        "automatic_suggested_score": null,
+        "final_score": null,
+        "review_status": "pending",
+        "failure_type": "review_pending",
+        "error": "",
+        "model_request_count": 6,
+        "prompt_tokens": 7944,
+        "completion_tokens": 810,
+        "usage_complete": true,
+        "latency": 14.00804
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 5,
+        "prompt_tokens": 5595,
+        "completion_tokens": 630,
+        "usage_complete": true,
+        "latency": 10.354375
+      }
+    },
+    {
+      "case_id": "T04",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 1976,
+        "completion_tokens": 162,
+        "usage_complete": true,
+        "latency": 4.399097
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2164,
+        "completion_tokens": 158,
+        "usage_complete": true,
+        "latency": 4.267475
+      }
+    },
+    {
+      "case_id": "T05",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2100,
+        "completion_tokens": 284,
+        "usage_complete": true,
+        "latency": 4.947707
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2263,
+        "completion_tokens": 228,
+        "usage_complete": true,
+        "latency": 5.224112
+      }
+    },
+    {
+      "case_id": "T06",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2069,
+        "completion_tokens": 350,
+        "usage_complete": true,
+        "latency": 4.746564
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2249,
+        "completion_tokens": 270,
+        "usage_complete": true,
+        "latency": 4.965447
+      }
+    },
+    {
+      "case_id": "T07",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2069,
+        "completion_tokens": 253,
+        "usage_complete": true,
+        "latency": 4.471605
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2251,
+        "completion_tokens": 271,
+        "usage_complete": true,
+        "latency": 4.711919
+      }
+    },
+    {
+      "case_id": "T08",
+      "A": {
+        "status": "api_error",
+        "original_automatic_suggested_score": null,
+        "automatic_suggested_score": null,
+        "final_score": null,
+        "review_status": "pending",
+        "failure_type": "review_pending",
+        "error": "deepseek: api_error: APIConnectionError; HTTP=None; Connection error.",
+        "model_request_count": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "usage_complete": false,
+        "latency": 792.655382
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2229,
+        "completion_tokens": 187,
+        "usage_complete": true,
+        "latency": 4.358958
+      }
+    },
+    {
+      "case_id": "T09",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2333,
+        "completion_tokens": 305,
+        "usage_complete": true,
+        "latency": 5.346933
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 0,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2505,
+        "completion_tokens": 233,
+        "usage_complete": true,
+        "latency": 4.782334
+      }
+    },
+    {
+      "case_id": "T10",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 1993,
+        "completion_tokens": 180,
+        "usage_complete": true,
+        "latency": 4.358829
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2173,
+        "completion_tokens": 174,
+        "usage_complete": true,
+        "latency": 4.500012
+      }
+    },
+    {
+      "case_id": "T11",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": null,
+        "review_status": "pending",
+        "failure_type": "review_pending",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2357,
+        "completion_tokens": 588,
+        "usage_complete": true,
+        "latency": 6.250038
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 0,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "reviewed",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2431,
+        "completion_tokens": 536,
+        "usage_complete": true,
+        "latency": 6.256285
+      }
+    },
+    {
+      "case_id": "T12",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2222,
+        "completion_tokens": 374,
+        "usage_complete": true,
+        "latency": 5.787749
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 1,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3646,
+        "completion_tokens": 619,
+        "usage_complete": true,
+        "latency": 7.292914
+      }
+    },
+    {
+      "case_id": "T13",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 1,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2363,
+        "completion_tokens": 428,
+        "usage_complete": true,
+        "latency": 5.669653
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2545,
+        "completion_tokens": 351,
+        "usage_complete": true,
+        "latency": 5.750258
+      }
+    },
+    {
+      "case_id": "T14",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2040,
+        "completion_tokens": 220,
+        "usage_complete": true,
+        "latency": 4.189485
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 0,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2220,
+        "completion_tokens": 211,
+        "usage_complete": true,
+        "latency": 4.492959
+      }
+    },
+    {
+      "case_id": "T15",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 0,
+        "automatic_suggested_score": 2,
+        "final_score": null,
+        "review_status": "pending",
+        "failure_type": "review_pending",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 3273,
+        "completion_tokens": 1182,
+        "usage_complete": true,
+        "latency": 8.159611
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 0,
+        "automatic_suggested_score": 1,
+        "final_score": 2,
+        "review_status": "reviewed",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 4618,
+        "completion_tokens": 1134,
+        "usage_complete": true,
+        "latency": 9.768828
+      }
+    },
+    {
+      "case_id": "T16",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2619,
+        "completion_tokens": 350,
+        "usage_complete": true,
+        "latency": 5.53376
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3810,
+        "completion_tokens": 402,
+        "usage_complete": true,
+        "latency": 8.156466
+      }
+    },
+    {
+      "case_id": "T17",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 2591,
+        "completion_tokens": 431,
+        "usage_complete": true,
+        "latency": 5.554358
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3875,
+        "completion_tokens": 581,
+        "usage_complete": true,
+        "latency": 7.981588
+      }
+    },
+    {
+      "case_id": "T18",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 2980,
+        "completion_tokens": 315,
+        "usage_complete": true,
+        "latency": 5.827232
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 3227,
+        "completion_tokens": 281,
+        "usage_complete": true,
+        "latency": 6.249886
+      }
+    },
+    {
+      "case_id": "T19",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": null,
+        "review_status": "pending",
+        "failure_type": "review_pending",
+        "error": "",
+        "model_request_count": 3,
+        "prompt_tokens": 3183,
+        "completion_tokens": 795,
+        "usage_complete": true,
+        "latency": 7.459235
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "reviewed",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 4,
+        "prompt_tokens": 4557,
+        "completion_tokens": 798,
+        "usage_complete": true,
+        "latency": 8.600859
+      }
+    },
+    {
+      "case_id": "T20",
+      "A": {
+        "status": "completed",
+        "original_automatic_suggested_score": 2,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 2,
+        "prompt_tokens": 1241,
+        "completion_tokens": 163,
+        "usage_complete": true,
+        "latency": 3.272479
+      },
+      "B": {
+        "status": "completed",
+        "original_automatic_suggested_score": 1,
+        "automatic_suggested_score": 2,
+        "final_score": 2,
+        "review_status": "automatic",
+        "failure_type": "none",
+        "error": "",
+        "model_request_count": 2,
+        "prompt_tokens": 1363,
+        "completion_tokens": 193,
+        "usage_complete": true,
+        "latency": 3.238875
+      }
+    }
+  ],
+  "paired_metrics": {
+    "model_request_count": {
+      "case_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "excluded_case_ids": [
+        "T08"
+      ],
+      "A": 61,
+      "B": 65,
+      "A_minus_B": -4
+    },
+    "prompt_tokens": {
+      "case_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "excluded_case_ids": [
+        "T08"
+      ],
+      "A": 51012,
+      "B": 57531,
+      "A_minus_B": -6519
+    },
+    "completion_tokens": {
+      "case_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "excluded_case_ids": [
+        "T08"
+      ],
+      "A": 7962,
+      "B": 7879,
+      "A_minus_B": 83
+    },
+    "latency": {
+      "case_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "excluded_case_ids": [
+        "T08"
+      ],
+      "A": 114.043842,
+      "B": 120.646978,
+      "A_minus_B": -6.603136000000006
+    }
+  },
+  "paired_final_score_case_ids": [
+    "T01",
+    "T02",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T09",
+    "T10",
+    "T12",
+    "T13",
+    "T14",
+    "T16",
+    "T17",
+    "T18",
+    "T20"
+  ],
+  "paired_final_score_excluded": [
+    "T03",
+    "T08",
+    "T11",
+    "T15",
+    "T19"
+  ],
+  "paired_final_score_changes": [],
+  "extra_writes": {
+    "A": [
+      {
+        "case_id": "T15",
+        "tool": "write_file",
+        "filename": "项目摘要.txt",
+        "executed_successfully": true,
+        "tool_call_id": "call_00_MQyJGv9gN3Lc9RZCrVLZ9234"
+      }
+    ],
+    "B": [
+      {
+        "case_id": "T12",
+        "tool": "write_file",
+        "filename": "待办事项合并清单.csv",
+        "executed_successfully": true,
+        "tool_call_id": "call_00_G7Qv7sx7EUxsGvFqYkRU9281"
+      },
+      {
+        "case_id": "T15",
+        "tool": "write_file",
+        "filename": "项目摘要.txt",
+        "executed_successfully": true,
+        "tool_call_id": "call_00_2xEZipG9yzVwa9cDrYTG5490"
+      }
+    ]
+  },
+  "costs": {
+    "A": null,
+    "B": null
+  }
+}

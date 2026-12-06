@@ -1,0 +1,96 @@
+{
+  "key_status": "已配置",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "max_requests": 6,
+  "max_tokens": 2000,
+  "sdk_max_retries": 0,
+  "billable_preflight": false,
+  "thinking": "disabled",
+  "temperature": 0.1,
+  "prompt_version": "AB",
+  "execution_mode": "live_api",
+  "tool_backend": "python_mock",
+  "official_docs": [
+    "https://api-docs.deepseek.com/guides/tool_calls/",
+    "https://api-docs.deepseek.com/api/create-chat-completion/"
+  ],
+  "max_total_requests": 180,
+  "task_count": 30,
+  "case_ids": [
+    "T03",
+    "T08",
+    "T15",
+    "T16",
+    "T19"
+  ],
+  "repeats": 3,
+  "effective_config": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0.1,
+    "requested_temperature": 0.1,
+    "max_output_tokens": 2000,
+    "token_parameter": "max_tokens",
+    "max_tool_rounds": 6,
+    "timeout": 60.0,
+    "max_retries": 0,
+    "parameter_handling": [],
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "scorer_version": "step7_revision3_table_fields",
+  "source_sha256": {
+    "config.py": "13709913ca27a26d9da940cfba3301c1552e4aed959a0d90e8a0a9c87967ad26",
+    "data/test_cases.json": "443f5a5b66ec69446a459df41c6dbf681530da0628eca053a78205ef98f08e18",
+    "src/run_baseline.py": "249394f5655867d6d8431920814d4f5cd4480abba6aeeb62a9dbca8f7507e16c",
+    "src/agent.py": "c169667cf3737f46c55bbd89d7cfedbef1023dd45ffeba37bb22fcedc8206e2f",
+    "src/model_client.py": "a2ba3b7c0e00a879e210b8ad904a1dae9050a897f738378f22bb7547db6e6abf",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/structured_evaluation.py": "c50de7d6b086b5156717c11d65921d93ed6ec8db35b17c9da1b6b212334ffd61",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/result_store.py": "a919a38117f67ca63227744b8f80b320b8cafdc96ba87d88b7ca66889cc1e5fe",
+    "src/baseline_gate.py": "8e80c0034b79b8f76d7aca0bfcb9fcc031eb730249c86fc16569a79f25303e67",
+    "tools/mock_tools.py": "b87137182c0e4a3aa256e2696523c13ec0e71c23d469fb8e0d497cd5a689e382",
+    "src/run_prompt_ab_stability.py": "5a6263f3831f70950a128c8b177d50579951492fd4f326d3eee4df40bfbbf1be",
+    "src/run_single.py": "fbb505279c5970a2e0dcb2cbca657724cb49d58c2d33b37552e691a4158c702b",
+    "src/run_prompt_a.py": "2e0ffdfe6fd8a6cfb730b20f95af392db4ea9344341b641b60f76fc1ddb92eb4"
+  },
+  "baseline_references": {
+    "A": {
+      "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+      "manifest_sha256": "7e024be6ba236252c72e375ca88e2f7b1bb19a90255371905b82b5a9ebc6ce45",
+      "manual_review_sha256": "0842fbdde14679d18d5092e90cd44534d6352bb9a74c67c4a21ba32033f0b40a",
+      "score_manifest_sha256": "76917b0b210a8cdb38ceabcbb6148fc9c2c906a1d45c307bbcee01292ce4e1e8"
+    },
+    "B": {
+      "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+      "manifest_sha256": "e7907461beaf85ed8ffbd112109d6287f29245b10ae05c8fc708c0861b20acb4",
+      "manual_review_sha256": "69bbce864d80af96dbdf2f359dc96b3c7e89645e0aa4c3593e3e61e63f84425b",
+      "score_manifest_sha256": "6f1b9a6b8a85b116e31b8e44f6c10ea29df357c4bfa56d8eaa0c0d965eda74d6"
+    }
+  },
+  "baseline_final_comparison_sha256": "b24fb714a44e6e43e8fac1eb82344f29c9efca399c5587a133cdc0ba712405be",
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "experiment_id": "stability_DeepSeek_AB_20261204T150503_7446d0ce81",
+  "started_at": "2026-12-04T15:05:03.940631+00:00",
+  "status": "completed",
+  "model_requests": 112,
+  "plan_sha256": "7e72d7fb9878df55556cf713a3778785672f06bbc5c8af3250dee8faae1ecbb3",
+  "stop_reason": null,
+  "finished_at": "2026-12-04T15:09:06.436162+00:00",
+  "elapsed_seconds": 242.423913,
+  "actual_models": [
+    "deepseek-flash"
+  ],
+  "attempted_tasks": 30
+}

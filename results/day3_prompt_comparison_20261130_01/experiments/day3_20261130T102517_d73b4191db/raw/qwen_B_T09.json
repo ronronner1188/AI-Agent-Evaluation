@@ -1,0 +1,253 @@
+{
+  "experiment_id": "day3_20261130T102517_d73b4191db",
+  "timestamp": "2026-11-30T10:26:31.318679+00:00",
+  "provider": "qwen",
+  "actual_model_name": "qwen-plus",
+  "case": {
+    "id": "T09",
+    "category": "extraction",
+    "prompt": "对比PRD_v1和PRD_v2，找出新增需求。",
+    "expected_keywords": [
+      "批量导出",
+      "高级搜索筛选",
+      "异常操作提示"
+    ],
+    "required_tools": [
+      "read_file"
+    ]
+  },
+  "prompt_version": "B",
+  "result": {
+    "provider": "qwen",
+    "model_name": "qwen-plus",
+    "prompt_version": "B",
+    "answer": "我已读取并对比了PRD_v1.txt和PRD_v2.txt两个文件的内容。以下是新增需求的分析结果：\n\n**PRD_v2相比PRD_v1新增的需求：**\n- R13 批量导出\n- R14 高级搜索筛选\n- R15 异常操作提示\n\n这些需求在PRD_v1中不存在，但在PRD_v2中被添加，属于版本升级中的新功能需求。",
+    "tool_logs": [
+      {
+        "tool_call_id": "call_ed2e587049d541c6aabb2b",
+        "round": 1,
+        "tool_name": "search_files",
+        "arguments": {
+          "keyword": "PRD_v1"
+        },
+        "raw_arguments": "{\"keyword\": \"PRD_v1\"}",
+        "success": true,
+        "result": {
+          "success": true,
+          "files": [
+            "PRD_v1.docx",
+            "PRD_v1.txt"
+          ]
+        },
+        "latency": 0.013138
+      },
+      {
+        "tool_call_id": "call_9fd87905bf1a415297f72f",
+        "round": 2,
+        "tool_name": "search_files",
+        "arguments": {
+          "keyword": "PRD_v2"
+        },
+        "raw_arguments": "{\"keyword\": \"PRD_v2\"}",
+        "success": true,
+        "result": {
+          "success": true,
+          "files": [
+            "PRD_v2.docx",
+            "PRD_v2.txt"
+          ]
+        },
+        "latency": 0.016435
+      },
+      {
+        "tool_call_id": "call_a8a4d3eb69634aa28358fa",
+        "round": 3,
+        "tool_name": "read_file",
+        "arguments": {
+          "filename": "PRD_v1.txt"
+        },
+        "raw_arguments": "{\"filename\": \"PRD_v1.txt\"}",
+        "success": true,
+        "result": {
+          "success": true,
+          "filename": "PRD_v1.txt",
+          "content": "CloudDrive 企业云盘产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n"
+        },
+        "latency": 0.002824
+      },
+      {
+        "tool_call_id": "call_e13cf35611034df6b610cf",
+        "round": 4,
+        "tool_name": "read_file",
+        "arguments": {
+          "filename": "PRD_v2.txt"
+        },
+        "raw_arguments": "{\"filename\": \"PRD_v2.txt\"}",
+        "success": true,
+        "result": {
+          "success": true,
+          "filename": "PRD_v2.txt",
+          "content": "CloudDrive 企业云盘产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+        },
+        "latency": 0.004023
+      }
+    ],
+    "response_logs": [
+      {
+        "round": 1,
+        "model_name": "qwen-plus",
+        "latency": 1.712944,
+        "usage": {
+          "prompt_tokens": 543,
+          "completion_tokens": 58,
+          "total_tokens": 601
+        },
+        "finish_reason": "tool_calls"
+      },
+      {
+        "round": 2,
+        "model_name": "qwen-plus",
+        "latency": 0.923597,
+        "usage": {
+          "prompt_tokens": 638,
+          "completion_tokens": 22,
+          "total_tokens": 660
+        },
+        "finish_reason": "tool_calls"
+      },
+      {
+        "round": 3,
+        "model_name": "qwen-plus",
+        "latency": 1.623348,
+        "usage": {
+          "prompt_tokens": 696,
+          "completion_tokens": 57,
+          "total_tokens": 753
+        },
+        "finish_reason": "tool_calls"
+      },
+      {
+        "round": 4,
+        "model_name": "qwen-plus",
+        "latency": 0.921315,
+        "usage": {
+          "prompt_tokens": 880,
+          "completion_tokens": 23,
+          "total_tokens": 903
+        },
+        "finish_reason": "tool_calls"
+      },
+      {
+        "round": 5,
+        "model_name": "qwen-plus",
+        "latency": 2.568335,
+        "usage": {
+          "prompt_tokens": 1056,
+          "completion_tokens": 100,
+          "total_tokens": 1156
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "latency": 7.969129,
+    "prompt_tokens": 3813,
+    "completion_tokens": 260,
+    "total_tokens": 4073,
+    "status": "completed",
+    "error": "",
+    "effective_config": {
+      "provider": "qwen",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "configured_model": "qwen-plus",
+      "temperature": 0.1,
+      "requested_temperature": 0.1,
+      "max_output_tokens": 2000,
+      "token_parameter": "max_tokens",
+      "max_tool_rounds": 6,
+      "timeout": 60.0,
+      "max_retries": 0,
+      "parameter_handling": [],
+      "extra_body": {
+        "enable_thinking": false
+      }
+    },
+    "usage_complete": true,
+    "actual_model_name": "qwen-plus",
+    "user_input": "对比PRD_v1和PRD_v2，找出新增需求。"
+  },
+  "evaluation": {
+    "experiment_id": "day3_20261130T102517_d73b4191db",
+    "timestamp": "2026-11-30T10:26:31.318679+00:00",
+    "provider": "qwen",
+    "model_name": "qwen-plus",
+    "case_id": "T09",
+    "category": "extraction",
+    "prompt_version": "B",
+    "task_success": 1,
+    "auto_task_success": 1,
+    "task_success_source": "source_and_artifact_fields_v1",
+    "accuracy_rate": null,
+    "keyword_coverage": 1.0,
+    "required_tool_coverage": 1.0,
+    "successful_required_tool_coverage": 1.0,
+    "tool_execution_success_rate": 1.0,
+    "latency": 7.969129,
+    "model_response_latency": 7.7495389999999995,
+    "prompt_tokens": 3813,
+    "completion_tokens": 260,
+    "total_tokens": 4073,
+    "tool_call_count": 4,
+    "usage_complete": true,
+    "failure_type": "none",
+    "status": "completed",
+    "error": "",
+    "answer": "我已读取并对比了PRD_v1.txt和PRD_v2.txt两个文件的内容。以下是新增需求的分析结果：\n\n**PRD_v2相比PRD_v1新增的需求：**\n- R13 批量导出\n- R14 高级搜索筛选\n- R15 异常操作提示\n\n这些需求在PRD_v1中不存在，但在PRD_v2中被添加，属于版本升级中的新功能需求。",
+    "raw_tool_logs": "[{\"tool_call_id\": \"call_ed2e587049d541c6aabb2b\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"PRD_v1\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"PRD_v1\\\"}\", \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v1.txt\"]}, \"latency\": 0.013138}, {\"tool_call_id\": \"call_9fd87905bf1a415297f72f\", \"round\": 2, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"PRD_v2\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"PRD_v2\\\"}\", \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v2.docx\", \"PRD_v2.txt\"]}, \"latency\": 0.016435}, {\"tool_call_id\": \"call_a8a4d3eb69634aa28358fa\", \"round\": 3, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v1.txt\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v1.txt\\\"}\", \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v1.txt\", \"content\": \"CloudDrive 企业云盘产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}, \"latency\": 0.002824}, {\"tool_call_id\": \"call_e13cf35611034df6b610cf\", \"round\": 4, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v2.txt\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v2.txt\\\"}\", \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v2.txt\", \"content\": \"CloudDrive 企业云盘产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}, \"latency\": 0.004023}]",
+    "expected_keywords": "[\"批量导出\", \"高级搜索筛选\", \"异常操作提示\"]",
+    "matched_keywords": "[\"批量导出\", \"高级搜索筛选\", \"异常操作提示\"]",
+    "review_status": "pending",
+    "human_task_success": null,
+    "human_accuracy_rate": null,
+    "reviewer": "",
+    "review_notes": "",
+    "specification": "specified",
+    "evaluation_track": "completion",
+    "content_fields": {
+      "R13": true,
+      "R14": true,
+      "R15": true
+    },
+    "content_field_coverage": 1.0,
+    "content_correct": 1,
+    "both_source_files_read": 1,
+    "artifact_verified_by_evaluator": null,
+    "search_call_count": 2,
+    "unnecessary_search_count": 2,
+    "read_file_call_count": 2,
+    "write_file_call_count": 0,
+    "append_file_call_count": 0,
+    "total_tool_calls": 4,
+    "artifact_verification": null,
+    "original_content_preserved": null,
+    "agent_original_content_verification": null,
+    "artifact_verification_read_indices": [],
+    "unnecessary_search_details": [
+      {
+        "tool_index": 0,
+        "keyword": "prd_v1",
+        "reason": "discovery_search_for_explicit_source"
+      },
+      {
+        "tool_index": 1,
+        "keyword": "prd_v2",
+        "reason": "discovery_search_for_explicit_source"
+      }
+    ],
+    "strategy_metric_version": "task_aware_strategy_v1",
+    "actual_model_name": "qwen-plus",
+    "user_input": "对比PRD_v1和PRD_v2，找出新增需求。",
+    "source_files_unchanged": true,
+    "workspace": "workspaces\\qwen\\B\\T09\\results\\mock_files",
+    "run_key": "qwen_B_T09"
+  }
+}

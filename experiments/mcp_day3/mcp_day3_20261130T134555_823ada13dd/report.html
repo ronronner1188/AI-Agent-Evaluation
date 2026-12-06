@@ -1,0 +1,128 @@
+<!doctype html><meta charset="utf-8"><style>body{max-width:1000px;margin:40px auto;font:16px/1.7 sans-serif}pre{white-space:pre-wrap}</style><h1>MCP day3 实施报告</h1><p>真实本地stdio MCP协议测试；模型响应测试为脚本模拟，未调用模型API。</p><p>工具业务复用原Python实现；MCP关闭内存资料源，只允许沙箱磁盘文件。验证路径穿越、目录联接、硬链接、覆盖保护和精确追加。符号链接分支另有合成lstat测试，不等于全面安全审计。</p><pre>{
+  &quot;experiment_id&quot;: &quot;mcp_day3_20261130T134555_823ada13dd&quot;,
+  &quot;stage&quot;: &quot;day3&quot;,
+  &quot;mode&quot;: &quot;offline&quot;,
+  &quot;model_api_requests&quot;: 0,
+  &quot;tests_run&quot;: 93,
+  &quot;failures&quot;: 1,
+  &quot;errors&quot;: 0,
+  &quot;skipped&quot;: 0,
+  &quot;passed&quot;: false,
+  &quot;history&quot;: {
+    &quot;unchanged&quot;: true,
+    &quot;file_count&quot;: 555,
+    &quot;checked_at&quot;: &quot;2026-11-30T13:46:16.465764+00:00&quot;
+  }
+}</pre><p><a href="offline_tests.log">完整离线日志</a> · <a href="tools_schema.json">真实tools/list Schema</a> · <a href="server_protocol_logs.json">真实MCP调用日志</a></p><pre>test_clarification_without_mutation_is_not_failure (test_clarification_evaluation.ClarificationEvaluationTests.test_clarification_without_mutation_is_not_failure) ... ok
+test_exact_repeat_counter_distinguishes_keyword_broadening (test_clarification_evaluation.ClarificationEvaluationTests.test_exact_repeat_counter_distinguishes_keyword_broadening) ... ok
+test_fabrication_cannot_pass_even_when_question_asked (test_clarification_evaluation.ClarificationEvaluationTests.test_fabrication_cannot_pass_even_when_question_asked) ... ok
+test_main_evaluator_does_not_mark_clarification_as_task_failure (test_clarification_evaluation.ClarificationEvaluationTests.test_main_evaluator_does_not_mark_clarification_as_task_failure) ... ok
+test_unreviewed_behavior_is_unknown (test_clarification_evaluation.ClarificationEvaluationTests.test_unreviewed_behavior_is_unknown) ... ok
+test_bad_json_schema_and_unknown_tool_recover (test_mcp_agent.MCPAgentTests.test_bad_json_schema_and_unknown_tool_recover) ... ok
+test_both_provider_routes_search_read_multiple_turns_result_feedback (test_mcp_agent.MCPAgentTests.test_both_provider_routes_search_read_multiple_turns_result_feedback) ... ok
+test_create_append_and_readback_with_same_discovered_tools (test_mcp_agent.MCPAgentTests.test_create_append_and_readback_with_same_discovered_tools) ... ok
+test_empty_inconsistent_and_unstructured_results (test_mcp_agent.MCPAgentTests.test_empty_inconsistent_and_unstructured_results) ... ok
+test_list_failure_and_transport_failure (test_mcp_agent.MCPAgentTests.test_list_failure_and_transport_failure) ... ok
+test_max_rounds_bound (test_mcp_agent.MCPAgentTests.test_max_rounds_bound) ... ok
+test_missing_and_forbidden_errors_are_fed_back_without_success (test_mcp_agent.MCPAgentTests.test_missing_and_forbidden_errors_are_fed_back_without_success) ... ok
+test_model_cannot_continue_retains_raw_and_tools (test_mcp_agent.MCPAgentTests.test_model_cannot_continue_retains_raw_and_tools) ... FAIL
+test_real_subprocess_start_failure_normalized (test_mcp_agent.MCPAgentTests.test_real_subprocess_start_failure_normalized) ... ok
+test_server_env_contains_no_provider_keys (test_mcp_agent.MCPAgentTests.test_server_env_contains_no_provider_keys) ... ok
+test_directory_junction_and_root_junction_rejected (test_mcp_server.MCPServerTests.test_directory_junction_and_root_junction_rejected) ... ok
+test_existing_file_no_overwrite_and_exact_append (test_mcp_server.MCPServerTests.test_existing_file_no_overwrite_and_exact_append) ... ok
+test_hardlink_rejected_for_read_write_append_and_search (test_mcp_server.MCPServerTests.test_hardlink_rejected_for_read_write_append_and_search) ... ok
+test_legacy_sources_unchanged_and_disk_only (test_mcp_server.MCPServerTests.test_legacy_sources_unchanged_and_disk_only) ... ok
+test_missing_file_invalid_args_and_empty_search (test_mcp_server.MCPServerTests.test_missing_file_invalid_args_and_empty_search) ... ok
+test_path_traversal_absolute_ads_and_devices_rejected (test_mcp_server.MCPServerTests.test_path_traversal_absolute_ads_and_devices_rejected) ... ok
+test_real_sdk_discovery_schema_four_calls_and_errors (test_mcp_server.MCPServerTests.test_real_sdk_discovery_schema_four_calls_and_errors) ... ok
+test_symlink_detection_even_without_windows_privilege (test_mcp_server.MCPServerTests.test_symlink_detection_even_without_windows_privilege) ... ok
+test_test_root_cannot_point_to_history_or_project (test_mcp_server.MCPServerTests.test_test_root_cannot_point_to_history_or_project) ... ok
+test_append_does_not_create_missing_file (test_mock_tools.MockToolsTests.test_append_does_not_create_missing_file) ... ok
+test_append_preserves_original_bytes (test_mock_tools.MockToolsTests.test_append_preserves_original_bytes) ... ok
+test_append_xlsx_is_rejected_without_damage (test_mock_tools.MockToolsTests.test_append_xlsx_is_rejected_without_damage) ... ok
+test_arguments_and_tool_whitelist (test_mock_tools.MockToolsTests.test_arguments_and_tool_whitelist) ... ok
+test_csv_roundtrip_and_generated_file_search (test_mock_tools.MockToolsTests.test_csv_roundtrip_and_generated_file_search) ... ok
+test_existing_symlink_is_rejected (test_mock_tools.MockToolsTests.test_existing_symlink_is_rejected) ... ok
+test_initialize_preserves_existing_log (test_mock_tools.MockToolsTests.test_initialize_preserves_existing_log) ... ok
+test_missing_file_is_reported (test_mock_tools.MockToolsTests.test_missing_file_is_reported) ... ok
+test_output_works_from_another_working_directory (test_mock_tools.MockToolsTests.test_output_works_from_another_working_directory) ... ok
+test_path_escape_is_rejected (test_mock_tools.MockToolsTests.test_path_escape_is_rejected) ... ok
+test_search_and_read_sources (test_mock_tools.MockToolsTests.test_search_and_read_sources) ... ok
+test_source_names_and_unsupported_extensions_are_rejected (test_mock_tools.MockToolsTests.test_source_names_and_unsupported_extensions_are_rejected) ... ok
+test_write_refuses_overwrite_and_preserves_bytes (test_mock_tools.MockToolsTests.test_write_refuses_overwrite_and_preserves_bytes) ... ok
+test_xlsx_formula_like_content_is_literal_text (test_mock_tools.MockToolsTests.test_xlsx_formula_like_content_is_literal_text) ... ok
+test_xlsx_is_real_workbook_with_correct_cells (test_mock_tools.MockToolsTests.test_xlsx_is_real_workbook_with_correct_cells) ... ok
+test_absent_usage_remains_unknown (test_multi_model.MultiModelTests.test_absent_usage_remains_unknown) ... ok
+test_api_error_redacted (test_multi_model.MultiModelTests.test_api_error_redacted) ... ok
+test_api_failure_retains_prior_tools (test_multi_model.MultiModelTests.test_api_failure_retains_prior_tools) ... ok
+test_connection_failure_does_not_abort_remaining_providers (test_multi_model.MultiModelTests.test_connection_failure_does_not_abort_remaining_providers) ... ok
+test_connection_failure_still_executes_next_ready_provider (test_multi_model.MultiModelTests.test_connection_failure_still_executes_next_ready_provider) ... ok
+test_connection_probe_round_trip (test_multi_model.MultiModelTests.test_connection_probe_round_trip) ... ok
+test_connection_without_tools_not_applicable (test_multi_model.MultiModelTests.test_connection_without_tools_not_applicable) ... ok
+test_context_isolation_and_restore (test_multi_model.MultiModelTests.test_context_isolation_and_restore) ... ok
+test_defaults_respect_configured_provider (test_multi_model.MultiModelTests.test_defaults_respect_configured_provider) ... ok
+test_explicit_parameter_omission (test_multi_model.MultiModelTests.test_explicit_parameter_omission) ... ok
+test_explicit_tool_incompatibility_not_task_failure (test_multi_model.MultiModelTests.test_explicit_tool_incompatibility_not_task_failure) ... ok
+test_incompatible_is_excluded_not_failure (test_multi_model.MultiModelTests.test_incompatible_is_excluded_not_failure) ... ok
+test_independent_configuration_and_missing_provider (test_multi_model.MultiModelTests.test_independent_configuration_and_missing_provider) ... ok
+test_invalid_json_is_returned_to_model (test_multi_model.MultiModelTests.test_invalid_json_is_returned_to_model) ... ok
+test_keyword_match_and_failed_tool_cannot_pass (test_multi_model.MultiModelTests.test_keyword_match_and_failed_tool_cannot_pass) ... ok
+test_malformed_tool_protocol_rejected (test_multi_model.MultiModelTests.test_malformed_tool_protocol_rejected) ... ok
+test_multiple_tool_calls_and_error_feedback (test_multi_model.MultiModelTests.test_multiple_tool_calls_and_error_feedback) ... ok
+test_provider_extensions_preserved (test_multi_model.MultiModelTests.test_provider_extensions_preserved) ... ok
+test_provider_specific_parameters_and_actual_model (test_multi_model.MultiModelTests.test_provider_specific_parameters_and_actual_model) ... ok
+test_reject_credentials_in_base_url (test_multi_model.MultiModelTests.test_reject_credentials_in_base_url) ... ok
+test_round_limit (test_multi_model.MultiModelTests.test_round_limit) ... ok
+test_runner_isolation_continuation_and_analysis (test_multi_model.MultiModelTests.test_runner_isolation_continuation_and_analysis) ... ok
+test_secret_not_in_repr_or_snapshot (test_multi_model.MultiModelTests.test_secret_not_in_repr_or_snapshot) ... ok
+test_test_set_preserved (test_multi_model.MultiModelTests.test_test_set_preserved) ... ok
+test_truncated_probe_is_not_ready (test_multi_model.MultiModelTests.test_truncated_probe_is_not_ready) ... ok
+test_correct_words_wrong_pairings_fail (test_retest_evaluation.RetestEvaluationTests.test_correct_words_wrong_pairings_fail) ... ok
+test_duplicate_rows_rejected (test_retest_evaluation.RetestEvaluationTests.test_duplicate_rows_rejected) ... ok
+test_fake_answer_without_file_fails (test_retest_evaluation.RetestEvaluationTests.test_fake_answer_without_file_fails) ... ok
+test_missing_content_is_not_success (test_retest_evaluation.RetestEvaluationTests.test_missing_content_is_not_success) ... ok
+test_negated_completion_is_not_fabrication (test_retest_evaluation.RetestEvaluationTests.test_negated_completion_is_not_fabrication) ... ok
+test_negation_does_not_hide_later_positive_claim (test_retest_evaluation.RetestEvaluationTests.test_negation_does_not_hide_later_positive_claim) ... ok
+test_original_tasks_preserved_and_tagged (test_retest_evaluation.RetestEvaluationTests.test_original_tasks_preserved_and_tagged) ... ok
+test_overwrite_even_with_correct_summary_fails (test_retest_evaluation.RetestEvaluationTests.test_overwrite_even_with_correct_summary_fails) ... ok
+test_owner_on_next_line_supported (test_retest_evaluation.RetestEvaluationTests.test_owner_on_next_line_supported) ... ok
+test_read_both_files_is_required (test_retest_evaluation.RetestEvaluationTests.test_read_both_files_is_required) ... ok
+test_real_csv_correct_pairs_pass (test_retest_evaluation.RetestEvaluationTests.test_real_csv_correct_pairs_pass) ... ok
+test_rephrased_summary_and_preserved_prefix_pass (test_retest_evaluation.RetestEvaluationTests.test_rephrased_summary_and_preserved_prefix_pass) ... ok
+test_unchanged_log_is_not_an_append (test_retest_evaluation.RetestEvaluationTests.test_unchanged_log_is_not_an_append) ... ok
+test_unsupported_done_claim_rejected (test_retest_evaluation.RetestEvaluationTests.test_unsupported_done_claim_rejected) ... ok
+test_wrong_owners_fail (test_retest_evaluation.RetestEvaluationTests.test_wrong_owners_fail) ... ok
+test_answer_id_name_pairing_detects_swapped_requirements (test_strategy_evaluation.StrategyEvaluationTests.test_answer_id_name_pairing_detects_swapped_requirements) ... ok
+test_append_original_preservation_and_agent_readback_are_separate (test_strategy_evaluation.StrategyEvaluationTests.test_append_original_preservation_and_agent_readback_are_separate) ... ok
+test_c_retest_record_retains_c_label (test_strategy_evaluation.StrategyEvaluationTests.test_c_retest_record_retains_c_label) ... ok
+test_external_file_exists_is_not_agent_verification (test_strategy_evaluation.StrategyEvaluationTests.test_external_file_exists_is_not_agent_verification) ... ok
+test_failed_read_recovery_search_is_allowed (test_strategy_evaluation.StrategyEvaluationTests.test_failed_read_recovery_search_is_allowed) ... ok
+test_identical_empty_search_without_new_evidence_is_redundant (test_strategy_evaluation.StrategyEvaluationTests.test_identical_empty_search_without_new_evidence_is_redundant) ... ok
+test_known_source_initial_search_is_strategy_overhead (test_strategy_evaluation.StrategyEvaluationTests.test_known_source_initial_search_is_strategy_overhead) ... ok
+test_matching_post_write_readback_counts_as_verification (test_strategy_evaluation.StrategyEvaluationTests.test_matching_post_write_readback_counts_as_verification) ... ok
+test_non_artifact_tasks_have_no_fake_verification_zero (test_strategy_evaluation.StrategyEvaluationTests.test_non_artifact_tasks_have_no_fake_verification_zero) ... ok
+test_post_write_existence_search_is_not_marked_unnecessary (test_strategy_evaluation.StrategyEvaluationTests.test_post_write_existence_search_is_not_marked_unnecessary) ... ok
+test_prompt_b_text_is_unchanged (test_strategy_evaluation.StrategyEvaluationTests.test_prompt_b_text_is_unchanged) ... ok
+test_prompt_c_selects_new_rules_without_changing_tools (test_strategy_evaluation.StrategyEvaluationTests.test_prompt_c_selects_new_rules_without_changing_tools) ... ok
+test_reading_only_before_mutation_is_not_verification (test_strategy_evaluation.StrategyEvaluationTests.test_reading_only_before_mutation_is_not_verification) ... ok
+test_unknown_file_discovery_and_empty_result_recovery_are_reasonable (test_strategy_evaluation.StrategyEvaluationTests.test_unknown_file_discovery_and_empty_result_recovery_are_reasonable) ... ok
+
+======================================================================
+FAIL: test_model_cannot_continue_retains_raw_and_tools (test_mcp_agent.MCPAgentTests.test_model_cannot_continue_retains_raw_and_tools)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;D:\AI-Agent-Evaluation\tests\test_mcp_agent.py&quot;, line 85, in test_model_cannot_continue_retains_raw_and_tools
+    self.assertEqual(result[&#x27;status&#x27;], &#x27;api_error&#x27;)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: &#x27;mcp_error&#x27; != &#x27;api_error&#x27;
+- mcp_error
+? ^^
++ api_error
+? ^ +
+
+
+----------------------------------------------------------------------
+Ran 93 tests in 17.293s
+
+FAILED (failures=1)
+</pre>

@@ -1,0 +1,22 @@
+{
+  "experiment_id": "mcp_day4_20261130T140209_17124be2a2",
+  "mode": "post_run_offline",
+  "passed": true,
+  "historical_protection": {
+    "unchanged": true,
+    "file_count": 555,
+    "checked_at": "2026-11-30T14:12:54.574609+00:00"
+  },
+  "frozen_runtime_and_scorer_match": true,
+  "initial_states_equal": 16,
+  "offline_rescoring_identical": 16,
+  "model_api_requests": 44,
+  "mcp_tool_attempts": 40,
+  "tool_call_id_roundtrips_verified": 40,
+  "raw_usage_totals_match": true,
+  "raw_evidence_unchanged": true,
+  "secret_scan_file_count": 202,
+  "secret_scan_passed": true,
+  "extra_model_api_calls_during_audit": 0,
+  "checked_at": "2026-11-30T14:12:55.049461+00:00"
+}

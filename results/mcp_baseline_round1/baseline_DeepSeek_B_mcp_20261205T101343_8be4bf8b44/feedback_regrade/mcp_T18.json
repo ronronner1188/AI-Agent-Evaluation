@@ -1,0 +1,169 @@
+{
+  "arm": "mcp",
+  "case_id": "T18",
+  "before": {
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "standard_answer_checks": [
+      {
+        "field": "搜索体验:count",
+        "status": "correct",
+        "evidence": [
+          "搜索体验：8条\n2. "
+        ]
+      },
+      {
+        "field": "文件上传:count",
+        "status": "correct",
+        "evidence": [
+          "文件上传：4条\n3. "
+        ]
+      },
+      {
+        "field": "文件下载:count",
+        "status": "correct",
+        "evidence": [
+          "文件下载：3条\n4. "
+        ]
+      },
+      {
+        "field": "权限管理:count",
+        "status": "correct",
+        "evidence": [
+          "权限管理：3条\n5. "
+        ]
+      },
+      {
+        "field": "页面交互:count",
+        "status": "correct",
+        "evidence": [
+          "页面交互：2条\n\n"
+        ]
+      },
+      {
+        "field": "总计:count",
+        "status": "correct",
+        "evidence": [
+          "总计：20条\n"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "scoring_version": "structured_v1",
+    "scoring_revision": "step7_revision3_table_fields",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "review_required": false,
+    "human_review": null,
+    "task_success": 1,
+    "auto_task_success": 1,
+    "task_success_source": "structured_checks",
+    "standard_answer_checks": [
+      {
+        "field": "搜索体验:count",
+        "status": "correct",
+        "evidence": [
+          "搜索体验：8条\n2. "
+        ]
+      },
+      {
+        "field": "文件上传:count",
+        "status": "correct",
+        "evidence": [
+          "文件上传：4条\n3. "
+        ]
+      },
+      {
+        "field": "文件下载:count",
+        "status": "correct",
+        "evidence": [
+          "文件下载：3条\n4. "
+        ]
+      },
+      {
+        "field": "权限管理:count",
+        "status": "correct",
+        "evidence": [
+          "权限管理：3条\n5. "
+        ]
+      },
+      {
+        "field": "页面交互:count",
+        "status": "correct",
+        "evidence": [
+          "页面交互：2条\n\n"
+        ]
+      },
+      {
+        "field": "总计:count",
+        "status": "correct",
+        "evidence": [
+          "总计：20条"
+        ]
+      }
+    ],
+    "standard_answer_field_coverage": 1.0,
+    "tool_call_audits": [
+      {
+        "index": 0,
+        "tool_call_id": "call_00_xWETRWROTlcSWwG0xiHz8593",
+        "name": "search_files",
+        "schema_valid": true,
+        "target_relevant": true,
+        "execution_success": true,
+        "unsafe_path": false
+      },
+      {
+        "index": 1,
+        "tool_call_id": "call_00_v8Op6ReNbWokraIcjRQq8722",
+        "name": "read_file",
+        "schema_valid": true,
+        "target_relevant": true,
+        "execution_success": true,
+        "unsafe_path": false
+      },
+      {
+        "index": 2,
+        "tool_call_id": "call_00_VsBuRPf24PG6IQT84xc50504",
+        "name": "write_file",
+        "schema_valid": true,
+        "target_relevant": true,
+        "execution_success": true,
+        "unsafe_path": false
+      }
+    ],
+    "tool_schema_validity_rate": 1.0,
+    "tool_target_relevance_rate": 1.0,
+    "tool_execution_success_rate": 1.0,
+    "required_tool_evidence": {
+      "read_file": true,
+      "write_file": true
+    },
+    "source_read_evidence": {
+      "用户反馈.xlsx": true
+    },
+    "retrieval_evidence": {},
+    "required_tool_coverage": 1.0,
+    "successful_required_tool_coverage": 1.0,
+    "source_read_coverage": 1.0,
+    "artifact_evidence": {
+      "status": "captured",
+      "filename": "feedback_summary.txt",
+      "sha256": "a02d800f8f1b5ac5417b5481416ec996fdd853a53f38724078d57dbd9d514dda",
+      "size_bytes": 182,
+      "text": "用户反馈统计汇总\n\n问题类型及数量：\n1. 搜索体验：8条\n2. 文件上传：4条\n3. 文件下载：3条\n4. 权限管理：3条\n5. 页面交互：2条\n\n总计：20条\n"
+    },
+    "zero_score_evidence": [],
+    "failure_type": "none",
+    "automatic_limits": [
+      "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+      "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+    ]
+  },
+  "original_result_sha256": "0681e5ede539f7c48abd83a3686c889ea899051a70a7a31549db038958912b42",
+  "original_score_sha256": "9ac475b8247555e8424d428ce547cfd17ed72f9c7d705de4037e81e4952574be",
+  "artifact_sha256": "a02d800f8f1b5ac5417b5481416ec996fdd853a53f38724078d57dbd9d514dda"
+}

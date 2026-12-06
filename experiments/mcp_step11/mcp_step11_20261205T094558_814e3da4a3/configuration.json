@@ -1,0 +1,26 @@
+{
+  "acceptance_id": "mcp_step11_20261205T094558_814e3da4a3",
+  "python": "3.13.16",
+  "dependencies": {
+    "mcp": "1.26.0",
+    "openpyxl": "3.1.5",
+    "jsonschema": "4.26.0",
+    "pydantic": "2.14.4",
+    "anyio": "4.16.0",
+    "pywin32": "312"
+  },
+  "execution": "local_mcp_stdio",
+  "model_api_requests": 0,
+  "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\mcp_step11_20261205T094558_814e3da4a3\\workspace",
+  "server_command": [
+    "D:\\AI-Agent-Evaluation\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "mcp_server.server",
+    "--root",
+    "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\mcp_step11_20261205T094558_814e3da4a3\\workspace",
+    "--mock-sources"
+  ]
+}

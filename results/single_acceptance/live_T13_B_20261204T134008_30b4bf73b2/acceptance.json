@@ -1,0 +1,79 @@
+{
+  "experiment_id": "live_T13_B_20261204T134008_30b4bf73b2",
+  "execution_mode": "live_api",
+  "tool_backend": "python_mock",
+  "case_id": "T13",
+  "prompt_version": "B",
+  "api_returned_normally": true,
+  "real_tool_calls": true,
+  "python_read_checks": {
+    "PRD_v1.docx": true,
+    "PRD_v2.docx": true
+  },
+  "source_results_returned_to_model": {
+    "PRD_v1.docx": true,
+    "PRD_v2.docx": true
+  },
+  "final_added_requirements": [
+    {
+      "id": "R13",
+      "name": "批量导出"
+    },
+    {
+      "id": "R14",
+      "name": "高级搜索筛选"
+    },
+    {
+      "id": "R15",
+      "name": "异常操作提示"
+    }
+  ],
+  "final_answer_review": {
+    "added_table_exactly_three_correct": true,
+    "old_requirements_in_new_table": false,
+    "versions_and_counts_correct": true,
+    "retained_requirements_explained": true,
+    "basis": "Read the final answer against both captured PRD contents; old ID ranges occur only in count/retention explanations."
+  },
+  "original_automatic_score": 0,
+  "rechecked_score": 2,
+  "original_scoring_consistent": false,
+  "rechecked_scoring_consistent": true,
+  "scoring_correction": {
+    "mode": "offline_regrade_only; no further API calls",
+    "reason": "Original scorer counted retained ID ranges and repeated explanatory ranges as new items, and did not accept 条 as a quantity unit.",
+    "original_score": 0,
+    "original_score_file": "score.json",
+    "verified_at": "2026-12-04T13:42:34.949087+00:00",
+    "scorer_sha256": "e9f3ffa02170acb18748e2f52e68a513c2d9988d5b1a76c39f48a0061e80b58b"
+  },
+  "actual_model": "deepseek-flash",
+  "model_requests": 3,
+  "prompt_tokens": 1959,
+  "completion_tokens": 375,
+  "total_tokens": 2334,
+  "usage_complete": true,
+  "task_latency_seconds": 6.32043,
+  "api_latency_seconds": 5.762684,
+  "tool_latency_seconds": 0.003747,
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "saved_files": [
+    "config.json",
+    "raw_result.json",
+    "score.json",
+    "score_rechecked.json",
+    "raw/deepseek_B_T13.json",
+    "progress.json",
+    "case_snapshot.json",
+    "source_snapshot.json"
+  ],
+  "original_evidence_sha256": {
+    "raw_result.json": "ab1d25b341bc4d2ea96b886cc19fbcebb035b3e95b1f22b237d3ef37445ca860",
+    "score.json": "dd7c2e4ae2bbf0cd461fce8d1f68fb0e8a2ed636fbff133a9c3d37903b089fd4"
+  },
+  "conclusion": "Live API and Python mock tool chain succeeded; original scorer bug corrected offline without another API run."
+}

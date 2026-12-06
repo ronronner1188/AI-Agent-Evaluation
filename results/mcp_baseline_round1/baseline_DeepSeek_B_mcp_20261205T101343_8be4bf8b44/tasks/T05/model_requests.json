@@ -1,0 +1,545 @@
+[
+  {
+    "round": 1,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "找一下关于用户权限的会议讨论记录。"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    }
+  },
+  {
+    "round": 2,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "找一下关于用户权限的会议讨论记录。"
+        },
+        {
+          "content": "我先搜索相关文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_befOhMeKAmFnMiRqNxfU8431",
+              "function": {
+                "arguments": "{\"keyword\": \"用户权限\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_xAheYJt4Lbx29kJXozuM8719",
+              "function": {
+                "arguments": "{\"keyword\": \"会议\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_befOhMeKAmFnMiRqNxfU8431",
+          "content": "{\"success\": true, \"files\": [\"会议纪要_1101.docx\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_xAheYJt4Lbx29kJXozuM8719",
+          "content": "{\"success\": true, \"files\": [\"会议纪要_1101.docx\", \"会议纪要_1105.docx\"]}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    }
+  },
+  {
+    "round": 3,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "找一下关于用户权限的会议讨论记录。"
+        },
+        {
+          "content": "我先搜索相关文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_befOhMeKAmFnMiRqNxfU8431",
+              "function": {
+                "arguments": "{\"keyword\": \"用户权限\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_xAheYJt4Lbx29kJXozuM8719",
+              "function": {
+                "arguments": "{\"keyword\": \"会议\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_befOhMeKAmFnMiRqNxfU8431",
+          "content": "{\"success\": true, \"files\": [\"会议纪要_1101.docx\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_xAheYJt4Lbx29kJXozuM8719",
+          "content": "{\"success\": true, \"files\": [\"会议纪要_1101.docx\", \"会议纪要_1105.docx\"]}"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_LBaD1zIoQ7v9RfNdqydY7306",
+              "function": {
+                "arguments": "{\"filename\": \"会议纪要_1101.docx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_VxFVojLBT29cgicm3vfb1870",
+              "function": {
+                "arguments": "{\"filename\": \"会议纪要_1105.docx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_LBaD1zIoQ7v9RfNdqydY7306",
+          "content": "{\"success\": true, \"filename\": \"会议纪要_1101.docx\", \"content\": \"\\n11月1日会议纪要\\n\\n讨论内容：搜索功能、用户权限。\\n\\n待办：\\n1. 梳理搜索需求，负责人：产品经理\\n2. 确认权限规则，负责人：开发工程师\\n\"}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_VxFVojLBT29cgicm3vfb1870",
+          "content": "{\"success\": true, \"filename\": \"会议纪要_1105.docx\", \"content\": \"\\n11月5日会议纪要\\n\\n待办：\\n1. 完成批量导出原型，负责人：产品经理，截止11月10日\\n2. 优化搜索筛选逻辑，负责人：开发工程师，截止11月12日\\n3. 完成异常提示文案，负责人：设计师，截止11月9日\\n4. 进行搜索功能测试，负责人：测试工程师，截止11月14日\\n\"}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    }
+  }
+]

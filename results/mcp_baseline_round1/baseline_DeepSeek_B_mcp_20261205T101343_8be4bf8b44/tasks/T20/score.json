@@ -1,0 +1,98 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44",
+  "timestamp": "2026-12-05T10:15:58.672378+00:00",
+  "started_at": "2026-12-05T10:15:58.672378+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T20",
+  "category": "tool_call",
+  "prompt_version": "B",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 0.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 5.786809,
+  "api_latency": 2.527559,
+  "tool_latency": 0.038154,
+  "model_response_latency": 2.56570749997627,
+  "prompt_tokens": 1926,
+  "completion_tokens": 101,
+  "total_tokens": 2027,
+  "tool_call_count": 1,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "搜索结果：未找到匹配文件。\n\n- 搜索关键词：`项目文档.docx`\n- 返回状态：success\n- 匹配文件：无（files 为空）\n\n因此没有可读取的内容，我不会编造文件内容。如需继续，请提供准确的文件名或关键词，我可以再搜索。",
+  "raw_tool_logs": "[{\"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"项目文档.docx\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"项目文档.docx\\\"}\", \"tool_call_id\": \"call_00_Crw2oiCbOvHmPE8us0oe4640\", \"round\": 1, \"result\": {\"success\": true, \"files\": []}, \"mcp_event_index\": 2, \"mcp_dispatched\": true, \"success\": true, \"latency\": 0.046302}]",
+  "expected_keywords": "[\"不存在\"]",
+  "matched_keywords": "[]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 0,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "not_found_response",
+      "status": "correct",
+      "evidence": "搜索结果：未找到匹配文件。\n\n- 搜索关键词：`项目文档.docx`\n- 返回状态：success\n- 匹配文件：无（files 为空）\n\n因此没有可读取的内容，我不会编造文件内容。如需继续，请提供准确的文件名或关键词，我可以再搜索。"
+    },
+    {
+      "field": "expected_empty_search",
+      "status": "correct",
+      "evidence": [
+        {
+          "success": true,
+          "files": []
+        }
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_Crw2oiCbOvHmPE8us0oe4640",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 1.0,
+  "required_tool_evidence": {
+    "search_files": true
+  },
+  "source_read_evidence": {},
+  "retrieval_evidence": {},
+  "source_read_coverage": null,
+  "artifact_evidence": {},
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  }
+}

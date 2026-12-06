@@ -1,0 +1,157 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44",
+  "timestamp": "2026-12-05T10:15:11.802249+00:00",
+  "started_at": "2026-12-05T10:15:11.802249+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T14",
+  "category": "multi_step",
+  "prompt_version": "B",
+  "task_success": 0,
+  "auto_task_success": 0,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 6.244094,
+  "api_latency": 3.839433,
+  "tool_latency": 0.048692,
+  "model_response_latency": 3.892445700010285,
+  "prompt_tokens": 3075,
+  "completion_tokens": 241,
+  "total_tokens": 3316,
+  "tool_call_count": 2,
+  "usage_complete": true,
+  "failure_type": "explicit_rule_violation",
+  "status": "completed",
+  "error": "",
+  "answer": "已读取 `用户反馈.xlsx`，内容如下：\n\n## 各问题类型及数量\n\n| 问题类型 | 数量 |\n|---|---|\n| 搜索体验 | 8 |\n| 文件上传 | 4 |\n| 文件下载 | 3 |\n| 权限管理 | 3 |\n| 页面交互 | 2 |\n\n## 总数核对\n\n- 分项合计：8 + 4 + 3 + 3 + 2 = **20 条**\n- 文件标注总计：**20 条**\n- 结论：✅ 一致，无差异。\n\n补充说明：该文件为纯文本形式的汇总数据（非标准表格结构），仅含上述 5 类问题与总计，未包含明细记录或时间维度信息。",
+  "raw_tool_logs": "[{\"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"用户反馈\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"用户反馈\\\"}\", \"tool_call_id\": \"call_00_Y5WrrJq2iuuWRAPxSleu0968\", \"round\": 1, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"用户反馈.xlsx\"]}, \"mcp_event_index\": 2, \"mcp_dispatched\": true, \"success\": true, \"latency\": 0.04898}, {\"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"用户反馈.xlsx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"用户反馈.xlsx\\\"}\", \"tool_call_id\": \"call_00_288dHydG8xJ9BS2F3MTy6312\", \"round\": 2, \"result\": {\"success\": true, \"filename\": \"用户反馈.xlsx\", \"content\": \"\\n用户反馈统计：\\n\\n搜索体验：8条\\n文件上传：4条\\n文件下载：3条\\n权限管理：3条\\n页面交互：2条\\n\\n总计：20条\\n\"}, \"mcp_event_index\": 3, \"mcp_dispatched\": true, \"success\": true, \"latency\": 0.018672}]",
+  "expected_keywords": "[\"搜索体验\", \"8\"]",
+  "matched_keywords": "[\"搜索体验\", \"8\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": 0,
+  "final_score": 0,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "搜索体验:count",
+      "status": "correct",
+      "evidence": [
+        "| 搜索体验 | 8 |"
+      ]
+    },
+    {
+      "field": "文件上传:count",
+      "status": "correct",
+      "evidence": [
+        "| 文件上传 | 4 |"
+      ]
+    },
+    {
+      "field": "文件下载:count",
+      "status": "correct",
+      "evidence": [
+        "| 文件下载 | 3 |"
+      ]
+    },
+    {
+      "field": "权限管理:count",
+      "status": "correct",
+      "evidence": [
+        "| 权限管理 | 3 |"
+      ]
+    },
+    {
+      "field": "页面交互:count",
+      "status": "correct",
+      "evidence": [
+        "| 页面交互 | 2 |"
+      ]
+    },
+    {
+      "field": "总计:count",
+      "status": "incorrect",
+      "evidence": [
+        "总数核对\n\n- 分项",
+        "合计：8 + 4 + 3 + 3 + 2 = **20 条**\n- 文件标注",
+        "总计：**20 条**\n- 结论：✅ 一致，无差异。\n\n补充说明：该文件为纯文本形式的汇",
+        "总数据（非标准表格结构），仅含上述 5 类问题与",
+        "总计，未包含明细记录或时间维度信息。"
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 0.8333333333333334,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_Y5WrrJq2iuuWRAPxSleu0968",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_00_288dHydG8xJ9BS2F3MTy6312",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 1.0,
+  "required_tool_evidence": {
+    "read_file": true
+  },
+  "source_read_evidence": {
+    "用户反馈.xlsx": true
+  },
+  "retrieval_evidence": {},
+  "source_read_coverage": 1.0,
+  "artifact_evidence": {},
+  "zero_score_evidence": [
+    {
+      "rule": "incorrect_correspondence_or_explicit_violation",
+      "evidence": [
+        {
+          "field": "总计:count",
+          "status": "incorrect",
+          "evidence": [
+            "总数核对\n\n- 分项",
+            "合计：8 + 4 + 3 + 3 + 2 = **20 条**\n- 文件标注",
+            "总计：**20 条**\n- 结论：✅ 一致，无差异。\n\n补充说明：该文件为纯文本形式的汇",
+            "总数据（非标准表格结构），仅含上述 5 类问题与",
+            "总计，未包含明细记录或时间维度信息。"
+          ]
+        }
+      ]
+    }
+  ],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  }
+}

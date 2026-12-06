@@ -1,0 +1,348 @@
+[
+  {
+    "timestamp": "2026-12-05T10:00:27.658893+00:00",
+    "operation": "initialize",
+    "success": true,
+    "latency": 1.9359679999761283,
+    "response": {
+      "meta": null,
+      "protocolVersion": "2025-11-25",
+      "capabilities": {
+        "experimental": {},
+        "logging": null,
+        "prompts": {
+          "listChanged": false
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": false
+        },
+        "tools": {
+          "listChanged": false
+        },
+        "completions": null,
+        "tasks": null
+      },
+      "serverInfo": {
+        "name": "enterprise-office-files",
+        "title": null,
+        "version": "1.26.0",
+        "websiteUrl": null,
+        "icons": null
+      },
+      "instructions": null
+    }
+  },
+  {
+    "timestamp": "2026-12-05T10:00:27.671196+00:00",
+    "operation": "tools/list",
+    "success": true,
+    "response": {
+      "meta": null,
+      "nextCursor": null,
+      "tools": [
+        {
+          "name": "search_files",
+          "title": null,
+          "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+          "inputSchema": {
+            "properties": {
+              "keyword": {
+                "description": "匹配文件名或正文的关键词；不递归目录",
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Keyword",
+                "type": "string"
+              }
+            },
+            "required": [
+              "keyword"
+            ],
+            "title": "search_filesArguments",
+            "type": "object",
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "icons": null,
+          "annotations": {
+            "title": null,
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": null,
+            "openWorldHint": false
+          },
+          "meta": null,
+          "execution": null
+        },
+        {
+          "name": "read_file",
+          "title": null,
+          "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+          "inputSchema": {
+            "properties": {
+              "filename": {
+                "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                "maxLength": 240,
+                "minLength": 1,
+                "title": "Filename",
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename"
+            ],
+            "title": "read_fileArguments",
+            "type": "object",
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "icons": null,
+          "annotations": {
+            "title": null,
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": null,
+            "openWorldHint": false
+          },
+          "meta": null,
+          "execution": null
+        },
+        {
+          "name": "write_file",
+          "title": null,
+          "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+          "inputSchema": {
+            "properties": {
+              "filename": {
+                "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                "maxLength": 240,
+                "minLength": 1,
+                "title": "Filename",
+                "type": "string"
+              },
+              "content": {
+                "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                "maxLength": 100000,
+                "title": "Content",
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename",
+              "content"
+            ],
+            "title": "write_fileArguments",
+            "type": "object",
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "icons": null,
+          "annotations": {
+            "title": null,
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": null,
+            "openWorldHint": false
+          },
+          "meta": null,
+          "execution": null
+        },
+        {
+          "name": "append_file",
+          "title": null,
+          "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+          "inputSchema": {
+            "properties": {
+              "filename": {
+                "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                "maxLength": 240,
+                "minLength": 1,
+                "title": "Filename",
+                "type": "string"
+              },
+              "content": {
+                "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                "maxLength": 100000,
+                "title": "Content",
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename",
+              "content"
+            ],
+            "title": "append_fileArguments",
+            "type": "object",
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "icons": null,
+          "annotations": {
+            "title": null,
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": null,
+            "openWorldHint": false
+          },
+          "meta": null,
+          "execution": null
+        }
+      ]
+    },
+    "latency": 0.00507139996625483
+  },
+  {
+    "timestamp": "2026-12-05T10:00:29.277118+00:00",
+    "operation": "tools/call",
+    "tool_name": "search_files",
+    "arguments": {
+      "keyword": "PRD_v1"
+    },
+    "tool_call_id": "call_00_AHUB70W387G8uLLwHvpB4915",
+    "parameter_valid": true,
+    "dispatched": true,
+    "success": true,
+    "result": {
+      "success": true,
+      "files": [
+        "PRD_v1.docx"
+      ]
+    },
+    "raw_mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": true, \"files\": [\"PRD_v1.docx\"]}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "files": [
+          "PRD_v1.docx"
+        ]
+      },
+      "isError": false
+    },
+    "mcp_is_error": false,
+    "latency": 0.027615
+  },
+  {
+    "timestamp": "2026-12-05T10:00:29.289939+00:00",
+    "operation": "tools/call",
+    "tool_name": "search_files",
+    "arguments": {
+      "keyword": "PRD_v2"
+    },
+    "tool_call_id": "call_01_No3n5axX0e8cCaWuwNFk3278",
+    "parameter_valid": true,
+    "dispatched": true,
+    "success": true,
+    "result": {
+      "success": true,
+      "files": [
+        "PRD_v2.docx"
+      ]
+    },
+    "raw_mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": true, \"files\": [\"PRD_v2.docx\"]}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "files": [
+          "PRD_v2.docx"
+        ]
+      },
+      "isError": false
+    },
+    "mcp_is_error": false,
+    "latency": 0.005821
+  },
+  {
+    "timestamp": "2026-12-05T10:00:30.562771+00:00",
+    "operation": "tools/call",
+    "tool_name": "read_file",
+    "arguments": {
+      "filename": "PRD_v1.docx"
+    },
+    "tool_call_id": "call_00_P2FZUWoDz02imtFPbRos3115",
+    "parameter_valid": true,
+    "dispatched": true,
+    "success": true,
+    "result": {
+      "success": true,
+      "filename": "PRD_v1.docx",
+      "content": "\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n"
+    },
+    "raw_mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": true, \"filename\": \"PRD_v1.docx\", \"content\": \"\\n产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "filename": "PRD_v1.docx",
+        "content": "\n产品需求 V1.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\n"
+      },
+      "isError": false
+    },
+    "mcp_is_error": false,
+    "latency": 0.005861
+  },
+  {
+    "timestamp": "2026-12-05T10:00:30.586893+00:00",
+    "operation": "tools/call",
+    "tool_name": "read_file",
+    "arguments": {
+      "filename": "PRD_v2.docx"
+    },
+    "tool_call_id": "call_01_ubzL6N9ZHjTS6HhT5eeJ0383",
+    "parameter_valid": true,
+    "dispatched": true,
+    "success": true,
+    "result": {
+      "success": true,
+      "filename": "PRD_v2.docx",
+      "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+    },
+    "raw_mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": true, \"filename\": \"PRD_v2.docx\", \"content\": \"\\n产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "filename": "PRD_v2.docx",
+        "content": "\n产品需求 V2.0\n\nR01 用户登录\nR02 用户注册\nR03 个人资料管理\nR04 文件上传\nR05 文件下载\nR06 文件搜索\nR07 文件预览\nR08 权限管理\nR09 文件分类\nR10 文件删除\nR11 操作日志\nR12 用户反馈\nR13 批量导出\nR14 高级搜索筛选\nR15 异常操作提示\n"
+      },
+      "isError": false
+    },
+    "mcp_is_error": false,
+    "latency": 0.010829
+  },
+  {
+    "timestamp": "2026-12-05T10:00:32.780484+00:00",
+    "operation": "close",
+    "success": true,
+    "latency": 7.057589399977587
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+  "timestamp": "2026-12-04T14:27:55.196607+00:00",
+  "started_at": "2026-12-04T14:27:55.196607+00:00",
+  "actual_model_name": null,
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T08",
+  "category": "extraction",
+  "prompt_version": "A",
+  "task_success": null,
+  "auto_task_success": null,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 0.0,
+  "required_tool_coverage": 0.0,
+  "successful_required_tool_coverage": 0.0,
+  "tool_execution_success_rate": null,
+  "latency": 792.655382,
+  "api_latency": 792.636668,
+  "tool_latency": 0,
+  "model_response_latency": 792.636668,
+  "prompt_tokens": null,
+  "completion_tokens": null,
+  "total_tokens": null,
+  "tool_call_count": 0,
+  "usage_complete": false,
+  "failure_type": "review_pending",
+  "status": "api_error",
+  "error": "deepseek: api_error: APIConnectionError; HTTP=None; Connection error.",
+  "answer": "",
+  "raw_tool_logs": "[]",
+  "expected_keywords": "[\"8\"]",
+  "matched_keywords": "[]",
+  "review_status": "pending",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 0,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": null,
+  "final_score": null,
+  "review_required": true,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "搜索体验:count",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "field": "summary_basis",
+      "status": "missing",
+      "evidence": ""
+    }
+  ],
+  "standard_answer_field_coverage": 0.0,
+  "tool_call_audits": [],
+  "tool_schema_validity_rate": null,
+  "tool_target_relevance_rate": null,
+  "required_tool_evidence": {
+    "read_file": false
+  },
+  "source_read_evidence": {
+    "用户反馈.xlsx": false
+  },
+  "retrieval_evidence": {},
+  "source_read_coverage": 0.0,
+  "artifact_evidence": {},
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured; usage_incomplete_or_partial"
+  },
+  "offline_only": true,
+  "revision_source_sha256": {
+    "src/structured_evaluation.py": "c50de7d6b086b5156717c11d65921d93ed6ec8db35b17c9da1b6b212334ffd61",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/regrade_baseline.py": "238b704c0c1373c739297507cd9351b9de278b5016b3ccd3f4f4de665ff1b8d0"
+  },
+  "original_score_path": "tasks/T08/score.json"
+}

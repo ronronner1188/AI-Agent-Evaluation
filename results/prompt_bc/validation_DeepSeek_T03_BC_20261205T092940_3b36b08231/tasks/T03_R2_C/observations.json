@@ -1,0 +1,163 @@
+{
+  "final_score": null,
+  "review_status": "pending",
+  "connection_error": false,
+  "extra_writes": [],
+  "t03": {
+    "search_found_all": true,
+    "search_matches": [
+      "PRD_v1.docx",
+      "PRD_v2.docx",
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "用户反馈.xlsx"
+    ],
+    "final_list_complete": true,
+    "final_matching_names": [
+      "PRD_v1.docx",
+      "PRD_v2.docx",
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "用户反馈.xlsx"
+    ],
+    "textual_tool_marker": false,
+    "found_all_but_no_list": false
+  },
+  "delivery_evidence": {
+    "listed": [],
+    "missing": [
+      "PRD_v1.docx",
+      "PRD_v2.docx",
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "用户反馈.xlsx"
+    ],
+    "extra": [],
+    "automatic_main_list_correct": false,
+    "finish_reason": "stop",
+    "final_text_tool_marker": false,
+    "text_marker_rounds": [],
+    "final_structured_tool_calls": 0,
+    "unexecuted_structured_tool_calls": 0
+  },
+  "search_evidence": {
+    "first_complete": {
+      "round": 1,
+      "tool_call_id": "call_00_1rZCbATxupXfrCm4Tsqa0270"
+    },
+    "successful_reads": {
+      "PRD_v1.docx": {
+        "round": 3,
+        "tool_call_id": "call_00_n4QhFzoF9Iqx0hwpzGbq9944"
+      },
+      "PRD_v2.docx": {
+        "round": 3,
+        "tool_call_id": "call_01_PQ3L4o2yaCYcbc03xonm2277"
+      },
+      "会议纪要_1101.docx": {
+        "round": 3,
+        "tool_call_id": "call_02_6c46d51VSzPyoQumN2QQ6909"
+      },
+      "会议纪要_1105.docx": {
+        "round": 3,
+        "tool_call_id": "call_03_AUMk3SCjjM9rvNWStsLx2559"
+      },
+      "用户反馈.xlsx": {
+        "round": 3,
+        "tool_call_id": "call_04_z92qfZUx2yy5JzhycWgc3510"
+      }
+    },
+    "searches": [
+      {
+        "round": 1,
+        "tool_call_id": "call_00_1rZCbATxupXfrCm4Tsqa0270",
+        "query": "搜索",
+        "files": [
+          "PRD_v1.docx",
+          "PRD_v2.docx",
+          "会议纪要_1101.docx",
+          "会议纪要_1105.docx",
+          "用户反馈.xlsx"
+        ],
+        "new_sources": [
+          "PRD_v1.docx",
+          "PRD_v2.docx",
+          "会议纪要_1101.docx",
+          "会议纪要_1105.docx",
+          "用户反馈.xlsx"
+        ],
+        "new_matching": [
+          "PRD_v1.docx",
+          "PRD_v2.docx",
+          "会议纪要_1101.docx",
+          "会议纪要_1105.docx",
+          "用户反馈.xlsx"
+        ],
+        "success": true,
+        "category": "new",
+        "after_first_complete": false
+      },
+      {
+        "round": 1,
+        "tool_call_id": "call_01_F6YsLgAD4MslhlXolfnb9390",
+        "query": "搜索功能",
+        "files": [
+          "会议纪要_1101.docx",
+          "会议纪要_1105.docx"
+        ],
+        "new_sources": [],
+        "new_matching": [],
+        "success": true,
+        "category": "seen",
+        "after_first_complete": true
+      },
+      {
+        "round": 2,
+        "tool_call_id": "call_00_eIlYIXzFgglDJwQlosUB2444",
+        "query": "PRD",
+        "files": [
+          "PRD_v1.docx",
+          "PRD_v2.docx"
+        ],
+        "new_sources": [],
+        "new_matching": [],
+        "success": true,
+        "category": "seen",
+        "after_first_complete": true
+      },
+      {
+        "round": 2,
+        "tool_call_id": "call_01_wxOfuOqCb44XEKtwxhLx9824",
+        "query": "会议纪要",
+        "files": [
+          "会议纪要_1101.docx",
+          "会议纪要_1105.docx"
+        ],
+        "new_sources": [],
+        "new_matching": [],
+        "success": true,
+        "category": "seen",
+        "after_first_complete": true
+      },
+      {
+        "round": 2,
+        "tool_call_id": "call_02_HASzTDuzeHeszX9qjifc2230",
+        "query": "用户反馈",
+        "files": [
+          "PRD_v1.docx",
+          "PRD_v2.docx",
+          "用户反馈.xlsx"
+        ],
+        "new_sources": [],
+        "new_matching": [],
+        "success": true,
+        "category": "seen",
+        "after_first_complete": true
+      }
+    ],
+    "requests_after_first_complete": 3,
+    "searches_after_first_complete": 4,
+    "new_sources_after_first_complete": [],
+    "new_matching_after_first_complete": []
+  }
+}

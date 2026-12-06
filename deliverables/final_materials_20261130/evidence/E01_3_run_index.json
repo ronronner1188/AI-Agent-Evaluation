@@ -1,0 +1,20 @@
+{
+  "experiment_id": "20261130T095513_37ead7991e",
+  "experiment_directory": "D:\\AI-Agent-Evaluation\\results\\smoke_round1_20261130_01\\experiments\\20261130T095513_37ead7991e",
+  "case_ids": [
+    "T01",
+    "T06",
+    "T09",
+    "T16",
+    "T19"
+  ],
+  "prompt_version": "B",
+  "providers": [
+    "deepseek",
+    "qwen"
+  ],
+  "request_count": 46,
+  "finished_at": "2026-11-30T09:56:16.573810+00:00",
+  "paused": true,
+  "next_action": "Wait for explicit user authorization before more API requests."
+}

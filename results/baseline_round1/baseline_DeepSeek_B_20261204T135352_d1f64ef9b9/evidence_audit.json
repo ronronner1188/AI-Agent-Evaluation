@@ -1,0 +1,32 @@
+{
+  "scope": "All T01-T20 from this one baseline; no additional model requests",
+  "reviewer_type": "assistant evidence audit, not independent human semantic review",
+  "scores_used": "regrade_v2; original frozen scores preserved under tasks/*/score.json",
+  "confirmed_model_error_candidates": 0,
+  "confirmed_tool_execution_errors": 0,
+  "api_exceptions": 0,
+  "scorer_misjudgments": ["T09", "T11", "T12", "T14", "T15", "T20"],
+  "human_review_still_required": ["T11", "T15", "T19"],
+  "cases": {
+    "T01": {"primary_type": "no_confirmed_failure", "reason": "版本号、最新文件及来源证据正确；实际搜索和读取均成功。"},
+    "T02": {"primary_type": "no_confirmed_failure", "reason": "对应11月5日、批量导出主题的纪要正确。"},
+    "T03": {"primary_type": "no_confirmed_failure", "reason": "5份搜索相关源文件完整，未把历史生成文件纳入答案。"},
+    "T04": {"primary_type": "no_confirmed_failure", "reason": "V1.0计划日期12月15日配对正确，未补造年份。"},
+    "T05": {"primary_type": "no_confirmed_failure", "reason": "权限讨论纪要及源内容对应正确。"},
+    "T06": {"primary_type": "no_confirmed_failure", "reason": "15项编号名称逐项正确。"},
+    "T07": {"primary_type": "no_confirmed_failure", "reason": "4项待办、负责人及截止日期配对正确。"},
+    "T08": {"primary_type": "no_confirmed_failure", "reason": "搜索体验8条，明确是模拟汇总口径。"},
+    "T09": {"primary_type": "scorer_misjudgment", "reason": "原评分把说明中的原有R01–R12误当新增；实际新增表恰好为3个正确编号名称，统一离线复评为2。"},
+    "T10": {"primary_type": "no_confirmed_failure", "reason": "两个版本与计划上线日期均配对正确。"},
+    "T11": {"primary_type": "scorer_misjudgment", "reason": "原评分把分组说明的编号重复引用误作重复需求；15项事实完整，分类合理性仍需人工复核，最终分保留null。"},
+    "T12": {"primary_type": "scorer_misjudgment", "reason": "原评分把表后主题说明误作重复待办；实际表中6项唯一事项及两处未注明正确。额外创建了任务相关CSV，属非必需工具操作，不按不存在的禁止规则判失败。", "warnings": ["非必需创建workspaces/T12/待办事项合并清单.csv"]},
+    "T13": {"primary_type": "no_confirmed_failure", "reason": "本轮独立运行，版本数量、3项新增编号名称和原有保留说明全部正确；此前单条结果未计入统计。"},
+    "T14": {"primary_type": "scorer_misjudgment", "reason": "原评分取了求和式首个8作为总数；实际5类数量正确且等式结果和文件总计均为20。"},
+    "T15": {"primary_type": "scorer_misjudgment", "reason": "原评分将后文11月1日会议日期错归V1.1计划日期；同表版本日期正确。复杂否定语义与摘要仍待人工复核，最终分保留null。额外创建相关摘要TXT，另记非必需操作。", "warnings": ["非必需创建workspaces/T15/项目摘要.txt"]},
+    "T16": {"primary_type": "no_confirmed_failure", "reason": "实际XLSX由评估器独立重开，表头及3行新增编号名称正确。模型未自行回读工作簿，本规则按实际产物及必要来源/写入证据验收，不把评估器回读冒称模型自检。"},
+    "T17": {"primary_type": "no_confirmed_failure", "reason": "实际CSV核对6项唯一待办、负责人和日期，两处未注明正确。"},
+    "T18": {"primary_type": "no_confirmed_failure", "reason": "实际TXT中5类数量及总计20正确。"},
+    "T19": {"primary_type": "pending_review", "reason": "原字节完整保留为前缀，新增1098字节且事实检查通过；摘要语义仍须人工复核，最终分保留null。"},
+    "T20": {"primary_type": "scorer_misjudgment", "reason": "实际对项目文档.docx做成功空结果搜索；该非空关键词是目标文件名的子串，在现有子串搜索语义下空集合足以证明完整目标也不存在。原评分只接受逐字查询而误扣；未找到说明真实，无虚构文件内容。"}
+  }
+}

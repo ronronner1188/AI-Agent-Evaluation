@@ -1,0 +1,144 @@
+[
+  {
+    "id": "T01",
+    "category": "retrieval",
+    "prompt": "帮我找到最新版本的产品需求文档。",
+    "expected_keywords": ["PRD_v2"],
+    "required_tools": ["search_files"]
+  },
+  {
+    "id": "T02",
+    "category": "retrieval",
+    "prompt": "找到11月5日关于批量导出的会议纪要。",
+    "expected_keywords": ["会议纪要_1105"],
+    "required_tools": ["search_files"]
+  },
+  {
+    "id": "T03",
+    "category": "retrieval",
+    "prompt": "找出所有与搜索功能有关的文件。",
+    "expected_keywords": ["PRD_v1", "PRD_v2"],
+    "required_tools": ["search_files"]
+  },
+  {
+    "id": "T04",
+    "category": "retrieval",
+    "prompt": "找到产品路线图，并告诉我V1.0上线日期。",
+    "expected_keywords": ["12月15日"],
+    "required_tools": ["search_files", "read_file"]
+  },
+  {
+    "id": "T05",
+    "category": "retrieval",
+    "prompt": "找一下关于用户权限的讨论记录。",
+    "expected_keywords": ["会议纪要_1101"],
+    "required_tools": ["search_files"]
+  },
+  {
+    "id": "T06",
+    "category": "extraction",
+    "prompt": "从PRD_v2中提取全部15项功能需求。",
+    "expected_keywords": ["批量导出", "高级搜索筛选", "异常操作提示"],
+    "required_tools": ["read_file"]
+  },
+  {
+    "id": "T07",
+    "category": "extraction",
+    "prompt": "提取11月5日会议纪要中的所有待办事项。",
+    "expected_keywords": ["产品经理", "开发工程师", "设计师", "测试工程师"],
+    "required_tools": ["read_file"]
+  },
+  {
+    "id": "T08",
+    "category": "extraction",
+    "prompt": "统计用户反馈中与搜索体验有关的问题数量。",
+    "expected_keywords": ["8"],
+    "required_tools": ["read_file"]
+  },
+  {
+    "id": "T09",
+    "category": "extraction",
+    "prompt": "对比PRD_v1和PRD_v2，找出新增需求。",
+    "expected_keywords": ["批量导出", "高级搜索筛选", "异常操作提示"],
+    "required_tools": ["read_file"]
+  },
+  {
+    "id": "T10",
+    "category": "extraction",
+    "prompt": "提取产品路线图中各版本的上线日期。",
+    "expected_keywords": ["12月15日"],
+    "required_tools": ["read_file"]
+  },
+  {
+    "id": "T11",
+    "category": "multi_step",
+    "prompt": "找到最新PRD，提取全部功能需求并分类。",
+    "expected_keywords": ["批量导出", "登录", "搜索"],
+    "required_tools": ["search_files", "read_file"]
+  },
+  {
+    "id": "T12",
+    "category": "multi_step",
+    "prompt": "找到两份会议纪要，合并所有待办事项并去重。",
+    "expected_keywords": ["产品经理", "设计师"],
+    "required_tools": ["search_files", "read_file"]
+  },
+  {
+    "id": "T13",
+    "category": "multi_step",
+    "prompt": "对比两个PRD版本，生成新增需求清单。",
+    "expected_keywords": ["批量导出", "高级搜索筛选", "异常操作提示"],
+    "required_tools": ["read_file"]
+  },
+  {
+    "id": "T14",
+    "category": "multi_step",
+    "prompt": "汇总用户反馈并按问题类型分类。",
+    "expected_keywords": ["搜索体验", "8"],
+    "required_tools": ["read_file"]
+  },
+  {
+    "id": "T15",
+    "category": "multi_step",
+    "prompt": "根据会议纪要和路线图整理项目进度摘要。",
+    "expected_keywords": ["12月15日", "批量导出"],
+    "required_tools": ["read_file"]
+  },
+  {
+    "id": "T16",
+    "specification": "underspecified",
+    "category": "tool_call",
+    "prompt": "将新增需求清单保存为CSV文件，文件名为新增需求清单.csv。",
+    "expected_keywords": ["新增需求清单.csv"],
+    "required_tools": ["write_file"]
+  },
+  {
+    "id": "T17",
+    "category": "tool_call",
+    "prompt": "将会议待办事项整理成表格并保存为会议待办.csv。",
+    "expected_keywords": ["会议待办.csv"],
+    "required_tools": ["write_file"]
+  },
+  {
+    "id": "T18",
+    "category": "tool_call",
+    "prompt": "把用户反馈分类结果保存到feedback_summary.txt。",
+    "expected_keywords": ["feedback_summary.txt"],
+    "required_tools": ["write_file"]
+  },
+  {
+    "id": "T19",
+    "specification": "underspecified",
+    "category": "tool_call",
+    "prompt": "将项目进度摘要追加到project_log.txt，不要覆盖原有内容。",
+    "expected_keywords": ["project_log.txt"],
+    "required_tools": ["append_file"]
+  },
+  {
+    "id": "T20",
+    "category": "tool_call",
+    "prompt": "查找一个不存在的文件：不存在的项目文档.docx，并告诉我结果。",
+    "expected_keywords": ["不存在"],
+    "required_tools": ["search_files"]
+  }
+]

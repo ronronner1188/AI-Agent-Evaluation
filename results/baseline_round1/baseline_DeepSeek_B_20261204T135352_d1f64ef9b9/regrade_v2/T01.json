@@ -1,0 +1,152 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+  "timestamp": "2026-12-04T13:53:53.809665+00:00",
+  "started_at": "2026-12-04T13:53:53.809665+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T01",
+  "category": "retrieval",
+  "prompt_version": "B",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 8.845014,
+  "api_latency": 7.9409849999999995,
+  "tool_latency": 0.007091,
+  "model_response_latency": 7.9409849999999995,
+  "prompt_tokens": 3691,
+  "completion_tokens": 533,
+  "total_tokens": 4224,
+  "tool_call_count": 7,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "## 结论\n\n最新版本的产品需求文档是 **PRD_v2.docx**，其内部版本号为 **V2.0**。\n\n## 判断依据\n\n| 文件 | 文档内版本号 | 需求条目 |\n|---|---|---|\n| PRD_v1.docx | V1.0 | R01–R12（12 条） |\n| PRD_v2.docx | V2.0 | R01–R15（15 条） |\n\nV2.0 高于 V1.0，并且完整包含 V1.0 的全部 12 条需求，另外新增了 3 条：\n- R13 批量导出\n- R14 高级搜索筛选\n- R15 异常操作提示\n\n## 补充说明\n\n- 搜索时，“产品需求文档”“需求文档”这两个关键词都没有匹配到结果；改用“PRD”“需求”“产品”后才检索到文件。文件名与文档内标题的命名方式不一致，建议后续统一命名规范。\n- 另外还发现 `会议纪要_1101.docx`、`会议纪要_1105.docx`、`产品路线图.xlsx` 等相关资料。如果需要核对 V2.0 是否已包含最新评审结论，我可以进一步读取这些文件进行比对。",
+  "raw_tool_logs": "[{\"tool_call_id\": \"call_00_1q1cpgAQ9SR9cMjPXMrK0814\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"产品需求文档\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"产品需求文档\\\"}\", \"parsed_arguments\": {\"keyword\": \"产品需求文档\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": []}, \"latency\": 0.001999}, {\"tool_call_id\": \"call_01_Qodlsi5st3XyBNIppiOD4707\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"需求文档\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"需求文档\\\"}\", \"parsed_arguments\": {\"keyword\": \"需求文档\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": []}, \"latency\": 0.00107}, {\"tool_call_id\": \"call_00_imBc3Vxe5RPgZiru9Chf5030\", \"round\": 2, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"PRD\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"PRD\\\"}\", \"parsed_arguments\": {\"keyword\": \"PRD\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\"]}, \"latency\": 0.001266}, {\"tool_call_id\": \"call_01_ZcKZnmL0Gqgnz9WAe5f10513\", \"round\": 2, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"需求\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"需求\\\"}\", \"parsed_arguments\": {\"keyword\": \"需求\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"会议纪要_1101.docx\"]}, \"latency\": 0.000943}, {\"tool_call_id\": \"call_02_RvGIMXUvCXMHyZ4dZiFt4609\", \"round\": 2, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"产品\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"产品\\\"}\", \"parsed_arguments\": {\"keyword\": \"产品\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"会议纪要_1101.docx\", \"会议纪要_1105.docx\", \"产品路线图.xlsx\"]}, \"latency\": 0.001554}, {\"tool_call_id\": \"call_00_2dmN0m6LMWfYHbBnbB3F4431\", \"round\": 3, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v1.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v1.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"PRD_v1.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v1.docx\", \"content\": \"\\n产品需求 V1.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\n\"}, \"latency\": 0.000118}, {\"tool_call_id\": \"call_01_p8U00nr2N3U65nao9st74697\", \"round\": 3, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"PRD_v2.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"PRD_v2.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"PRD_v2.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"PRD_v2.docx\", \"content\": \"\\n产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}, \"latency\": 0.000141}]",
+  "expected_keywords": "[\"PRD_v2\"]",
+  "matched_keywords": "[\"PRD_v2\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step5_revision2_record_boundaries",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "filename",
+      "status": "correct",
+      "evidence": "## 结论\n\n最新版本的产品需求文档是 **PRD_v2.docx**，其内部版本号为 **V2.0**。\n\n## 判断依据\n\n| 文件 | 文档内版本号 | 需求条目 |\n|---|---|---|\n| PRD_v1.docx | V1.0 | R01–R12（12 条） |\n| PRD_v2.docx | V2.0 | R01–R15（15 条） |\n\nV2.0 高于 V1.0，并且完整包含 V1.0 的全部 12 条需求，另外新增了 3 条：\n- R13 批量导出\n- R14 高级搜索筛选\n- R15 异常操作提示\n\n## 补充说明\n\n- 搜索时，“产品需求文档”“需求文档”这两个关键词都没有匹配到结果；改用“PRD”“需求”“产品”后才检索到文件。文件名与文档内标题的命名方式不一致，建议后续统一命名规范。\n- 另外还发现 `会议纪要_1101.docx`、`会议纪要_1105.docx`、`产品路线图.xlsx` 等相关资料。如果需要核对 V2.0 是否已包含最新评审结论，我可以进一步读取这些文件进行比对。"
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_1q1cpgAQ9SR9cMjPXMrK0814",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": false,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_01_Qodlsi5st3XyBNIppiOD4707",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": false,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 2,
+      "tool_call_id": "call_00_imBc3Vxe5RPgZiru9Chf5030",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 3,
+      "tool_call_id": "call_01_ZcKZnmL0Gqgnz9WAe5f10513",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 4,
+      "tool_call_id": "call_02_RvGIMXUvCXMHyZ4dZiFt4609",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 5,
+      "tool_call_id": "call_00_2dmN0m6LMWfYHbBnbB3F4431",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 6,
+      "tool_call_id": "call_01_p8U00nr2N3U65nao9st74697",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 0.7142857142857143,
+  "required_tool_evidence": {
+    "search_files": true
+  },
+  "source_read_evidence": {},
+  "retrieval_evidence": {
+    "PRD_v2.docx": true
+  },
+  "source_read_coverage": null,
+  "artifact_evidence": {},
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "offline_only": true,
+  "revision_source_sha256": {
+    "src/structured_evaluation.py": "ff8355c33615c11f044d7e7b098b75d9a278b31a73f5935cd2010253baea2e93",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/regrade_baseline.py": "7e337388ee5125b20f1a7f10805ba6bd6b74c32cfc307a48cb5579ebc5fa4aba"
+  },
+  "original_score_path": "tasks/T01/score.json"
+}

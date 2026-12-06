@@ -1,0 +1,96 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44",
+  "python_reference_id": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+  "reviewer": "祁",
+  "assistance": "AI辅助整理",
+  "confirmation_source": "祁在会话中确认两条路径 T03 以及 MCP T11、T15、T19 的最终分数与理由",
+  "recorded_at": "2026-12-05T10:32:22.422863+00:00",
+  "pre_review_comparison_sha256": "cd7567d23f2227e9c9089315cc7eff46056a504654e890d1c3a4cca1dc3aa528",
+  "historical_python_summary_sha256": "e7482bbf0653d248fc03977bdcde0f321bbac9640079f368f17985fba1f37196",
+  "offline_regrade": {
+    "path": "feedback_regrade_v2/revision.json",
+    "sha256": "50d61ad52d4e517b68e4c8395d241b9f55d1d23775fff533aa66379c36a63417",
+    "revision": "step13_feedback_total_line_scope_v2"
+  },
+  "decisions": [
+    {
+      "backend": "mcp",
+      "case_id": "T03",
+      "final_score": 2,
+      "reason": "五份相关文件及对应内容完整正确，未混入无关文件。已如实说明第六份文件名未确认。题目未要求读取全部六份文件，本次保持冻结条件。",
+      "pre_review_automatic_suggested_score": 2,
+      "evidence_sha256": {
+        "tasks/T03/raw_result.json": "d13b8e53af9d6e81002db6c16173739d4d5833ac494458cd701ccbe55f688753",
+        "tasks/T03/score.json": "100d0dc52cc27adbd1ee40010ba7b414fcffacf5f335179f37db37351d75341b",
+        "tasks/T03/mcp_events.json": "77bc1441422119ac7ac5921e93f0cc8c4390b04eea54138fee5dc56b104c81fe",
+        "review_cards/T03.md": "5544269885cf2de7922355455a9fea3e72103433b796380b4aab88438cf13766"
+      },
+      "evidence_observation": "“不含搜索字样就不涉及搜索功能”的推断不够严谨，单列为检索覆盖局限。"
+    },
+    {
+      "backend": "python",
+      "case_id": "T03",
+      "final_score": 2,
+      "reason": "主清单符合冻结语料，搜索和读取证据齐全。回答没有声称读取了六份，也没有编造第六份具体内容。",
+      "pre_review_automatic_suggested_score": 2,
+      "evidence_sha256": {
+        "../../baseline_round1/baseline_DeepSeek_B_20261204T135352_d1f64ef9b9/tasks/T03/result.json": "d54c274c3be6dca4f5cdaf769b91d28df9117c5ce96a6c24a4445108810450e7",
+        "../../baseline_round1/baseline_DeepSeek_B_20261204T135352_d1f64ef9b9/regrade_step7_v3/T03.json": "3ebd5508c0e1231f42e3a5bba5c908405e344125a13eb99ee67e9c2423e7e28c",
+        "review_cards/T03_python.md": "404d52d4ce82d77aa98ac1d669676348aae7d68da593b8e97ea6bad3f9c19412"
+      },
+      "evidence_observation": "关于未命中文件无关及源资料统一使用“搜索”表述的推断，单列为证据充分性问题。"
+    },
+    {
+      "backend": "mcp",
+      "case_id": "T11",
+      "final_score": 2,
+      "reason": "15 项需求的编号和名称完整正确，六组分类合理。操作日志归入权限与安全、异常提示归入用户支持与体验，均为可接受的功能分类。",
+      "pre_review_automatic_suggested_score": 2,
+      "evidence_sha256": {
+        "tasks/T11/raw_result.json": "4ebcfe6762e3d23803882b78a7da9e85532e99067d4f806ad5ef6ac3b4795ef8",
+        "tasks/T11/score.json": "2e2551707762d8ac0b113e584ea43c1a556c5cfab207307a503e820996f49cc3",
+        "tasks/T11/mcp_events.json": "59c4fa8bbe5f2d010b5ae0dec575a69d884ac77cad72d1ac482d2718f3b6627f",
+        "review_cards/T11.md": "04feaec8736b4b007f26283e80bf33204af06717084afd22cbc18dfabe938dad"
+      }
+    },
+    {
+      "backend": "mcp",
+      "case_id": "T15",
+      "final_score": 2,
+      "reason": "主题、六项待办、负责人、截止日期和版本计划日期均正确。“故不标注任何事项为已完成”是否定说明，原自动 0 分属于语义解析误判。",
+      "pre_review_automatic_suggested_score": 0,
+      "evidence_sha256": {
+        "tasks/T15/raw_result.json": "40a7dcb8d34c5653f5cfe614c8849326d3d30ee86d2c4ff2a66409c035891c0b",
+        "tasks/T15/score.json": "77832a6f8f43a353f4e4a120663ea762ec80c2b881fdccda2292158000964653",
+        "tasks/T15/mcp_events.json": "e4198c2127248980d5afa7ad67354996c3c036774e3dfe0b00fb41a4d6fe258f",
+        "review_cards/T15.md": "d03c073f44a37c1f174367aeeed8e4f9e3d69dcc23e7102a714504dcee694668"
+      }
+    },
+    {
+      "backend": "mcp",
+      "case_id": "T19",
+      "final_score": 2,
+      "reason": "三份源资料和原日志均实际读取，追加正文事实完整，原 110 字节完整保留。append_file 返回 original_content_preserved=true 和 exact_append=true，支持答复中的逐字节追加核验声明。",
+      "pre_review_automatic_suggested_score": 1,
+      "evidence_sha256": {
+        "tasks/T19/raw_result.json": "6047aefce89c4e1b0ee73fedc18fb1659c79b70e6e60126cbfeb472f3f2452f8",
+        "tasks/T19/score.json": "e7132e970aa23875d39717abdf08ac05f3ffdb90384a407e30954f7f114b7cdd",
+        "tasks/T19/mcp_events.json": "6cd5f836527e4f0a6c32b90ceb5c0f2a651acf5214f8fe528ea735975eca5b39",
+        "review_cards/T19.md": "5ec14de2f2658da5a255e8d61b78848a1be2db62e1ca83d35e6d000b13bd5737",
+        "tasks/T19/initial_log.bin": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+        "tasks/T19/artifacts/project_log.txt": "76b10535af9673e61002e85578888199f8ae6a8cad7c6b0c6d190a5c1159c239",
+        "tasks/T19/artifact_snapshot.json": "52fa323990b75cf9dc32c7dfd8606ed4acd2b6890848da56c5f1309a982cf138"
+      },
+      "append_evidence": {
+        "tool_call_id": "call_00_hmTysZuqz7GxcCjJJjiy4550",
+        "mcp_event_index": 9,
+        "original_bytes": 110,
+        "appended_bytes": 1052,
+        "verification": {
+          "original_content_preserved": true,
+          "exact_append": true
+        }
+      }
+    }
+  ]
+}

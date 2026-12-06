@@ -1,0 +1,12 @@
+{
+  "experiment_id": "20261130T095513_37ead7991e",
+  "task_records": 10,
+  "business_requests": 38,
+  "connection_requests": 8,
+  "raw_sdk_responses": 46,
+  "tool_errors": 0,
+  "equal_initial_messages_and_tools": true,
+  "token_totals_match_raw_usage": true,
+  "known_secret_scan_passed": true,
+  "api_calls_by_audit_script": 0
+}

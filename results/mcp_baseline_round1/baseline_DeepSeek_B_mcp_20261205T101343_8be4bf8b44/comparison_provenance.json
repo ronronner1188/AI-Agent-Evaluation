@@ -1,0 +1,17 @@
+{
+  "model_api_requests_in_analysis": 0,
+  "implementations": {
+    "mcp_baseline_report.py": "3b4c9b78521e65257104130fd2b506712f7b104dfaf5d26ac08e09f1458a67ad",
+    "regrade_mcp_counts.py": "60cca7af98cf75d5e96e81f61b29a5f73c5e1e4295705abf7be6524ba065c812"
+  },
+  "shared_revision": "step7_revision3_table_fields",
+  "offline_revision_manifest_sha256": "50d61ad52d4e517b68e4c8395d241b9f55d1d23775fff533aa66379c36a63417",
+  "semantic_review_notes_sha256": "ee982546bc1f987a178794dc9f4324129a454fd37d28ba17f107e3e46d3e9ce0",
+  "verified": {
+    "tasks": 20,
+    "model_requests": 64,
+    "mcp_tool_calls": 74,
+    "direct_tool_calls": 0,
+    "process_exits": 20
+  }
+}

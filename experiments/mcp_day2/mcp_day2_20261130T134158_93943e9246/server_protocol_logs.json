@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "offline_real_mcp",
+    "tool": "search_files",
+    "arguments": {
+      "keyword": "PRD"
+    },
+    "mcp_response": {
+      "meta": null,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\": false, \"error_code\": \"TOOL_EXECUTION_ERROR\", \"error\": \"文件执行失败，未确认完成；详情请检查受控服务器环境\"}",
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "structuredContent": {
+        "success": false,
+        "error_code": "TOOL_EXECUTION_ERROR",
+        "error": "文件执行失败，未确认完成；详情请检查受控服务器环境"
+      },
+      "isError": true
+    }
+  }
+]

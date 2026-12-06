@@ -1,0 +1,75 @@
+{
+  "acceptance_id": "mcp_step11_20261205T094717_b51bba9502",
+  "python": "3.13.16",
+  "dependencies": {
+    "mcp": "1.26.0",
+    "openpyxl": "3.1.5",
+    "jsonschema": "4.26.0",
+    "pydantic": "2.14.4",
+    "anyio": "4.16.0",
+    "pywin32": "312"
+  },
+  "execution": "local_mcp_stdio",
+  "model_api_requests": 0,
+  "workspace": "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\mcp_step11_20261205T094717_b51bba9502\\workspace",
+  "tool_timeout_seconds": 30,
+  "server_command": [
+    "D:\\AI-Agent-Evaluation\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "mcp_server.server",
+    "--root",
+    "D:\\AI-Agent-Evaluation\\experiments\\mcp_sandbox\\mcp_step11_20261205T094717_b51bba9502\\workspace",
+    "--mock-sources"
+  ],
+  "checks": [
+    {
+      "check": "initialize",
+      "passed": true,
+      "protocol_version": "2025-11-25",
+      "server_pid": 37904
+    },
+    {
+      "check": "discover_four_tools",
+      "passed": true
+    },
+    {
+      "check": "search_prd_and_read_six_original_sources",
+      "passed": true,
+      "matches": [
+        "PRD_v1.docx",
+        "PRD_v2.docx"
+      ]
+    },
+    {
+      "check": "empty_search_and_missing_read",
+      "passed": true
+    },
+    {
+      "check": "write_and_read_txt",
+      "passed": true
+    },
+    {
+      "check": "write_and_read_csv",
+      "passed": true
+    },
+    {
+      "check": "acceptance_error",
+      "passed": false,
+      "error": "MCPFailure('MCP_TRANSPORT_ERROR: Timed out while waiting for response to ClientRequest. Waited 30.0 seconds.')"
+    }
+  ],
+  "workspace_sha256": {
+    "project_log.txt": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+    "scratch.csv": "d4ece057fc4887a4d06915970807827d763bac81d807bf9ff5b40cfd15cba1da",
+    "scratch.txt": "b1fbd0d0052c394c5040fef5cda13a91de2711e10679f620c4cc9d5b411cbd97",
+    "scratch.xlsx": "7e942e1c7030673e50d86298cb87766771ba04cb234c8055a46e3d3df9322bfe"
+  },
+  "history": {
+    "unchanged": true,
+    "file_count": 1174,
+    "checked_at": "2026-12-05T09:47:50.400646+00:00"
+  }
+}

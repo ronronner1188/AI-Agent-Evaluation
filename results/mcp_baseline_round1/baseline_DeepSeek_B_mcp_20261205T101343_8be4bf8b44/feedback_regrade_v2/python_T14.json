@@ -1,0 +1,156 @@
+{
+  "arm": "python",
+  "case_id": "T14",
+  "before": {
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "standard_answer_checks": [
+      {
+        "field": "搜索体验:count",
+        "status": "correct",
+        "evidence": [
+          "| 搜索体验 | 8 |"
+        ]
+      },
+      {
+        "field": "文件上传:count",
+        "status": "correct",
+        "evidence": [
+          "| 文件上传 | 4 |"
+        ]
+      },
+      {
+        "field": "文件下载:count",
+        "status": "correct",
+        "evidence": [
+          "| 文件下载 | 3 |"
+        ]
+      },
+      {
+        "field": "权限管理:count",
+        "status": "correct",
+        "evidence": [
+          "| 权限管理 | 3 |"
+        ]
+      },
+      {
+        "field": "页面交互:count",
+        "status": "correct",
+        "evidence": [
+          "| 页面交互 | 2 |"
+        ]
+      },
+      {
+        "field": "总计:count",
+        "status": "correct",
+        "evidence": [
+          "总数核对**：8 + 4 + 3 + 3 + 2 = **20 条**，与文件标注的“",
+          "总计：20条”一致 ✅\n\n说明：该文件为模拟汇",
+          "总数据，仅含各类型条数与",
+          "总计，无明细记录，因此无法进一步交叉验证分类准确性。"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "scoring_version": "structured_v1",
+    "scoring_revision": "step7_revision3_table_fields",
+    "automatic_suggested_score": 2,
+    "final_score": 2,
+    "review_status": "automatic",
+    "review_required": false,
+    "human_review": null,
+    "task_success": 1,
+    "auto_task_success": 1,
+    "task_success_source": "structured_checks",
+    "standard_answer_checks": [
+      {
+        "field": "搜索体验:count",
+        "status": "correct",
+        "evidence": [
+          "| 搜索体验 | 8 |"
+        ]
+      },
+      {
+        "field": "文件上传:count",
+        "status": "correct",
+        "evidence": [
+          "| 文件上传 | 4 |"
+        ]
+      },
+      {
+        "field": "文件下载:count",
+        "status": "correct",
+        "evidence": [
+          "| 文件下载 | 3 |"
+        ]
+      },
+      {
+        "field": "权限管理:count",
+        "status": "correct",
+        "evidence": [
+          "| 权限管理 | 3 |"
+        ]
+      },
+      {
+        "field": "页面交互:count",
+        "status": "correct",
+        "evidence": [
+          "| 页面交互 | 2 |"
+        ]
+      },
+      {
+        "field": "总计:count",
+        "status": "correct",
+        "evidence": [
+          "总数核对**：8 + 4 + 3 + 3 + 2 = **20 条**，与文件标注的“",
+          "总计：20条”一致 ✅"
+        ]
+      }
+    ],
+    "standard_answer_field_coverage": 1.0,
+    "tool_call_audits": [
+      {
+        "index": 0,
+        "tool_call_id": "call_00_x6LgMOZ7Kmu1xez5Rehw2307",
+        "name": "search_files",
+        "schema_valid": true,
+        "target_relevant": true,
+        "execution_success": true,
+        "unsafe_path": false
+      },
+      {
+        "index": 1,
+        "tool_call_id": "call_00_zfTRVVwuDUO6M5XjISB30133",
+        "name": "read_file",
+        "schema_valid": true,
+        "target_relevant": true,
+        "execution_success": true,
+        "unsafe_path": false
+      }
+    ],
+    "tool_schema_validity_rate": 1.0,
+    "tool_target_relevance_rate": 1.0,
+    "tool_execution_success_rate": 1.0,
+    "required_tool_evidence": {
+      "read_file": true
+    },
+    "source_read_evidence": {
+      "用户反馈.xlsx": true
+    },
+    "retrieval_evidence": {},
+    "required_tool_coverage": 1.0,
+    "successful_required_tool_coverage": 1.0,
+    "source_read_coverage": 1.0,
+    "artifact_evidence": {},
+    "zero_score_evidence": [],
+    "failure_type": "none",
+    "automatic_limits": [
+      "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+      "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+    ]
+  },
+  "original_result_sha256": "2046c8575c2c854deb70ab7bcc1c611955bf1b85ee75b2c4f5687a4412a2951c",
+  "original_score_sha256": "fbbd714fa74a5f975e75e4fb20b6fe44622c82a4903d64b1e36dbeeb72faa3c6"
+}

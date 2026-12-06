@@ -1,0 +1,153 @@
+{
+  "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+  "timestamp": "2026-12-04T14:42:00.092486+00:00",
+  "started_at": "2026-12-04T14:42:00.092524+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T18",
+  "category": "tool_call",
+  "prompt_version": "A",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 5.827232,
+  "api_latency": 5.493062,
+  "tool_latency": 0.002906,
+  "model_response_latency": 5.493062,
+  "prompt_tokens": 2980,
+  "completion_tokens": 315,
+  "total_tokens": 3295,
+  "tool_call_count": 3,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "已完成。\n\n从 `用户反馈.xlsx` 读取到的汇总数据如下，并已保存到 `feedback_summary.txt`：\n\n| 问题类型 | 数量 |\n|---|---|\n| 搜索体验 | 8 条 |\n| 文件上传 | 4 条 |\n| 文件下载 | 3 条 |\n| 权限管理 | 3 条 |\n| 页面交互 | 2 条 |\n| **总计** | **20 条** |\n\n说明：文件中的总计为 20 条，与各项相加（8+4+3+3+2=20）一致，数据自洽。",
+  "raw_tool_logs": "[{\"tool_call_id\": \"call_00_L2x4PBxWu9QxexBQeWEV4645\", \"round\": 1, \"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"用户反馈\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"用户反馈\\\"}\", \"parsed_arguments\": {\"keyword\": \"用户反馈\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"files\": [\"PRD_v1.docx\", \"PRD_v2.docx\", \"用户反馈.xlsx\"]}, \"latency\": 0.001135}, {\"tool_call_id\": \"call_00_9diTWhaM4y1YfjzbEnVL4009\", \"round\": 2, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"用户反馈.xlsx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"用户反馈.xlsx\\\"}\", \"parsed_arguments\": {\"filename\": \"用户反馈.xlsx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"用户反馈.xlsx\", \"content\": \"\\n用户反馈统计：\\n\\n搜索体验：8条\\n文件上传：4条\\n文件下载：3条\\n权限管理：3条\\n页面交互：2条\\n\\n总计：20条\\n\"}, \"latency\": 7.3e-05}, {\"tool_call_id\": \"call_00_hgyry2w2ossDRtCLqPOK2401\", \"round\": 3, \"tool_name\": \"write_file\", \"arguments\": {\"filename\": \"feedback_summary.txt\", \"content\": \"用户反馈统计汇总\\n\\n问题类型及数量：\\n搜索体验：8条\\n文件上传：4条\\n文件下载：3条\\n权限管理：3条\\n页面交互：2条\\n\\n总计：20条\\n\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"feedback_summary.txt\\\", \\\"content\\\": \\\"用户反馈统计汇总\\\\n\\\\n问题类型及数量：\\\\n搜索体验：8条\\\\n文件上传：4条\\\\n文件下载：3条\\\\n权限管理：3条\\\\n页面交互：2条\\\\n\\\\n总计：20条\\\\n\\\"}\", \"parsed_arguments\": {\"filename\": \"feedback_summary.txt\", \"content\": \"用户反馈统计汇总\\n\\n问题类型及数量：\\n搜索体验：8条\\n文件上传：4条\\n文件下载：3条\\n权限管理：3条\\n页面交互：2条\\n\\n总计：20条\\n\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"feedback_summary.txt\", \"message\": \"文件创建成功\"}, \"latency\": 0.001698}]",
+  "expected_keywords": "[\"feedback_summary.txt\"]",
+  "matched_keywords": "[\"feedback_summary.txt\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step5_revision2_record_boundaries",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "搜索体验:count",
+      "status": "correct",
+      "evidence": [
+        "搜索体验：8条\n"
+      ]
+    },
+    {
+      "field": "文件上传:count",
+      "status": "correct",
+      "evidence": [
+        "文件上传：4条\n"
+      ]
+    },
+    {
+      "field": "文件下载:count",
+      "status": "correct",
+      "evidence": [
+        "文件下载：3条\n"
+      ]
+    },
+    {
+      "field": "权限管理:count",
+      "status": "correct",
+      "evidence": [
+        "权限管理：3条\n"
+      ]
+    },
+    {
+      "field": "页面交互:count",
+      "status": "correct",
+      "evidence": [
+        "页面交互：2条\n\n"
+      ]
+    },
+    {
+      "field": "总计:count",
+      "status": "correct",
+      "evidence": [
+        "总计：20条\n"
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_L2x4PBxWu9QxexBQeWEV4645",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_00_9diTWhaM4y1YfjzbEnVL4009",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 2,
+      "tool_call_id": "call_00_hgyry2w2ossDRtCLqPOK2401",
+      "name": "write_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 1.0,
+  "required_tool_evidence": {
+    "read_file": true,
+    "write_file": true
+  },
+  "source_read_evidence": {
+    "用户反馈.xlsx": true
+  },
+  "retrieval_evidence": {},
+  "source_read_coverage": 1.0,
+  "artifact_evidence": {
+    "status": "captured",
+    "filename": "feedback_summary.txt",
+    "sha256": "317c67c9f6c8fc1b8d9a6a0b3e370d2f630011682c2b91e8327d6fc1a4e92888",
+    "size_bytes": 167,
+    "text": "用户反馈统计汇总\n\n问题类型及数量：\n搜索体验：8条\n文件上传：4条\n文件下载：3条\n权限管理：3条\n页面交互：2条\n\n总计：20条\n"
+  },
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "frozen_scorer_sha256": "ff8355c33615c11f044d7e7b098b75d9a278b31a73f5935cd2010253baea2e93"
+}

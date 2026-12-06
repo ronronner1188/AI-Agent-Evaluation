@@ -1,0 +1,17 @@
+{
+  "20_saved_results": true,
+  "68_model_requests": true,
+  "fresh_prompt_B_contexts": true,
+  "original_results_scores_artifacts_unchanged": true,
+  "15_frozen_source_hashes_verified": true,
+  "no_configured_key_in_saved_JSON_or_source": true,
+  "charts_visually_inspected": true,
+  "final_tests": {
+    "discovered": 174,
+    "passed": 173,
+    "failed": 0,
+    "skipped": 1,
+    "skip_reason": "Windows symlink privilege unavailable"
+  },
+  "no_additional_live_experiments": true
+}

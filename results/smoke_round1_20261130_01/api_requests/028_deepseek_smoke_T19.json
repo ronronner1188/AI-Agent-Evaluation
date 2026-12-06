@@ -1,0 +1,328 @@
+{
+  "timestamp": "2026-11-30T09:55:40.433839+00:00",
+  "provider": "deepseek",
+  "phase": "smoke",
+  "case_id": "T19",
+  "messages": [
+    {
+      "role": "system",
+      "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+    },
+    {
+      "role": "user",
+      "content": "将项目进度摘要追加到project_log.txt，不要覆盖原有内容。"
+    },
+    {
+      "content": "我先查找该文件并读取现有内容，确认文件存在后再追加。",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_00_f0eVTG0amTN4PCwbducm8258",
+          "function": {
+            "arguments": "{\"keyword\": \"project_log\"}",
+            "name": "search_files"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_00_f0eVTG0amTN4PCwbducm8258",
+      "content": "{\"success\": true, \"files\": [\"project_log.txt\"]}"
+    },
+    {
+      "content": "",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_00_X7j9iau3VKpOXtafwk074816",
+          "function": {
+            "arguments": "{\"filename\": \"project_log.txt\"}",
+            "name": "read_file"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_00_X7j9iau3VKpOXtafwk074816",
+      "content": "{\"success\": true, \"filename\": \"project_log.txt\", \"content\": \"项目日志（模拟实验数据）\\n初始状态：需求评审已完成，待继续跟进开发与测试。\\n\"}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_files",
+        "description": "根据关键词搜索企业文件。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string",
+              "description": "搜索关键词"
+            }
+          },
+          "required": [
+            "keyword"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_file",
+        "description": "读取指定文件内容。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_file",
+        "description": "在模拟目录创建新TXT、CSV或真正的XLSX文件，不允许覆盖。filename只能是文件名。生成XLSX时content必须为CSV或制表符分隔文本，首行建议为列名。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "append_file",
+        "description": "向模拟目录内已有的TXT或CSV文件追加文本，保留原内容。filename只能是文件名，文件不存在时报错，不支持追加XLSX。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ]
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "status": "completed",
+  "response": {
+    "message": {
+      "content": "文件已确认存在。不过我需要先明确一点：\n\n**我目前没有\"项目进度摘要\"的具体内容。** 现有日志中只有初始状态（需求评审已完成，待跟进开发与测试），没有可提炼的进度信息，我也不会自行编造进度数据。\n\n请提供以下任一信息，我立即追加：\n1. 直接给出摘要文本（如：本周完成模块A开发，测试进度60%，风险：接口联调延期）；\n2. 或告知摘要来源文件（如周报、任务清单），我先搜索读取再提炼。\n\n确认后我将使用追加方式写入，保留原有两行内容不变。",
+      "role": "assistant"
+    },
+    "usage": {
+      "prompt_tokens": 790,
+      "completion_tokens": 131,
+      "total_tokens": 921
+    },
+    "model_name": "deepseek-flash",
+    "latency": 1.936796,
+    "finish_reason": "stop"
+  },
+  "sdk_response": {
+    "id": "6674e4e8-dacf-459d-a45b-612b66b320cc",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "文件已确认存在。不过我需要先明确一点：\n\n**我目前没有\"项目进度摘要\"的具体内容。** 现有日志中只有初始状态（需求评审已完成，待跟进开发与测试），没有可提炼的进度信息，我也不会自行编造进度数据。\n\n请提供以下任一信息，我立即追加：\n1. 直接给出摘要文本（如：本周完成模块A开发，测试进度60%，风险：接口联调延期）；\n2. 或告知摘要来源文件（如周报、任务清单），我先搜索读取再提炼。\n\n确认后我将使用追加方式写入，保留原有两行内容不变。",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1796032541,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 131,
+      "prompt_tokens": 790,
+      "total_tokens": 921,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 150
+    }
+  },
+  "actual_model_name": "deepseek-flash",
+  "elapsed": 1.9368635999853723,
+  "request_parameters": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+      },
+      {
+        "role": "user",
+        "content": "将项目进度摘要追加到project_log.txt，不要覆盖原有内容。"
+      },
+      {
+        "content": "我先查找该文件并读取现有内容，确认文件存在后再追加。",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_f0eVTG0amTN4PCwbducm8258",
+            "function": {
+              "arguments": "{\"keyword\": \"project_log\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_00_f0eVTG0amTN4PCwbducm8258",
+        "content": "{\"success\": true, \"files\": [\"project_log.txt\"]}"
+      },
+      {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_X7j9iau3VKpOXtafwk074816",
+            "function": {
+              "arguments": "{\"filename\": \"project_log.txt\"}",
+              "name": "read_file"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_00_X7j9iau3VKpOXtafwk074816",
+        "content": "{\"success\": true, \"filename\": \"project_log.txt\", \"content\": \"项目日志（模拟实验数据）\\n初始状态：需求评审已完成，待继续跟进开发与测试。\\n\"}"
+      }
+    ],
+    "max_tokens": 2000,
+    "temperature": 0.1,
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_files",
+          "description": "根据关键词搜索企业文件。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "keyword": {
+                "type": "string",
+                "description": "搜索关键词"
+              }
+            },
+            "required": [
+              "keyword"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "description": "读取指定文件内容。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "write_file",
+          "description": "在模拟目录创建新TXT、CSV或真正的XLSX文件，不允许覆盖。filename只能是文件名。生成XLSX时content必须为CSV或制表符分隔文本，首行建议为列名。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename",
+              "content"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "append_file",
+          "description": "向模拟目录内已有的TXT或CSV文件追加文本，保留原内容。filename只能是文件名，文件不存在时报错，不支持追加XLSX。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename",
+              "content"
+            ]
+          }
+        }
+      }
+    ],
+    "tool_choice": "auto"
+  }
+}

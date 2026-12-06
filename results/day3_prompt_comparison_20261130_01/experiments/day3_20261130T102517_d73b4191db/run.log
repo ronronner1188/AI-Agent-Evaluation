@@ -1,0 +1,41 @@
+2026-11-30T10:25:18.144681+00:00 deepseek_B_T01: START
+2026-11-30T10:25:23.322780+00:00 deepseek_B_T01: success=1; search=2; unnecessary=0; tools=4; verify=None; latency=5.140s; tokens=2857
+2026-11-30T10:25:23.332587+00:00 qwen_B_T01: START
+2026-11-30T10:25:32.576187+00:00 qwen_B_T01: success=1; search=2; unnecessary=0; tools=3; verify=None; latency=9.208s; tokens=3186
+2026-11-30T10:25:32.591489+00:00 deepseek_C_T01: START
+2026-11-30T10:25:37.378165+00:00 deepseek_C_T01: success=1; search=2; unnecessary=0; tools=5; verify=None; latency=4.755s; tokens=3355
+2026-11-30T10:25:37.390450+00:00 qwen_C_T01: START
+2026-11-30T10:25:41.210827+00:00 qwen_C_T01: success=0; search=1; unnecessary=0; tools=1; verify=None; latency=3.780s; tokens=1526
+2026-11-30T10:25:41.222793+00:00 qwen_B_T06: START
+2026-11-30T10:25:48.630999+00:00 qwen_B_T06: success=1; search=1; unnecessary=1; tools=2; verify=None; latency=7.355s; tokens=2278
+2026-11-30T10:25:48.644072+00:00 deepseek_C_T06: START
+2026-11-30T10:25:54.104170+00:00 deepseek_C_T06: success=1; search=1; unnecessary=0; tools=3; verify=None; latency=5.406s; tokens=3863
+2026-11-30T10:25:54.119137+00:00 qwen_C_T06: START
+2026-11-30T10:26:06.035136+00:00 qwen_C_T06: success=1; search=1; unnecessary=0; tools=3; verify=None; latency=11.882s; tokens=3919
+2026-11-30T10:26:06.046385+00:00 deepseek_B_T06: START
+2026-11-30T10:26:10.024680+00:00 deepseek_B_T06: success=1; search=1; unnecessary=1; tools=2; verify=None; latency=3.926s; tokens=2501
+2026-11-30T10:26:10.034965+00:00 deepseek_C_T09: START
+2026-11-30T10:26:15.640205+00:00 deepseek_C_T09: success=1; search=1; unnecessary=0; tools=5; verify=None; latency=5.532s; tokens=4233
+2026-11-30T10:26:15.656926+00:00 qwen_C_T09: START
+2026-11-30T10:26:26.763686+00:00 qwen_C_T09: success=1; search=2; unnecessary=2; tools=4; verify=None; latency=11.054s; tokens=3204
+2026-11-30T10:26:26.770181+00:00 deepseek_B_T09: START
+2026-11-30T10:26:31.291662+00:00 deepseek_B_T09: success=1; search=2; unnecessary=2; tools=4; verify=None; latency=4.404s; tokens=2836
+2026-11-30T10:26:31.316899+00:00 qwen_B_T09: START
+2026-11-30T10:26:39.423337+00:00 qwen_B_T09: success=1; search=2; unnecessary=2; tools=4; verify=None; latency=7.969s; tokens=4073
+2026-11-30T10:26:39.453698+00:00 qwen_C_T16-R: START
+2026-11-30T10:26:45.821299+00:00 qwen_C_T16-R: success=1; search=0; unnecessary=0; tools=3; verify=False; latency=6.215s; tokens=3128
+2026-11-30T10:26:45.848927+00:00 deepseek_B_T16-R: START
+2026-11-30T10:26:50.827447+00:00 deepseek_B_T16-R: success=1; search=0; unnecessary=0; tools=3; verify=False; latency=4.840s; tokens=3073
+2026-11-30T10:26:50.848711+00:00 qwen_B_T16-R: START
+2026-11-30T10:26:59.665447+00:00 qwen_B_T16-R: success=1; search=0; unnecessary=0; tools=3; verify=False; latency=8.582s; tokens=3042
+2026-11-30T10:26:59.691784+00:00 deepseek_C_T16-R: START
+2026-11-30T10:27:05.521254+00:00 deepseek_C_T16-R: success=1; search=0; unnecessary=0; tools=4; verify=True; latency=5.661s; tokens=4848
+2026-11-30T10:27:05.540961+00:00 deepseek_B_T19-R: START
+2026-11-30T10:27:10.842500+00:00 deepseek_B_T19-R: success=1; search=0; unnecessary=0; tools=3; verify=False; latency=5.132s; tokens=3749
+2026-11-30T10:27:10.868394+00:00 qwen_B_T19-R: START
+2026-11-30T10:27:25.203287+00:00 qwen_B_T19-R: success=1; search=0; unnecessary=0; tools=3; verify=False; latency=14.162s; tokens=3668
+2026-11-30T10:27:25.231832+00:00 deepseek_C_T19-R: START
+2026-11-30T10:27:31.632082+00:00 deepseek_C_T19-R: success=1; search=0; unnecessary=0; tools=5; verify=True; latency=6.202s; tokens=6330
+2026-11-30T10:27:31.650624+00:00 qwen_C_T19-R: START
+2026-11-30T10:27:44.138856+00:00 qwen_C_T19-R: success=1; search=0; unnecessary=0; tools=5; verify=False; latency=12.307s; tokens=6162
+2026-11-30T10:27:44.521807+00:00 FINISHED: exactly 20 task runs; paused; no more API calls.

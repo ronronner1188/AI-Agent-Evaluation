@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "minItems": 20,
+  "maxItems": 20,
+  "items": {
+    "type": "object",
+    "required": ["id", "category", "prompt", "expected_keywords", "required_tools", "specification", "expected_result", "standard_answer", "source_files", "scoring_rules", "failure_types", "verification_mode", "preconditions", "artifact_checks"],
+    "properties": {
+      "id": {"type": "string", "pattern": "^T(0[1-9]|1[0-9]|20)$"},
+      "category": {"enum": ["retrieval", "extraction", "multi_step", "tool_call"]},
+      "prompt": {"$ref": "#/$defs/text"},
+      "expected_keywords": {"$ref": "#/$defs/texts"},
+      "required_tools": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["search_files", "read_file", "write_file", "append_file"]}},
+      "specification": {"const": "specified"},
+      "expected_result": {"$ref": "#/$defs/text"},
+      "standard_answer": {"type": "object", "minProperties": 1},
+      "source_files": {"$ref": "#/$defs/texts"},
+      "scoring_rules": {
+        "type": "object", "required": ["0", "1", "2"], "additionalProperties": false,
+        "properties": {"0": {"$ref": "#/$defs/rules"}, "1": {"$ref": "#/$defs/rules"}, "2": {"$ref": "#/$defs/rules"}}
+      },
+      "failure_types": {"$ref": "#/$defs/rules"},
+      "verification_mode": {"enum": ["automatic", "manual", "hybrid"]},
+      "preconditions": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source_scope", "required_source_reads", "output_isolation", "initial_files", "model_input_policy"],
+        "properties": {
+          "source_scope": {"$ref": "#/$defs/text"},
+          "required_source_reads": {"$ref": "#/$defs/texts"},
+          "output_isolation": {"$ref": "#/$defs/text"},
+          "initial_files": {"type": "array", "items": {
+            "type": "object", "required": ["filename", "content_ref"], "additionalProperties": false,
+            "properties": {"filename": {"$ref": "#/$defs/text"}, "content_ref": {"$ref": "#/$defs/text"}}
+          }},
+          "model_input_policy": {"$ref": "#/$defs/text"}
+        }
+      },
+      "artifact_checks": {
+        "oneOf": [
+          {"type": "object", "maxProperties": 0},
+          {"type": "object", "additionalProperties": false,
+           "required": ["filename", "format", "operation", "required_columns", "expected_data_rows", "content_reference", "checks"],
+           "properties": {
+             "filename": {"$ref": "#/$defs/text"}, "format": {"enum": ["xlsx", "csv", "txt"]},
+             "operation": {"enum": ["create", "append"]}, "required_columns": {"$ref": "#/$defs/texts"},
+             "expected_data_rows": {"type": "integer", "minimum": 0},
+             "content_reference": {"const": "standard_answer"}, "checks": {"$ref": "#/$defs/rules"}
+           }}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "texts": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "rules": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+  }
+}

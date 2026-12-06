@@ -1,0 +1,900 @@
+[
+  {
+    "round": 1,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "找到两份会议纪要，合并全部待办事项并去重；每项列出事项、负责人和截止日期，原文未给出日期时标注“未注明”。"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "cc2e5ffa-f8e6-4c18-907c-f5fdb718ab7d",
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "我先搜索会议纪要文件。",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "call_00_vpdVNHsUGyrM53B8uOVx7036",
+                "function": {
+                  "arguments": "{\"keyword\": \"会议纪要\"}",
+                  "name": "search_files"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796465701,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 943,
+        "total_tokens": 986,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 768,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 175
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "我先搜索会议纪要文件。",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_vpdVNHsUGyrM53B8uOVx7036",
+            "function": {
+              "arguments": "{\"keyword\": \"会议纪要\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 943,
+        "completion_tokens": 43,
+        "total_tokens": 986
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "cc2e5ffa-f8e6-4c18-907c-f5fdb718ab7d",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "我先搜索会议纪要文件。",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "call_00_vpdVNHsUGyrM53B8uOVx7036",
+                  "function": {
+                    "arguments": "{\"keyword\": \"会议纪要\"}",
+                    "name": "search_files"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796465701,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 943,
+          "total_tokens": 986,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 768,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 175
+        }
+      },
+      "latency": 1.281152,
+      "finish_reason": "tool_calls"
+    },
+    "latency": 1.2907550999661908,
+    "api_latency": 1.281152
+  },
+  {
+    "round": 2,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "找到两份会议纪要，合并全部待办事项并去重；每项列出事项、负责人和截止日期，原文未给出日期时标注“未注明”。"
+        },
+        {
+          "content": "我先搜索会议纪要文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_vpdVNHsUGyrM53B8uOVx7036",
+              "function": {
+                "arguments": "{\"keyword\": \"会议纪要\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_vpdVNHsUGyrM53B8uOVx7036",
+          "content": "{\"success\": true, \"files\": [\"会议纪要_1101.docx\", \"会议纪要_1105.docx\"]}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "1de9222f-c760-43bc-81ef-693a48c7efdf",
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "call_00_UEjiUboLwuZ7IDHSTZK00522",
+                "function": {
+                  "arguments": "{\"filename\": \"会议纪要_1101.docx\"}",
+                  "name": "read_file"
+                },
+                "type": "function",
+                "index": 0
+              },
+              {
+                "id": "call_01_YB2Nhz42DiLm8DVkLrxk0739",
+                "function": {
+                  "arguments": "{\"filename\": \"会议纪要_1105.docx\"}",
+                  "name": "read_file"
+                },
+                "type": "function",
+                "index": 1
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796465702,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 1022,
+        "total_tokens": 1097,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 768,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 254
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_UEjiUboLwuZ7IDHSTZK00522",
+            "function": {
+              "arguments": "{\"filename\": \"会议纪要_1101.docx\"}",
+              "name": "read_file"
+            },
+            "type": "function",
+            "index": 0
+          },
+          {
+            "id": "call_01_YB2Nhz42DiLm8DVkLrxk0739",
+            "function": {
+              "arguments": "{\"filename\": \"会议纪要_1105.docx\"}",
+              "name": "read_file"
+            },
+            "type": "function",
+            "index": 1
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1022,
+        "completion_tokens": 75,
+        "total_tokens": 1097
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "1de9222f-c760-43bc-81ef-693a48c7efdf",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "call_00_UEjiUboLwuZ7IDHSTZK00522",
+                  "function": {
+                    "arguments": "{\"filename\": \"会议纪要_1101.docx\"}",
+                    "name": "read_file"
+                  },
+                  "type": "function",
+                  "index": 0
+                },
+                {
+                  "id": "call_01_YB2Nhz42DiLm8DVkLrxk0739",
+                  "function": {
+                    "arguments": "{\"filename\": \"会议纪要_1105.docx\"}",
+                    "name": "read_file"
+                  },
+                  "type": "function",
+                  "index": 1
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796465702,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 75,
+          "prompt_tokens": 1022,
+          "total_tokens": 1097,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 768,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 254
+        }
+      },
+      "latency": 1.148071,
+      "finish_reason": "tool_calls"
+    },
+    "latency": 1.1632963001029566,
+    "api_latency": 1.148071
+  },
+  {
+    "round": 3,
+    "provider": "deepseek",
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 先理解用户意图。\n2. 判断是否需要调用工具。\n3. 需要读取文件时，先搜索再读取。\n4. 多步骤任务要逐步执行。\n5. 不得编造工具执行结果。\n6. 文件写入必须使用write_file。\n7. 追加内容必须使用append_file。\n8. 工具执行失败时如实告知用户。\n9. 最终回答简洁、结构化。\n"
+        },
+        {
+          "role": "user",
+          "content": "找到两份会议纪要，合并全部待办事项并去重；每项列出事项、负责人和截止日期，原文未给出日期时标注“未注明”。"
+        },
+        {
+          "content": "我先搜索会议纪要文件。",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_vpdVNHsUGyrM53B8uOVx7036",
+              "function": {
+                "arguments": "{\"keyword\": \"会议纪要\"}",
+                "name": "search_files"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_vpdVNHsUGyrM53B8uOVx7036",
+          "content": "{\"success\": true, \"files\": [\"会议纪要_1101.docx\", \"会议纪要_1105.docx\"]}"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_00_UEjiUboLwuZ7IDHSTZK00522",
+              "function": {
+                "arguments": "{\"filename\": \"会议纪要_1101.docx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_YB2Nhz42DiLm8DVkLrxk0739",
+              "function": {
+                "arguments": "{\"filename\": \"会议纪要_1105.docx\"}",
+                "name": "read_file"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_00_UEjiUboLwuZ7IDHSTZK00522",
+          "content": "{\"success\": true, \"filename\": \"会议纪要_1101.docx\", \"content\": \"\\n11月1日会议纪要\\n\\n讨论内容：搜索功能、用户权限。\\n\\n待办：\\n1. 梳理搜索需求，负责人：产品经理\\n2. 确认权限规则，负责人：开发工程师\\n\"}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_01_YB2Nhz42DiLm8DVkLrxk0739",
+          "content": "{\"success\": true, \"filename\": \"会议纪要_1105.docx\", \"content\": \"\\n11月5日会议纪要\\n\\n待办：\\n1. 完成批量导出原型，负责人：产品经理，截止11月10日\\n2. 优化搜索筛选逻辑，负责人：开发工程师，截止11月12日\\n3. 完成异常提示文案，负责人：设计师，截止11月9日\\n4. 进行搜索功能测试，负责人：测试工程师，截止11月14日\\n\"}"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_files",
+            "description": "搜索启用的模拟源资料及授权目录内TXT/CSV/XLSX文件，返回success和files；无匹配时files为空。",
+            "parameters": {
+              "properties": {
+                "keyword": {
+                  "description": "匹配文件名或正文的关键词；不递归目录",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "title": "Keyword",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "title": "search_filesArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "description": "按完整单层文件名读取启用的模拟源资料或授权目录文件；缺失或越权时返回错误。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "title": "read_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "write_file",
+            "description": "创建授权目录内TXT/CSV/真正XLSX文件。默认拒绝覆盖；返回执行及存在性检查结果，失败含error_code。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "write_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "append_file",
+            "description": "向已有TXT/CSV追加换行和文本，不创建缺失文件，不允许XLSX；逐字节核验原文保留与追加内容。",
+            "parameters": {
+              "properties": {
+                "filename": {
+                  "description": "完整单层文件名（含扩展名），不得包含目录或绝对路径",
+                  "maxLength": 240,
+                  "minLength": 1,
+                  "title": "Filename",
+                  "type": "string"
+                },
+                "content": {
+                  "description": "需要写入的文本；CSV使用逗号分隔，XLSX传CSV文本",
+                  "maxLength": 100000,
+                  "title": "Content",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "title": "append_fileArguments",
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "provider": "deepseek",
+        "base_url": "https://api.deepseek.com",
+        "configured_model": "deepseek-flash",
+        "temperature": 0.1,
+        "requested_temperature": 0.1,
+        "max_output_tokens": 2000,
+        "token_parameter": "max_tokens",
+        "max_tool_rounds": 6,
+        "timeout": 60.0,
+        "max_retries": 0,
+        "parameter_handling": [],
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      }
+    },
+    "raw_response": {
+      "id": "bc9bead7-d456-4e00-ae67-895032b4f44a",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "两份纪要已读取，合并去重结果如下：\n\n## 合并后的待办事项（共6项，无重复项）\n\n| # | 事项 | 负责人 | 截止日期 | 来源 |\n|---|------|--------|----------|------|\n| 1 | 梳理搜索需求 | 产品经理 | 未注明 | 1101 |\n| 2 | 确认权限规则 | 开发工程师 | 未注明 | 1101 |\n| 3 | 完成批量导出原型 | 产品经理 | 11月10日 | 1105 |\n| 4 | 优化搜索筛选逻辑 | 开发工程师 | 11月12日 | 1105 |\n| 5 | 完成异常提示文案 | 设计师 | 11月9日 | 1105 |\n| 6 | 进行搜索功能测试 | 测试工程师 | 11月14日 | 1105 |\n\n**去重说明**：两份纪要的待办事项没有重复项。1101 的“梳理搜索需求”与 1105 的“优化搜索筛选逻辑”虽然都涉及搜索，但事项内容和负责人分工不同，因此保留为两项。\n\n**提示**：1101 纪要的两项待办均未注明截止日期，建议补充确认。需要我把结果导出为文件吗？",
+            "refusal": null,
+            "role": "assistant",
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": null
+          }
+        }
+      ],
+      "created": 1796465704,
+      "model": "deepseek-flash",
+      "object": "chat.completion",
+      "metadata": null,
+      "moderation": null,
+      "service_tier": null,
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "usage": {
+        "completion_tokens": 274,
+        "prompt_tokens": 1298,
+        "total_tokens": 1572,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1024,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 274
+      }
+    },
+    "normalized_response": {
+      "message": {
+        "content": "两份纪要已读取，合并去重结果如下：\n\n## 合并后的待办事项（共6项，无重复项）\n\n| # | 事项 | 负责人 | 截止日期 | 来源 |\n|---|------|--------|----------|------|\n| 1 | 梳理搜索需求 | 产品经理 | 未注明 | 1101 |\n| 2 | 确认权限规则 | 开发工程师 | 未注明 | 1101 |\n| 3 | 完成批量导出原型 | 产品经理 | 11月10日 | 1105 |\n| 4 | 优化搜索筛选逻辑 | 开发工程师 | 11月12日 | 1105 |\n| 5 | 完成异常提示文案 | 设计师 | 11月9日 | 1105 |\n| 6 | 进行搜索功能测试 | 测试工程师 | 11月14日 | 1105 |\n\n**去重说明**：两份纪要的待办事项没有重复项。1101 的“梳理搜索需求”与 1105 的“优化搜索筛选逻辑”虽然都涉及搜索，但事项内容和负责人分工不同，因此保留为两项。\n\n**提示**：1101 纪要的两项待办均未注明截止日期，建议补充确认。需要我把结果导出为文件吗？",
+        "role": "assistant"
+      },
+      "usage": {
+        "prompt_tokens": 1298,
+        "completion_tokens": 274,
+        "total_tokens": 1572
+      },
+      "model_name": "deepseek-flash",
+      "raw_response": {
+        "id": "bc9bead7-d456-4e00-ae67-895032b4f44a",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "两份纪要已读取，合并去重结果如下：\n\n## 合并后的待办事项（共6项，无重复项）\n\n| # | 事项 | 负责人 | 截止日期 | 来源 |\n|---|------|--------|----------|------|\n| 1 | 梳理搜索需求 | 产品经理 | 未注明 | 1101 |\n| 2 | 确认权限规则 | 开发工程师 | 未注明 | 1101 |\n| 3 | 完成批量导出原型 | 产品经理 | 11月10日 | 1105 |\n| 4 | 优化搜索筛选逻辑 | 开发工程师 | 11月12日 | 1105 |\n| 5 | 完成异常提示文案 | 设计师 | 11月9日 | 1105 |\n| 6 | 进行搜索功能测试 | 测试工程师 | 11月14日 | 1105 |\n\n**去重说明**：两份纪要的待办事项没有重复项。1101 的“梳理搜索需求”与 1105 的“优化搜索筛选逻辑”虽然都涉及搜索，但事项内容和负责人分工不同，因此保留为两项。\n\n**提示**：1101 纪要的两项待办均未注明截止日期，建议补充确认。需要我把结果导出为文件吗？",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null
+            }
+          }
+        ],
+        "created": 1796465704,
+        "model": "deepseek-flash",
+        "object": "chat.completion",
+        "metadata": null,
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "usage": {
+          "completion_tokens": 274,
+          "prompt_tokens": 1298,
+          "total_tokens": 1572,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 1024,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 274
+        }
+      },
+      "latency": 1.775089,
+      "finish_reason": "stop"
+    },
+    "latency": 1.8041852000169456,
+    "api_latency": 1.775089
+  }
+]

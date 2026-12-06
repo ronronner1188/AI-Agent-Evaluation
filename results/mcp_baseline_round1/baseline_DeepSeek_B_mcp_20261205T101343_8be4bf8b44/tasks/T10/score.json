@@ -1,0 +1,108 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44",
+  "timestamp": "2026-12-05T10:14:45.637436+00:00",
+  "started_at": "2026-12-05T10:14:45.637436+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T10",
+  "category": "extraction",
+  "prompt_version": "B",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 5.990715,
+  "api_latency": 3.792826,
+  "tool_latency": 0.042124,
+  "model_response_latency": 3.8472795999841765,
+  "prompt_tokens": 3028,
+  "completion_tokens": 205,
+  "total_tokens": 3233,
+  "tool_call_count": 2,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "已读取文件，内容如下：\n\n**产品路线图.xlsx — 版本与计划上线日期对应关系**\n\n| 版本 | 计划上线日期 |\n|---|---|\n| V1.0 | 12月15日 |\n| V1.1 | 12月30日 |\n\n说明：\n- 文件仅包含上述 2 个版本，未标注年份，日期为“月日”格式。\n- 未提供其他版本（如 V1.2 及以后）的信息，文件中无相关记录。\n\n如需将结果整理为独立文件（如 CSV），请告知。",
+  "raw_tool_logs": "[{\"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"产品路线图\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"产品路线图\\\"}\", \"tool_call_id\": \"call_00_O1Qm2js9gT2mS5lVoIrg9169\", \"round\": 1, \"result\": {\"success\": true, \"files\": [\"产品路线图.xlsx\"]}, \"mcp_event_index\": 2, \"mcp_dispatched\": true, \"success\": true, \"latency\": 0.042107}, {\"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"产品路线图.xlsx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"产品路线图.xlsx\\\"}\", \"tool_call_id\": \"call_00_QSUvTR4EGILtKbzx5D3r6594\", \"round\": 2, \"result\": {\"success\": true, \"filename\": \"产品路线图.xlsx\", \"content\": \"\\n产品路线图：\\n\\nV1.0：12月15日\\nV1.1：12月30日\\n\"}, \"mcp_event_index\": 3, \"mcp_dispatched\": true, \"success\": true, \"latency\": 0.013522}]",
+  "expected_keywords": "[\"12月15日\"]",
+  "matched_keywords": "[\"12月15日\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "V1.0:date",
+      "status": "correct",
+      "evidence": [
+        "V1.0 | 12月15日 |"
+      ]
+    },
+    {
+      "field": "V1.1:date",
+      "status": "correct",
+      "evidence": [
+        "V1.1 | 12月30日 |"
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_O1Qm2js9gT2mS5lVoIrg9169",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_00_QSUvTR4EGILtKbzx5D3r6594",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 1.0,
+  "required_tool_evidence": {
+    "read_file": true
+  },
+  "source_read_evidence": {
+    "产品路线图.xlsx": true
+  },
+  "retrieval_evidence": {},
+  "source_read_coverage": 1.0,
+  "artifact_evidence": {},
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  }
+}

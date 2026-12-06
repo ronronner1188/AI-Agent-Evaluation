@@ -1,0 +1,30 @@
+{
+  "structured_model_calls": 3,
+  "mcp_calls": 3,
+  "matched_calls": 3,
+  "direct_tool_execution_count": 0,
+  "unmapped_dispatched_calls": 0,
+  "calls": [
+    {
+      "tool_call_id": "call_00_7srx1bEeswEvHffEqE7M8765",
+      "event_index": 2,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    },
+    {
+      "tool_call_id": "call_01_ICykJKpBQJaVmPx39XXi5856",
+      "event_index": 3,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    },
+    {
+      "tool_call_id": "call_00_jfcU1c4RznUrSrm6Jte40934",
+      "event_index": 4,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    }
+  ]
+}

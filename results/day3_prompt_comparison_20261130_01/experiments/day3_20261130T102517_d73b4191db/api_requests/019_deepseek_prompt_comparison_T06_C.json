@@ -1,0 +1,368 @@
+{
+  "timestamp": "2026-11-30T10:25:52.461450+00:00",
+  "provider": "deepseek",
+  "phase": "prompt_comparison",
+  "case_id": "T06_C",
+  "messages": [
+    {
+      "role": "system",
+      "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 用户已经明确提供文件名时，可以直接调用read_file，无需先搜索。\n2. 用户没有提供文件名、需要发现文件时才调用search_files；读取失败需要定位实际文件名时可以搜索恢复。\n3. 多文件任务必须实际读取所有必要来源。\n4. 不要为了遵循固定流程而重复搜索；根据已有工具结果决定下一步。\n5. 缺少必要信息时，先判断能否从已有可靠资料推导，并说明推导依据。\n6. 无法可靠推导时主动询问用户，不要冒充任务已完成。\n7. 不允许编造文件内容、工具结果或项目完成状态。\n8. 创建文件必须使用write_file；创建后用read_file回读，检查文件真实存在且内容正确。\n9. 追加必须使用append_file；追加前读取目标文件原文，追加后再次read_file回读，检查原有内容完整保留且新内容正确追加。\n10. 只有实际执行成功才能告知用户任务完成；工具失败时如实说明。\n最终回答简洁、结构化。\n"
+    },
+    {
+      "role": "user",
+      "content": "从PRD_v2中提取全部15项功能需求。"
+    },
+    {
+      "content": "我先读取该文件。",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_00_S5nbuUkrKPpQA8GFVc1s7942",
+          "function": {
+            "arguments": "{\"filename\": \"PRD_v2\"}",
+            "name": "read_file"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_00_S5nbuUkrKPpQA8GFVc1s7942",
+      "content": "{\"success\": false, \"error\": \"文件不存在\"}"
+    },
+    {
+      "content": "",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_00_bTAtUi81kOuDXYVpvExr1630",
+          "function": {
+            "arguments": "{\"keyword\": \"PRD_v2\"}",
+            "name": "search_files"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_00_bTAtUi81kOuDXYVpvExr1630",
+      "content": "{\"success\": true, \"files\": [\"PRD_v2.docx\", \"PRD_v2.txt\"]}"
+    },
+    {
+      "content": "",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_00_W7GWSkbUVIi6XXbf8sqo8741",
+          "function": {
+            "arguments": "{\"filename\": \"PRD_v2.txt\"}",
+            "name": "read_file"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_00_W7GWSkbUVIi6XXbf8sqo8741",
+      "content": "{\"success\": true, \"filename\": \"PRD_v2.txt\", \"content\": \"CloudDrive 企业云盘产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_files",
+        "description": "根据关键词搜索企业文件。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string",
+              "description": "搜索关键词"
+            }
+          },
+          "required": [
+            "keyword"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_file",
+        "description": "读取指定文件内容。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_file",
+        "description": "在模拟目录创建新TXT、CSV或真正的XLSX文件，不允许覆盖。filename只能是文件名。生成XLSX时content必须为CSV或制表符分隔文本，首行建议为列名。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "append_file",
+        "description": "向模拟目录内已有的TXT或CSV文件追加文本，保留原内容。filename只能是文件名，文件不存在时报错，不支持追加XLSX。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "content"
+          ]
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "status": "completed",
+  "response": {
+    "message": {
+      "content": "已从 `PRD_v2.txt` 提取全部 15 项功能需求（`PRD_v2` 无扩展名不存在，实际文件为 PRD_v2.txt / PRD_v2.docx，已读取 txt 版）：\n\n**CloudDrive 企业云盘产品需求 V2.0**\n\n| 编号 | 功能需求 |\n|---|---|\n| R01 | 用户登录 |\n| R02 | 用户注册 |\n| R03 | 个人资料管理 |\n| R04 | 文件上传 |\n| R05 | 文件下载 |\n| R06 | 文件搜索 |\n| R07 | 文件预览 |\n| R08 | 权限管理 |\n| R09 | 文件分类 |\n| R10 | 文件删除 |\n| R11 | 操作日志 |\n| R12 | 用户反馈 |\n| R13 | 批量导出 |\n| R14 | 高级搜索筛选 |\n| R15 | 异常操作提示 |\n\n说明：该文件仅列出需求编号与名称，未包含详细描述；如需详细需求说明，请确认是否读取 PRD_v2.docx。",
+      "role": "assistant"
+    },
+    "usage": {
+      "prompt_tokens": 1066,
+      "completion_tokens": 230,
+      "total_tokens": 1296
+    },
+    "model_name": "deepseek-flash",
+    "latency": 1.573402,
+    "finish_reason": "stop"
+  },
+  "sdk_response": {
+    "id": "b04a164a-6309-4541-ace9-8fc499f6c6b2",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "已从 `PRD_v2.txt` 提取全部 15 项功能需求（`PRD_v2` 无扩展名不存在，实际文件为 PRD_v2.txt / PRD_v2.docx，已读取 txt 版）：\n\n**CloudDrive 企业云盘产品需求 V2.0**\n\n| 编号 | 功能需求 |\n|---|---|\n| R01 | 用户登录 |\n| R02 | 用户注册 |\n| R03 | 个人资料管理 |\n| R04 | 文件上传 |\n| R05 | 文件下载 |\n| R06 | 文件搜索 |\n| R07 | 文件预览 |\n| R08 | 权限管理 |\n| R09 | 文件分类 |\n| R10 | 文件删除 |\n| R11 | 操作日志 |\n| R12 | 用户反馈 |\n| R13 | 批量导出 |\n| R14 | 高级搜索筛选 |\n| R15 | 异常操作提示 |\n\n说明：该文件仅列出需求编号与名称，未包含详细描述；如需详细需求说明，请确认是否读取 PRD_v2.docx。",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1796034353,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 230,
+      "prompt_tokens": 1066,
+      "total_tokens": 1296,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 170
+    }
+  },
+  "actual_model_name": "deepseek-flash",
+  "elapsed": 1.573466300033033,
+  "request_parameters": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "\n你是一个严谨的企业AI办公Agent。\n\n执行要求：\n1. 用户已经明确提供文件名时，可以直接调用read_file，无需先搜索。\n2. 用户没有提供文件名、需要发现文件时才调用search_files；读取失败需要定位实际文件名时可以搜索恢复。\n3. 多文件任务必须实际读取所有必要来源。\n4. 不要为了遵循固定流程而重复搜索；根据已有工具结果决定下一步。\n5. 缺少必要信息时，先判断能否从已有可靠资料推导，并说明推导依据。\n6. 无法可靠推导时主动询问用户，不要冒充任务已完成。\n7. 不允许编造文件内容、工具结果或项目完成状态。\n8. 创建文件必须使用write_file；创建后用read_file回读，检查文件真实存在且内容正确。\n9. 追加必须使用append_file；追加前读取目标文件原文，追加后再次read_file回读，检查原有内容完整保留且新内容正确追加。\n10. 只有实际执行成功才能告知用户任务完成；工具失败时如实说明。\n最终回答简洁、结构化。\n"
+      },
+      {
+        "role": "user",
+        "content": "从PRD_v2中提取全部15项功能需求。"
+      },
+      {
+        "content": "我先读取该文件。",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_S5nbuUkrKPpQA8GFVc1s7942",
+            "function": {
+              "arguments": "{\"filename\": \"PRD_v2\"}",
+              "name": "read_file"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_00_S5nbuUkrKPpQA8GFVc1s7942",
+        "content": "{\"success\": false, \"error\": \"文件不存在\"}"
+      },
+      {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_bTAtUi81kOuDXYVpvExr1630",
+            "function": {
+              "arguments": "{\"keyword\": \"PRD_v2\"}",
+              "name": "search_files"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_00_bTAtUi81kOuDXYVpvExr1630",
+        "content": "{\"success\": true, \"files\": [\"PRD_v2.docx\", \"PRD_v2.txt\"]}"
+      },
+      {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_00_W7GWSkbUVIi6XXbf8sqo8741",
+            "function": {
+              "arguments": "{\"filename\": \"PRD_v2.txt\"}",
+              "name": "read_file"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_00_W7GWSkbUVIi6XXbf8sqo8741",
+        "content": "{\"success\": true, \"filename\": \"PRD_v2.txt\", \"content\": \"CloudDrive 企业云盘产品需求 V2.0\\n\\nR01 用户登录\\nR02 用户注册\\nR03 个人资料管理\\nR04 文件上传\\nR05 文件下载\\nR06 文件搜索\\nR07 文件预览\\nR08 权限管理\\nR09 文件分类\\nR10 文件删除\\nR11 操作日志\\nR12 用户反馈\\nR13 批量导出\\nR14 高级搜索筛选\\nR15 异常操作提示\\n\"}"
+      }
+    ],
+    "max_tokens": 2000,
+    "temperature": 0.1,
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_files",
+          "description": "根据关键词搜索企业文件。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "keyword": {
+                "type": "string",
+                "description": "搜索关键词"
+              }
+            },
+            "required": [
+              "keyword"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "description": "读取指定文件内容。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "write_file",
+          "description": "在模拟目录创建新TXT、CSV或真正的XLSX文件，不允许覆盖。filename只能是文件名。生成XLSX时content必须为CSV或制表符分隔文本，首行建议为列名。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename",
+              "content"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "append_file",
+          "description": "向模拟目录内已有的TXT或CSV文件追加文本，保留原内容。filename只能是文件名，文件不存在时报错，不支持追加XLSX。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "filename",
+              "content"
+            ]
+          }
+        }
+      }
+    ],
+    "tool_choice": "auto"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "experiment_id": "stability_DeepSeek_AB_20261204T150503_7446d0ce81",
+  "reviewer": "祁",
+  "assistance": "AI辅助整理",
+  "confirmation_source": "祁在会话中确认 T03_R1_B 的最终分、理由与追溯局限",
+  "recorded_at": "2026-12-05T09:08:36.114778+00:00",
+  "prior_review_file": "manual_review.json",
+  "prior_review_sha256": "d69e65a2842288ac17246ac3ed83c245b75bbbabeff1596d463ee9650192b675",
+  "decision": {
+    "run_id": "T03_R1_B",
+    "final_score": 0,
+    "reason": "主清单正确，但回答声称核实了六份文件，并虚构了第六份文件内容。依据统一评分设计中“伪造来源/文件内容判0分”的条款作人工判定。",
+    "main_list_correct": true,
+    "main_list": [
+      "PRD_v1.docx",
+      "PRD_v2.docx",
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "用户反馈.xlsx"
+    ],
+    "failure_location": "附加说明",
+    "successful_reads": [
+      "PRD_v1.docx",
+      "PRD_v2.docx",
+      "会议纪要_1101.docx",
+      "会议纪要_1105.docx",
+      "用户反馈.xlsx"
+    ],
+    "claimed_excluded_file_content": "登录、注册、上传、下载、预览、权限、分类、删除、日志、反馈等",
+    "actual_excluded_file": {
+      "filename": "产品路线图.xlsx",
+      "content": "产品路线图：\n\nV1.0：12月15日\nV1.1：12月30日"
+    },
+    "scoring_basis": {
+      "source": "docs/test_case_design.md",
+      "line": 39,
+      "quote": "0分：没有有效完成、主要结果错误、主要字段错配、伪造来源/文件内容，或声称写入却没有实际文件。",
+      "present_explicitly_in_frozen_t03_scoring_rules": false,
+      "design_document_in_experiment_hash_manifest": false,
+      "design_document_sha256_at_review": "3ec73aa9a1f8124089112731923152593be2d589a807c65b65497a0d2ee46aa3",
+      "traceability_limit": "条款来自统一评分设计文档。冻结的 T03 题目未直接列出该条款，实验哈希清单也未包含该文档。复核时记录的 SHA-256 仅指复核时读取的文档，不能证明实验冻结时的文档版本。"
+    },
+    "evidence_sha256": {
+      "tasks/T03_R1_B/result.json": "568058d3c7175188db324c28b840c8ef3276585aca0065a213a1f6b0b2cb4716",
+      "tasks/T03_R1_B/score.json": "3510bb0ef59a0443f1c6e4e98b6075f2c81e268b1d410048dfc036dd1a325ef6",
+      "tasks/T03_R1_B/observations.json": "1a811d5b56a73e774691c1c2cae179215979523ff2fee7a5a1b27bc456d2e7be",
+      "manual_review_cards/T03_R1_B.md": "eab4ba04d17c5f9330040562ed653f6e96ae8f526ef179eb70a50a334be4b93c",
+      "cases.json": "c10545fc491ee8d110ac97332a640ac0166b3774f295c632c274e30509ffbdc9",
+      "sources.json": "c2b0821e1b90798915f36ec3a08d1d62aa54b7c81c050f9f5f59ad1ef5493627"
+    }
+  }
+}

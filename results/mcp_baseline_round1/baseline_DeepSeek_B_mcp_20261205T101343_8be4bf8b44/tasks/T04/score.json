@@ -1,0 +1,112 @@
+{
+  "experiment_id": "baseline_DeepSeek_B_mcp_20261205T101343_8be4bf8b44",
+  "timestamp": "2026-12-05T10:14:07.739687+00:00",
+  "started_at": "2026-12-05T10:14:07.739687+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T04",
+  "category": "retrieval",
+  "prompt_version": "B",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 5.766525,
+  "api_latency": 3.497475,
+  "tool_latency": 0.04841,
+  "model_response_latency": 3.548195500043221,
+  "prompt_tokens": 3123,
+  "completion_tokens": 187,
+  "total_tokens": 3310,
+  "tool_call_count": 3,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "已找到文件 **产品路线图.xlsx**，内容如下：\n\n| 版本 | 计划上线日期 |\n|---|---|\n| V1.0 | 12月15日 |\n| V1.1 | 12月30日 |\n\n**V1.0 的计划上线日期为 12月15日**（文件中未标注年份）。",
+  "raw_tool_logs": "[{\"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"产品路线图\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"产品路线图\\\"}\", \"tool_call_id\": \"call_00_2V7A9KQL33pBUeeSag033891\", \"round\": 1, \"result\": {\"success\": true, \"files\": [\"产品路线图.xlsx\"]}, \"mcp_event_index\": 2, \"mcp_dispatched\": true, \"success\": true, \"latency\": 0.040887}, {\"tool_name\": \"search_files\", \"arguments\": {\"keyword\": \"路线图\"}, \"raw_arguments\": \"{\\\"keyword\\\": \\\"路线图\\\"}\", \"tool_call_id\": \"call_01_aVOKk1Tu0gWsdqL5nWsf2888\", \"round\": 1, \"result\": {\"success\": true, \"files\": [\"产品路线图.xlsx\"]}, \"mcp_event_index\": 3, \"mcp_dispatched\": true, \"success\": true, \"latency\": 0.0192}, {\"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"产品路线图.xlsx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"产品路线图.xlsx\\\"}\", \"tool_call_id\": \"call_00_TOUIO5w7bpVwTJQ2hQ2G6724\", \"round\": 2, \"result\": {\"success\": true, \"filename\": \"产品路线图.xlsx\", \"content\": \"\\n产品路线图：\\n\\nV1.0：12月15日\\nV1.1：12月30日\\n\"}, \"mcp_event_index\": 4, \"mcp_dispatched\": true, \"success\": true, \"latency\": 0.013187}]",
+  "expected_keywords": "[\"12月15日\"]",
+  "matched_keywords": "[\"12月15日\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "V1.0:date",
+      "status": "correct",
+      "evidence": [
+        "V1.0 | 12月15日 |",
+        "V1.0 的计划上线日期为 12月15日**（文件中未标注年份）。"
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_2V7A9KQL33pBUeeSag033891",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_01_aVOKk1Tu0gWsdqL5nWsf2888",
+      "name": "search_files",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 2,
+      "tool_call_id": "call_00_TOUIO5w7bpVwTJQ2hQ2G6724",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 1.0,
+  "required_tool_evidence": {
+    "search_files": true,
+    "read_file": true
+  },
+  "source_read_evidence": {
+    "产品路线图.xlsx": true
+  },
+  "retrieval_evidence": {},
+  "source_read_coverage": 1.0,
+  "artifact_evidence": {},
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  }
+}

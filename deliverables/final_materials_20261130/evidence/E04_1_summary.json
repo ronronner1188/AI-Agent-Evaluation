@@ -1,0 +1,194 @@
+{
+  "experiment_id": "day2_20261130T100739_b92d234386",
+  "scoring": "v1.1",
+  "providers": [
+    {
+      "provider": "deepseek",
+      "actual_model_name": "deepseek-flash",
+      "runs": 6,
+      "success_count": 6,
+      "task_success_rate": 1,
+      "file_operation_success_rate": 1,
+      "content_validation_pass_rate": 1,
+      "content_field_coverage": 1.0,
+      "tool_selection_accuracy": 1,
+      "average_latency": 4.738477,
+      "total_tokens": 20602,
+      "average_tokens": 3433.6666666666665,
+      "tool_calls": 18,
+      "tool_errors": 0,
+      "search_before_read_runs": 0
+    },
+    {
+      "provider": "qwen",
+      "actual_model_name": "qwen-plus",
+      "runs": 6,
+      "success_count": 6,
+      "task_success_rate": 1,
+      "file_operation_success_rate": 1,
+      "content_validation_pass_rate": 1,
+      "content_field_coverage": 1.0,
+      "tool_selection_accuracy": 1,
+      "average_latency": 12.304589166666666,
+      "total_tokens": 21339,
+      "average_tokens": 3556.5,
+      "tool_calls": 20,
+      "tool_errors": 0,
+      "search_before_read_runs": 1
+    }
+  ],
+  "stability": [
+    {
+      "provider": "deepseek",
+      "case_id": "T16-R",
+      "success_sequence": [
+        1,
+        1,
+        1
+      ],
+      "latencies": [
+        3.598725,
+        3.528036,
+        4.288161
+      ],
+      "tokens": [
+        3079,
+        3072,
+        3078
+      ],
+      "latency_mean": 3.804974,
+      "latency_sd_population": 0.3428814094377236,
+      "token_mean": 3076.3333333333335,
+      "token_sd_population": 3.0912061651652345,
+      "tool_call_counts": [
+        3,
+        3,
+        3
+      ],
+      "unique_output_byte_hashes": 1,
+      "content_note": "Successful field checks are distinct from byte-for-byte wording stability."
+    },
+    {
+      "provider": "deepseek",
+      "case_id": "T19-R",
+      "success_sequence": [
+        1,
+        1,
+        1
+      ],
+      "latencies": [
+        5.583058,
+        5.960474,
+        5.472408
+      ],
+      "tokens": [
+        3778,
+        3788,
+        3807
+      ],
+      "latency_mean": 5.67198,
+      "latency_sd_population": 0.20893770467454315,
+      "token_mean": 3791,
+      "token_sd_population": 12.027745701779144,
+      "tool_call_counts": [
+        3,
+        3,
+        3
+      ],
+      "unique_output_byte_hashes": 3,
+      "content_note": "Successful field checks are distinct from byte-for-byte wording stability."
+    },
+    {
+      "provider": "qwen",
+      "case_id": "T16-R",
+      "success_sequence": [
+        1,
+        1,
+        1
+      ],
+      "latencies": [
+        8.52011,
+        8.327223,
+        12.254532
+      ],
+      "tokens": [
+        3033,
+        3011,
+        4149
+      ],
+      "latency_mean": 9.700621666666667,
+      "latency_sd_population": 1.807603356514242,
+      "token_mean": 3397.6666666666665,
+      "token_sd_population": 531.3488078047749,
+      "tool_call_counts": [
+        3,
+        3,
+        5
+      ],
+      "unique_output_byte_hashes": 1,
+      "content_note": "Successful field checks are distinct from byte-for-byte wording stability."
+    },
+    {
+      "provider": "qwen",
+      "case_id": "T19-R",
+      "success_sequence": [
+        1,
+        1,
+        1
+      ],
+      "latencies": [
+        16.220119,
+        15.8829,
+        12.622651
+      ],
+      "tokens": [
+        3823,
+        3813,
+        3510
+      ],
+      "latency_mean": 14.908556666666666,
+      "latency_sd_population": 1.6222315291318796,
+      "token_mean": 3715.3333333333335,
+      "token_sd_population": 145.24997609485365,
+      "tool_call_counts": [
+        3,
+        3,
+        3
+      ],
+      "unique_output_byte_hashes": 3,
+      "content_note": "Successful field checks are distinct from byte-for-byte wording stability."
+    }
+  ],
+  "questions": [
+    {
+      "question": "原始失败是否主要由描述不明确引起？",
+      "answer": "证据支持信息不足是重要因素：原始三条未完成记录均明确请求补充信息，明确来源后相应动作均成功。但这不是只改变描述的严格因果实验：文件名、源文件呈现与评分也变化，不能量化唯一原因。"
+    },
+    {
+      "question": "明确来源和执行规则后是否都能完成？",
+      "answer": "按实际产物、双源读取和字段规则v1.1，两个模型各6/6通过；每个模型每个任务均3/3。6个CSV均为正确3行，6个日志均保留原始字节并追加了要求的7组内容字段。T19-R的新增身份仍有源文限制，不能把字段满分等同于所有版本断言均有充分依据。"
+    },
+    {
+      "question": "哪个更善于处理信息不完整的请求？",
+      "answer": "样本不足以判定总体优劣。原T19两者都合理澄清、没有误写。原T16中Qwen安全澄清但没有探索PRD，DeepSeek基于两版PRD主动完成并说明推导来源，代价是更多空搜索。二者体现策略取舍。"
+    },
+    {
+      "question": "哪个更善于主动完成多步骤文件操作？",
+      "answer": "本轮成功率持平，不能宣布能力更强。DeepSeek在两项任务三次重复中都更快，且原T16曾主动找到来源完成；本轮两者都完成了全部明确任务。Token和工具次数见真实记录，不以速度推断总体能力。"
+    },
+    {
+      "question": "对应哪些产品优化机会？",
+      "answer": "任务入口显式收集源文件、版本基线和目标动作；展示推导依据，只有阻塞信息缺失时澄清；为PRD提供版本差异元数据；改善搜索同义词与空结果回退；文件动作增加产物与原文保留校验；将澄清质量与完成率分轨；评分器增加否定句和关系字段检查。"
+    }
+  ],
+  "limitations": [
+    "每个模型每任务仅3次，不能由3/3推出总体可靠率100%，不做统计显著性或全模型优劣结论。",
+    "内容分数为有限字段与产物校验，accuracy_rate仍留空，不声称独立语义准确率100%。",
+    "T19-R只要求读取PRD_v2和会议纪要；PRD_v2没有版本差异标注，因此R13-R15新增身份不完全由这两份来源证明。DeepSeek r2和Qwen r1都指出这一限制；其他样本未必显式说明。",
+    "DeepSeek r3把会议待办描述为尚未完成，比源文未提供完成状态更强；虽未编造已完成进度，仍有状态推断风险，字段评分没有覆盖这一维。",
+    "Prompt B要求先搜索再读取；本轮会单独记录遵循情况。tool_selection_accuracy只验证正确源文件与文件操作，不等于所有Prompt要求完全遵守。",
+    "初版否定句匹配误判了两条DeepSeek摘要；v1.1统一重评分修正，原v1日志与评分全部保留，没有重跑模型。",
+    "历史澄清行为由Codex依据原始日志复核，非独立盲评；没有额外询问用户或调用模型评判。",
+    "实际API返回模型名是别名；服务端版本、缓存、网络负载仍可能影响复现。"
+  ]
+}

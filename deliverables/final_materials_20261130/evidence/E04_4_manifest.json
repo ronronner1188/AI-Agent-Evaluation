@@ -1,0 +1,79 @@
+{
+  "experiment_id": "day2_20261130T100739_b92d234386",
+  "timestamp": "2026-11-30T10:07:39.623678+00:00",
+  "providers": [
+    "deepseek",
+    "qwen"
+  ],
+  "prompt_version": "B",
+  "case_ids": [
+    "T16-R",
+    "T19-R"
+  ],
+  "repetitions": 3,
+  "planned_task_runs": 12,
+  "configs": {
+    "deepseek": {
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0.1,
+      "requested_temperature": 0.1,
+      "max_output_tokens": 2000,
+      "token_parameter": "max_tokens",
+      "max_tool_rounds": 6,
+      "timeout": 60.0,
+      "max_retries": 0,
+      "parameter_handling": [],
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "qwen": {
+      "provider": "qwen",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "configured_model": "qwen-plus",
+      "temperature": 0.1,
+      "requested_temperature": 0.1,
+      "max_output_tokens": 2000,
+      "token_parameter": "max_tokens",
+      "max_tool_rounds": 6,
+      "timeout": 60.0,
+      "max_retries": 0,
+      "parameter_handling": [],
+      "extra_body": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "capability_gate": "Historical Day 1 successful checks, configuration equality verified locally; no new paid probes.",
+  "python": "3.13.16",
+  "packages": {
+    "openai": "3.58.0",
+    "pandas": "3.1.1",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2"
+  },
+  "source_sha256": {
+    "src/agent.py": "29f64e0e2de3857a0a4e94e6022e876d173906913b37d3eac58c343bdb03d703",
+    "src/model_client.py": "d263dbc2bc1dff69d7fa081e4eba5e63d051b1d6aeabb4c33e0c06c381e41e65",
+    "src/evaluation.py": "8ac5d9ae985cab20e8512e1aabd15ae4e2451d2a38c123c2651e018ca485d228",
+    "src/retest_evaluation.py": "f7359a8b4e38cc4ca9e771fa35aac0e778f870baba97d6c4a80c449201b4d6fd",
+    "tools/mock_tools.py": "b95e6e2cd544fbb7356ccd3a0b43eb17a0ba4cb49eb30d24f6c8aed13fb774ca"
+  },
+  "initial_state_sha256": {
+    "project_log.txt": "06d1963a6ba029b42c0b3268b7d01a8a7ff2b7393986f58d5f4fe5dc8c15c986",
+    "PRD_v1.txt": "8a9a5fd09837045e62457638a862b279d6b7807a8ea53e4722c6ee89854895b5",
+    "PRD_v2.txt": "142d2c95d21c5734b44f56ad12714e7b8e7733c6f8938508ecc55df8924cd96d",
+    "会议纪要_1105.txt": "46fa3372d3c4801715a03c0dd9a51a31d589c95ebbe8717f262ed107b90dd872"
+  },
+  "schedule_policy": "Repeat 1/3 DeepSeek then Qwen, repeat 2 Qwen then DeepSeek; tasks T16-R then T19-R.",
+  "scoring_policy": "artifact_and_field_checks_v1 frozen before live run; independent per-case state; no retries.",
+  "comparison_limit": "Day 2 also uses TXT file names and actual seeded text; prompt changes are not the only changed condition from Day 1.",
+  "finished_at": "2026-11-30T10:09:23.511129+00:00",
+  "task_runs": 12,
+  "api_request_count": 37,
+  "state": "paused"
+}

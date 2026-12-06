@@ -1,0 +1,27 @@
+{
+  "key_status": "已配置",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "max_requests": 6,
+  "max_tokens": 2000,
+  "sdk_max_retries": 0,
+  "billable_preflight": false,
+  "thinking": "disabled",
+  "temperature": 0.1,
+  "case_id": "T13",
+  "prompt_version": "B",
+  "execution_mode": "live_api",
+  "tool_backend": "python_mock",
+  "official_docs": [
+    "https://api-docs.deepseek.com/guides/tool_calls/",
+    "https://api-docs.deepseek.com/api/create-chat-completion/"
+  ],
+  "experiment_id": "live_T13_B_20261204T134008_30b4bf73b2",
+  "started_at": "2026-12-04T13:40:08.335981+00:00",
+  "user_prompt": "读取PRD_v1.docx和PRD_v2.docx，核对版本和需求数量，列出新增需求的编号、名称，并说明原有需求是否保留。",
+  "status": "completed",
+  "finished_at": "2026-12-04T13:40:15.069231+00:00",
+  "model_request_count": 3,
+  "actual_model": "deepseek-flash"
+}

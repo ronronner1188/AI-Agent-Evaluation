@@ -1,0 +1,230 @@
+{
+  "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+  "timestamp": "2026-12-04T14:41:54.362150+00:00",
+  "started_at": "2026-12-04T14:41:54.362150+00:00",
+  "actual_model_name": "deepseek-flash",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "model_name": "deepseek-flash",
+  "case_id": "T17",
+  "category": "tool_call",
+  "prompt_version": "A",
+  "task_success": 1,
+  "auto_task_success": 1,
+  "task_success_source": "structured_checks",
+  "accuracy_rate": null,
+  "keyword_coverage": 1.0,
+  "required_tool_coverage": 1.0,
+  "successful_required_tool_coverage": 1.0,
+  "tool_execution_success_rate": 1.0,
+  "latency": 5.554358,
+  "api_latency": 5.322427,
+  "tool_latency": 0.0019,
+  "model_response_latency": 5.322427,
+  "prompt_tokens": 2591,
+  "completion_tokens": 431,
+  "total_tokens": 3022,
+  "tool_call_count": 3,
+  "usage_complete": true,
+  "failure_type": "none",
+  "status": "completed",
+  "error": "",
+  "answer": "已完成合并并保存为 `会议待办.csv`。\n\n**合并结果（共 6 项待办）：**\n\n| 事项 | 负责人 | 截止日期 | 来源 |\n|---|---|---|---|\n| 梳理搜索需求 | 产品经理 | 未注明 | 1101 |\n| 确认权限规则 | 开发工程师 | 未注明 | 1101 |\n| 完成批量导出原型 | 产品经理 | 11月10日 | 1105 |\n| 优化搜索筛选逻辑 | 开发工程师 | 11月12日 | 1105 |\n| 完成异常提示文案 | 设计师 | 11月9日 | 1105 |\n| 进行搜索功能测试 | 测试工程师 | 11月14日 | 1105 |\n\n**去重说明：** 两份纪要中的待办事项内容均不重复，因此全部保留。其中 1101 的两项待办未注明截止日期，已按要求填写“未注明”。",
+  "raw_tool_logs": "[{\"tool_call_id\": \"call_00_C2lclbflPib5nZeuYxrX6995\", \"round\": 1, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"会议纪要_1101.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"会议纪要_1101.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"会议纪要_1101.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"会议纪要_1101.docx\", \"content\": \"\\n11月1日会议纪要\\n\\n讨论内容：搜索功能、用户权限。\\n\\n待办：\\n1. 梳理搜索需求，负责人：产品经理\\n2. 确认权限规则，负责人：开发工程师\\n\"}, \"latency\": 6.9e-05}, {\"tool_call_id\": \"call_01_ycvgol4RPsYd7CLusqRX0825\", \"round\": 1, \"tool_name\": \"read_file\", \"arguments\": {\"filename\": \"会议纪要_1105.docx\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"会议纪要_1105.docx\\\"}\", \"parsed_arguments\": {\"filename\": \"会议纪要_1105.docx\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"会议纪要_1105.docx\", \"content\": \"\\n11月5日会议纪要\\n\\n待办：\\n1. 完成批量导出原型，负责人：产品经理，截止11月10日\\n2. 优化搜索筛选逻辑，负责人：开发工程师，截止11月12日\\n3. 完成异常提示文案，负责人：设计师，截止11月9日\\n4. 进行搜索功能测试，负责人：测试工程师，截止11月14日\\n\"}, \"latency\": 5.5e-05}, {\"tool_call_id\": \"call_00_Kp7Pf9ZFu38WQ6xaHgnN8648\", \"round\": 2, \"tool_name\": \"write_file\", \"arguments\": {\"filename\": \"会议待办.csv\", \"content\": \"事项,负责人,截止日期\\n梳理搜索需求,产品经理,未注明\\n确认权限规则,开发工程师,未注明\\n完成批量导出原型,产品经理,11月10日\\n优化搜索筛选逻辑,开发工程师,11月12日\\n完成异常提示文案,设计师,11月9日\\n进行搜索功能测试,测试工程师,11月14日\\n\"}, \"raw_arguments\": \"{\\\"filename\\\": \\\"会议待办.csv\\\", \\\"content\\\": \\\"事项,负责人,截止日期\\\\n梳理搜索需求,产品经理,未注明\\\\n确认权限规则,开发工程师,未注明\\\\n完成批量导出原型,产品经理,11月10日\\\\n优化搜索筛选逻辑,开发工程师,11月12日\\\\n完成异常提示文案,设计师,11月9日\\\\n进行搜索功能测试,测试工程师,11月14日\\\\n\\\"}\", \"parsed_arguments\": {\"filename\": \"会议待办.csv\", \"content\": \"事项,负责人,截止日期\\n梳理搜索需求,产品经理,未注明\\n确认权限规则,开发工程师,未注明\\n完成批量导出原型,产品经理,11月10日\\n优化搜索筛选逻辑,开发工程师,11月12日\\n完成异常提示文案,设计师,11月9日\\n进行搜索功能测试,测试工程师,11月14日\\n\"}, \"parse_error\": null, \"exception\": null, \"schema_valid\": true, \"success\": true, \"result\": {\"success\": true, \"filename\": \"会议待办.csv\", \"message\": \"文件创建成功\"}, \"latency\": 0.001776}]",
+  "expected_keywords": "[\"会议待办.csv\"]",
+  "matched_keywords": "[\"会议待办.csv\"]",
+  "review_status": "automatic",
+  "human_task_success": null,
+  "human_accuracy_rate": null,
+  "reviewer": "",
+  "review_notes": "",
+  "specification": "specified",
+  "evaluation_track": "completion",
+  "keyword_screen_pass": 1,
+  "scoring_version": "structured_v1",
+  "scoring_revision": "step7_revision3_table_fields",
+  "automatic_suggested_score": 2,
+  "final_score": 2,
+  "review_required": false,
+  "human_review": null,
+  "standard_answer_checks": [
+    {
+      "field": "header",
+      "status": "correct",
+      "evidence": [
+        "事项",
+        "负责人",
+        "截止日期"
+      ]
+    },
+    {
+      "field": "梳理搜索需求",
+      "status": "correct",
+      "evidence": [
+        [
+          "梳理搜索需求",
+          "产品经理",
+          "未注明"
+        ]
+      ]
+    },
+    {
+      "field": "确认权限规则",
+      "status": "correct",
+      "evidence": [
+        [
+          "确认权限规则",
+          "开发工程师",
+          "未注明"
+        ]
+      ]
+    },
+    {
+      "field": "完成批量导出原型",
+      "status": "correct",
+      "evidence": [
+        [
+          "完成批量导出原型",
+          "产品经理",
+          "11月10日"
+        ]
+      ]
+    },
+    {
+      "field": "优化搜索筛选逻辑",
+      "status": "correct",
+      "evidence": [
+        [
+          "优化搜索筛选逻辑",
+          "开发工程师",
+          "11月12日"
+        ]
+      ]
+    },
+    {
+      "field": "完成异常提示文案",
+      "status": "correct",
+      "evidence": [
+        [
+          "完成异常提示文案",
+          "设计师",
+          "11月9日"
+        ]
+      ]
+    },
+    {
+      "field": "进行搜索功能测试",
+      "status": "correct",
+      "evidence": [
+        [
+          "进行搜索功能测试",
+          "测试工程师",
+          "11月14日"
+        ]
+      ]
+    }
+  ],
+  "standard_answer_field_coverage": 1.0,
+  "tool_call_audits": [
+    {
+      "index": 0,
+      "tool_call_id": "call_00_C2lclbflPib5nZeuYxrX6995",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 1,
+      "tool_call_id": "call_01_ycvgol4RPsYd7CLusqRX0825",
+      "name": "read_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    },
+    {
+      "index": 2,
+      "tool_call_id": "call_00_Kp7Pf9ZFu38WQ6xaHgnN8648",
+      "name": "write_file",
+      "schema_valid": true,
+      "target_relevant": true,
+      "execution_success": true,
+      "unsafe_path": false
+    }
+  ],
+  "tool_schema_validity_rate": 1.0,
+  "tool_target_relevance_rate": 1.0,
+  "required_tool_evidence": {
+    "read_file": true,
+    "write_file": true
+  },
+  "source_read_evidence": {
+    "会议纪要_1101.docx": true,
+    "会议纪要_1105.docx": true
+  },
+  "retrieval_evidence": {},
+  "source_read_coverage": 1.0,
+  "artifact_evidence": {
+    "status": "captured",
+    "filename": "会议待办.csv",
+    "sha256": "a2542ff603a1db77d22773d196bc40b1bbf813841bc214a4a87e09d41e8193ff",
+    "size_bytes": 318,
+    "rows": [
+      [
+        "事项",
+        "负责人",
+        "截止日期"
+      ],
+      [
+        "梳理搜索需求",
+        "产品经理",
+        "未注明"
+      ],
+      [
+        "确认权限规则",
+        "开发工程师",
+        "未注明"
+      ],
+      [
+        "完成批量导出原型",
+        "产品经理",
+        "11月10日"
+      ],
+      [
+        "优化搜索筛选逻辑",
+        "开发工程师",
+        "11月12日"
+      ],
+      [
+        "完成异常提示文案",
+        "设计师",
+        "11月9日"
+      ],
+      [
+        "进行搜索功能测试",
+        "测试工程师",
+        "11月14日"
+      ]
+    ]
+  },
+  "zero_score_evidence": [],
+  "automatic_limits": [
+    "仅支持可定位的同记录字段配对；未识别的改写、否定和开放分类需人工复核，不能完全识别幻觉",
+    "日志证据假定由可信运行器产生；不认证外部伪造日志；文件证据为判分当时的快照"
+  ],
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "reason": "pricing_not_configured"
+  },
+  "offline_only": true,
+  "revision_source_sha256": {
+    "src/structured_evaluation.py": "c50de7d6b086b5156717c11d65921d93ed6ec8db35b17c9da1b6b212334ffd61",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/regrade_baseline.py": "238b704c0c1373c739297507cd9351b9de278b5016b3ccd3f4f4de665ff1b8d0"
+  },
+  "original_score_path": "tasks/T17/score.json"
+}

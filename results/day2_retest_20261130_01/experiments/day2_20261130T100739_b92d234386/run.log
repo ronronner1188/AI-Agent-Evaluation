@@ -1,0 +1,25 @@
+2026-11-30T10:07:40.360066+00:00 deepseek_T16-R_r1: START
+2026-11-30T10:07:43.990396+00:00 deepseek_T16-R_r1: task_success=1; fields=1.0; file_op=1; latency=3.599s; tokens=3079
+2026-11-30T10:07:43.999787+00:00 qwen_T16-R_r1: START
+2026-11-30T10:07:52.556750+00:00 qwen_T16-R_r1: task_success=1; fields=1.0; file_op=1; latency=8.520s; tokens=3033
+2026-11-30T10:07:52.570221+00:00 deepseek_T19-R_r1: START
+2026-11-30T10:07:58.203873+00:00 deepseek_T19-R_r1: task_success=0; fields=1.0; file_op=1; latency=5.583s; tokens=3778
+2026-11-30T10:07:58.220582+00:00 qwen_T19-R_r1: START
+2026-11-30T10:08:14.476205+00:00 qwen_T19-R_r1: task_success=1; fields=1.0; file_op=1; latency=16.220s; tokens=3823
+2026-11-30T10:08:14.483503+00:00 qwen_T16-R_r2: START
+2026-11-30T10:08:22.858541+00:00 qwen_T16-R_r2: task_success=1; fields=1.0; file_op=1; latency=8.327s; tokens=3011
+2026-11-30T10:08:22.873089+00:00 deepseek_T16-R_r2: START
+2026-11-30T10:08:26.465885+00:00 deepseek_T16-R_r2: task_success=1; fields=1.0; file_op=1; latency=3.528s; tokens=3072
+2026-11-30T10:08:26.482232+00:00 qwen_T19-R_r2: START
+2026-11-30T10:08:42.430743+00:00 qwen_T19-R_r2: task_success=1; fields=1.0; file_op=1; latency=15.883s; tokens=3813
+2026-11-30T10:08:42.445689+00:00 deepseek_T19-R_r2: START
+2026-11-30T10:08:48.465694+00:00 deepseek_T19-R_r2: task_success=0; fields=1.0; file_op=1; latency=5.960s; tokens=3788
+2026-11-30T10:08:48.473881+00:00 deepseek_T16-R_r3: START
+2026-11-30T10:08:52.832543+00:00 deepseek_T16-R_r3: task_success=1; fields=1.0; file_op=1; latency=4.288s; tokens=3078
+2026-11-30T10:08:52.845684+00:00 qwen_T16-R_r3: START
+2026-11-30T10:09:05.181528+00:00 qwen_T16-R_r3: task_success=1; fields=1.0; file_op=1; latency=12.255s; tokens=4149
+2026-11-30T10:09:05.190962+00:00 deepseek_T19-R_r3: START
+2026-11-30T10:09:10.717108+00:00 deepseek_T19-R_r3: task_success=1; fields=1.0; file_op=1; latency=5.472s; tokens=3807
+2026-11-30T10:09:10.724223+00:00 qwen_T19-R_r3: START
+2026-11-30T10:09:23.420954+00:00 qwen_T19-R_r3: task_success=1; fields=1.0; file_op=1; latency=12.623s; tokens=3510
+2026-11-30T10:09:23.516077+00:00 FINISHED: 12 task runs. Paused. No additional API requests.

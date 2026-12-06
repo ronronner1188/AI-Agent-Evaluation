@@ -1,0 +1,65 @@
+{
+  "structured_model_calls": 8,
+  "mcp_calls": 8,
+  "matched_calls": 8,
+  "direct_tool_execution_count": 0,
+  "unmapped_dispatched_calls": 0,
+  "calls": [
+    {
+      "tool_call_id": "call_00_bVOWIn00obkORF4E1hhR8225",
+      "event_index": 2,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    },
+    {
+      "tool_call_id": "call_01_ElW486Pw6VtGQSQnHZ9u4273",
+      "event_index": 3,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    },
+    {
+      "tool_call_id": "call_02_zViesGJ2Ww5Io8oJwW9g8190",
+      "event_index": 4,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    },
+    {
+      "tool_call_id": "call_00_P9OR6afMRYR0ChOmn5Et7927",
+      "event_index": 5,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    },
+    {
+      "tool_call_id": "call_01_TiYLSO8SeauLnZv07nhB5185",
+      "event_index": 6,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    },
+    {
+      "tool_call_id": "call_02_qvprvSYmyOyInAKKNWIP6019",
+      "event_index": 7,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    },
+    {
+      "tool_call_id": "call_03_mOj6co2goptEj50asg3x8361",
+      "event_index": 8,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    },
+    {
+      "tool_call_id": "call_00_hmTysZuqz7GxcCjJJjiy4550",
+      "event_index": 9,
+      "matched": true,
+      "dispatched": true,
+      "successful": true
+    }
+  ]
+}

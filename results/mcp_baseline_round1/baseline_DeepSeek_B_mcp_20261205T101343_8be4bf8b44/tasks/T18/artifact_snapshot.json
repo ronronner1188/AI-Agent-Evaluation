@@ -1,0 +1,14 @@
+{
+  "files": {
+    "feedback_summary.txt": {
+      "snapshot": "artifacts/feedback_summary.txt",
+      "sha256": "a02d800f8f1b5ac5417b5481416ec996fdd853a53f38724078d57dbd9d514dda",
+      "size_bytes": 182
+    }
+  },
+  "snapshot_errors": [],
+  "expected_filename": "feedback_summary.txt",
+  "initial_bytes_preserved": null,
+  "after_session_exit_verified": true,
+  "uncertain_writes": []
+}

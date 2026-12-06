@@ -1,0 +1,9 @@
+﻿phase,experiment_id,provider,model,prompt,n,success,score,latency,tokens,tool_calls
+Day 1,20261130T095513_37ead7991e,deepseek,deepseek-flash,B,5,4,automatic_screen,5.7998774,19283,24
+Day 1,20261130T095513_37ead7991e,qwen,qwen-plus,B,5,3,automatic_screen,6.630803,13833,13
+Day 2,day2_20261130T100739_b92d234386,deepseek,deepseek-flash,B,6,6,artifact_and_field_checks_v1_1,4.738477,20602,18
+Day 2,day2_20261130T100739_b92d234386,qwen,qwen-plus,B,6,6,artifact_and_field_checks_v1_1,12.304589166666666,21339,20
+Day 3,day3_20261130T102517_d73b4191db,deepseek,deepseek-flash,B,5,5,source_and_artifact_fields_v1,4.688568,15016,16
+Day 3,day3_20261130T102517_d73b4191db,deepseek,deepseek-flash,C,5,5,source_and_artifact_fields_v1,5.5113384,22629,22
+Day 3,day3_20261130T102517_d73b4191db,qwen,qwen-plus,B,5,5,source_and_artifact_fields_v1,9.455143,16247,15
+Day 3,day3_20261130T102517_d73b4191db,qwen,qwen-plus,C,5,4,source_and_artifact_fields_v1,9.0474206,17939,16

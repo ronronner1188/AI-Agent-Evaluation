@@ -1,0 +1,26 @@
+{
+  "command": ".\\.venv\\Scripts\\python.exe -X utf8 -m src.run_prompt_a --live",
+  "offline_preflight_command": ".\\.venv\\Scripts\\python.exe -X utf8 -m src.run_prompt_a --check",
+  "A": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+  "B": "baseline_DeepSeek_B_20261204T135352_d1f64ef9b9",
+  "actual_model": "deepseek-flash",
+  "user_input_tools_corpus_and_effective_configuration_verified": true,
+  "planned_system_prompt_change": "Project Prompt B to project Prompt A",
+  "recorded_model_requests": 62,
+  "maximum_observed_output_tokens": 618,
+  "standalone_technical_exception": [
+    "T08"
+  ],
+  "incomplete_semantic_judgments": [
+    "T03",
+    "T11",
+    "T15",
+    "T19"
+  ],
+  "original_evidence_and_baseline_final_report_hashes_verified": true,
+  "uniform_offline_regrade": "regrade_step7_v3 for all 20 records in each round",
+  "current_report": "paired_report/report.html",
+  "pending_review_cards": "manual_review_cards/README.md",
+  "cost": null,
+  "stage": "awaiting_human_review"
+}

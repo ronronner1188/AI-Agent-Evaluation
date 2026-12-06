@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-11-30T09:55:09.546062+00:00",
+  "provider": "qwen",
+  "phase": "connection",
+  "case_id": "",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply exactly TEXT_OK_701."
+    }
+  ],
+  "tools": null,
+  "tool_choice": null,
+  "status": "completed",
+  "response": {
+    "message": {
+      "content": "TEXT_OK_701",
+      "role": "assistant"
+    },
+    "usage": {
+      "prompt_tokens": 17,
+      "completion_tokens": 6,
+      "total_tokens": 23
+    },
+    "model_name": "qwen-plus",
+    "latency": 0.60108,
+    "finish_reason": "stop"
+  },
+  "sdk_response": {
+    "id": "chatcmpl-6a999edd-86d1-9e33-868f-055c8dd745ec",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "TEXT_OK_701",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1796032509,
+    "model": "qwen-plus",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 6,
+      "prompt_tokens": 17,
+      "total_tokens": 23,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "actual_model_name": "qwen-plus",
+  "elapsed": 0.6011400000425056,
+  "request_parameters": {
+    "model": "qwen-plus",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply exactly TEXT_OK_701."
+      }
+    ],
+    "max_tokens": 2000,
+    "temperature": 0.1,
+    "extra_body": {
+      "enable_thinking": false
+    }
+  }
+}

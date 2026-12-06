@@ -1,0 +1,14 @@
+{
+  "files": {
+    "会议待办.csv": {
+      "snapshot": "artifacts/会议待办.csv",
+      "sha256": "a2542ff603a1db77d22773d196bc40b1bbf813841bc214a4a87e09d41e8193ff",
+      "size_bytes": 318
+    }
+  },
+  "snapshot_errors": [],
+  "expected_filename": "会议待办.csv",
+  "initial_bytes_preserved": null,
+  "after_session_exit_verified": true,
+  "uncertain_writes": []
+}

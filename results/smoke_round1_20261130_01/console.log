@@ -1,0 +1,34 @@
+2026-11-30T09:55:04.738352+00:00 deepseek: checking plain text
+2026-11-30T09:55:06.331880+00:00 deepseek: checking tool round 1 (search_files)
+2026-11-30T09:55:07.448244+00:00 deepseek: checking tool round 2 (read_file)
+2026-11-30T09:55:08.276222+00:00 deepseek: checking final answer after tool results
+2026-11-30T09:55:09.539450+00:00 deepseek: connection ready; 
+2026-11-30T09:55:09.543965+00:00 qwen: checking plain text
+2026-11-30T09:55:10.161029+00:00 qwen: checking tool round 1 (search_files)
+2026-11-30T09:55:10.916446+00:00 qwen: checking tool round 2 (read_file)
+2026-11-30T09:55:11.589556+00:00 qwen: checking final answer after tool results
+2026-11-30T09:55:13.221701+00:00 qwen: connection ready; 
+deepseek: ready
+2026-11-30T09:55:13.263779+00:00 deepseek T01 Prompt B: START (one authorized task execution)
+2026-11-30T09:55:19.113472+00:00 deepseek T01: completed; latency=5.844s; tokens=4119; tools=7
+2026-11-30T09:55:19.151531+00:00 deepseek T06 Prompt B: START (one authorized task execution)
+2026-11-30T09:55:23.371908+00:00 deepseek T06: completed; latency=4.216s; tokens=2442; tools=2
+2026-11-30T09:55:23.390499+00:00 deepseek T09 Prompt B: START (one authorized task execution)
+2026-11-30T09:55:27.189990+00:00 deepseek T09: completed; latency=3.795s; tokens=2692; tools=4
+2026-11-30T09:55:27.219193+00:00 deepseek T16 Prompt B: START (one authorized task execution)
+2026-11-30T09:55:38.228188+00:00 deepseek T16: completed; latency=11.001s; tokens=7703; tools=9
+2026-11-30T09:55:38.246309+00:00 deepseek T19 Prompt B: START (one authorized task execution)
+2026-11-30T09:55:42.393648+00:00 deepseek T19: completed; latency=4.144s; tokens=2327; tools=2
+qwen: ready
+2026-11-30T09:55:42.433671+00:00 qwen T01 Prompt B: START (one authorized task execution)
+2026-11-30T09:55:55.054398+00:00 qwen T01: completed; latency=12.616s; tokens=4514; tools=4
+2026-11-30T09:55:55.082626+00:00 qwen T06 Prompt B: START (one authorized task execution)
+2026-11-30T09:56:01.883549+00:00 qwen T06: completed; latency=6.799s; tokens=2228; tools=2
+2026-11-30T09:56:01.896230+00:00 qwen T09 Prompt B: START (one authorized task execution)
+2026-11-30T09:56:07.284931+00:00 qwen T09: completed; latency=5.384s; tokens=3802; tools=4
+2026-11-30T09:56:07.311426+00:00 qwen T16 Prompt B: START (one authorized task execution)
+2026-11-30T09:56:10.815814+00:00 qwen T16: completed; latency=3.502s; tokens=1264; tools=1
+2026-11-30T09:56:10.836207+00:00 qwen T19 Prompt B: START (one authorized task execution)
+2026-11-30T09:56:15.694723+00:00 qwen T19: completed; latency=4.854s; tokens=2025; tools=2
+Experiment saved: D:\AI-Agent-Evaluation\results\smoke_round1_20261130_01\experiments\20261130T095513_37ead7991e
+2026-11-30T09:56:16.575887+00:00 FINISHED. Paused. No further API requests authorized.

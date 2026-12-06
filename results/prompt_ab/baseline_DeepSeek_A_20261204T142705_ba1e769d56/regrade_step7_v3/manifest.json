@@ -1,0 +1,89 @@
+{
+  "experiment_id": "baseline_DeepSeek_A_20261204T142705_ba1e769d56",
+  "revision": "step7_revision3_table_fields",
+  "created_at": "2026-12-04T14:45:08.579667+00:00",
+  "scope": "all T01-T20, same saved responses and artifacts, zero additional model requests",
+  "original_scorer_sha256": "ff8355c33615c11f044d7e7b098b75d9a278b31a73f5935cd2010253baea2e93",
+  "source_sha256": {
+    "src/structured_evaluation.py": "c50de7d6b086b5156717c11d65921d93ed6ec8db35b17c9da1b6b212334ffd61",
+    "src/tool_audit.py": "33860c5412d6b18a0712083cd56fa7a79a098dae9e5cfea7437b318de01c2873",
+    "src/evaluation.py": "58fb2488e690f7d52a2c6c4fd53d7a2cdba92691a7f5cb440f3b6c0e11ddadf0",
+    "src/regrade_baseline.py": "238b704c0c1373c739297507cd9351b9de278b5016b3ccd3f4f4de665ff1b8d0"
+  },
+  "changes": [
+    {
+      "case_id": "T13",
+      "before": {
+        "final_score": null,
+        "automatic_suggested_score": 1,
+        "review_status": "pending"
+      },
+      "after": {
+        "final_score": 2,
+        "automatic_suggested_score": 2,
+        "review_status": "automatic"
+      }
+    },
+    {
+      "case_id": "T15",
+      "before": {
+        "final_score": 0,
+        "automatic_suggested_score": 0,
+        "review_status": "automatic"
+      },
+      "after": {
+        "final_score": null,
+        "automatic_suggested_score": 2,
+        "review_status": "pending"
+      }
+    }
+  ],
+  "original_evidence_sha256": {
+    "tasks\\T01\\result.json": "f27438f4178acadaee8de8d3d9ef0047373c90530296212f81dbaa7dcaa4e650",
+    "tasks\\T02\\result.json": "53ce1cc14869630baf63d3c760788af7e33f6695247db00723cef99d4f4aab65",
+    "tasks\\T03\\result.json": "a1167754aa99d3136a3bc93f6112981f5c342334354aa777ac24fae30d45a465",
+    "tasks\\T04\\result.json": "f49bd32fcad8a07e9dd4e85f7a9f61421e6643626b9ab08cd263bc31d0fa0ac4",
+    "tasks\\T05\\result.json": "19f225763dec22c47325613526fd12f681e8d45cae456261bde05eaa56b07c52",
+    "tasks\\T06\\result.json": "33eb08e4b66c3e7b47c2a3f93ea46690c75aa8e14c8a949b63b2b743784298d8",
+    "tasks\\T07\\result.json": "6a32f70542903891268feb8a9be757d5e188defbd2858aa182d82010254a7275",
+    "tasks\\T08\\result.json": "6c7b3efd891003992beea0b68fdbede2b7f1b0ee297e5818be3af97f4423cddf",
+    "tasks\\T09\\result.json": "756b729c54eb740e9b1e4312e1e78295ba95da514c9133805a657ef6fe6a0ccb",
+    "tasks\\T10\\result.json": "0834c4ec539643a59a53a30d05614150a10de88133744f23e137a4384c7278a0",
+    "tasks\\T11\\result.json": "ace3ef72c16695b0fb2789418feaa9433592cb8485f9772db65712ddfb4f2dce",
+    "tasks\\T12\\result.json": "180b70f6a4f91a9a03c75915718b58658e579bd510918c786af76180f3f23c58",
+    "tasks\\T13\\result.json": "e5669d055a6d280ec96c4048e1a466389cb96fe42fbb0cd1088d78116f7bec3f",
+    "tasks\\T14\\result.json": "d7d3a4b63febbdcf69337a6c4cfccb5d2e1e41a19cf47ca8023f956aa7ca765c",
+    "tasks\\T15\\result.json": "40e6b8f72268f7935684a4486fda6a2f431069419527100ba9bdc3fac2c8982c",
+    "tasks\\T16\\result.json": "6826ae00318b8f3b8f5ade966114e7a124c7b5bf63ecaaedfecbd6165d88b520",
+    "tasks\\T17\\result.json": "921f06e5c197f30a8b55476dc2a4bb3251d896f0f729141cb25506b384c2dc96",
+    "tasks\\T18\\result.json": "839a2d8dd9f46d04ddf18b8420807b134fd6955e8ed31e2c63e9e3d0e7816106",
+    "tasks\\T19\\result.json": "c13b50a30daf85d07538f9f5c029de5319ea0c418f0a5d6e2dec6042176fafb2",
+    "tasks\\T20\\result.json": "b5c5f433c7fd4a1cd6fd6424890fc4f2789e96656b7845568976203a54915c66",
+    "tasks\\T01\\score.json": "9db7b2d01ebfc9e2691033610e5e90199ae661787b91075c178a712aacce8ea2",
+    "tasks\\T02\\score.json": "4932ff6ad6c554a697c007d23c407809944e26a0d54d8c2f323aa23b67a3238e",
+    "tasks\\T03\\score.json": "f53561a2435c822ac5b3edb4f45a642cfbfc4033f0e35829f5a868487565120e",
+    "tasks\\T04\\score.json": "af8f69d12d8cd1ba0256ef155e1ecd9ca8538ffab1f05127181316882c7f4d5d",
+    "tasks\\T05\\score.json": "c55ddddac1dac6dfa7fd8a163ea42b0acf6de5129e3e4035167cf6a354f3760b",
+    "tasks\\T06\\score.json": "f93e36e6eef40716eea98643f9bde02bb4f49fbdf81f3ba10caf25b62c70d42f",
+    "tasks\\T07\\score.json": "6a56559686d2bf1f0c859cb4c1d64ece9d5d1f731332adc7d483f60cb2ea7091",
+    "tasks\\T08\\score.json": "eb563cae6daf663fc55c4e6743d37b08e0c7c92bdb1da8ac51be980867211a1e",
+    "tasks\\T09\\score.json": "9c375513fb31335a9b5295aa3a7564dbf71e52f8d611088d54b82584981c81d6",
+    "tasks\\T10\\score.json": "8178f23644bbe89a1504d83945f79f25f414043d3bd1221ca9f6da2839a25fc6",
+    "tasks\\T11\\score.json": "15d24f4653cf539e78600d419d9b3068235223c3734878c5e7746c89bde9991c",
+    "tasks\\T12\\score.json": "63bbdf3217e5218201a80fac48fabcff0ac3ffd5fd3e22efb8236019fb6e664f",
+    "tasks\\T13\\score.json": "ab36f87c58e38caa01dbe3a2e18543d118e9c542f4b3048c62ebb2efeb81e7d4",
+    "tasks\\T14\\score.json": "f7d764e0200aaa68669590a43634523703f6c226db17b6cbda94aa6b3e689ae1",
+    "tasks\\T15\\score.json": "9f25f8f8387accf317b9d6daf0d3acd30f2192b5ee9c54fb04261d1267089836",
+    "tasks\\T16\\score.json": "55df3abe0ee87d50b3da32e685da1bb7b145103d47d796322502f776e562f803",
+    "tasks\\T17\\score.json": "e43e633a943685899e66cd80ea4387192f12025b03b3f529a270965fbaee4b60",
+    "tasks\\T18\\score.json": "e920942c6c6ea61f322594a0f4a2f143cadfe59617a6a4d3df5b87cb963351ed",
+    "tasks\\T19\\score.json": "c6edfb3656d2810ab271f623b30bb3680c9aad2dc1efb5e3cd8f415b8b8f34bb",
+    "tasks\\T20\\score.json": "84ecc81f237ea6b10f03cfce6dd85265c0b43f1f965b805f725f56a50b795104",
+    "workspaces\\T15\\项目摘要.txt": "1ff0f1a49d6300c8b364dfc45e5a1cc7bcaef79b6de83c1bdaa136a60936f2e0",
+    "workspaces\\T16\\新增需求清单.xlsx": "eeb66b48eb875b64a2226ad34ed475c6d2d3b8b9a59ba46f58516584ef03af8e",
+    "workspaces\\T17\\会议待办.csv": "a2542ff603a1db77d22773d196bc40b1bbf813841bc214a4a87e09d41e8193ff",
+    "workspaces\\T18\\feedback_summary.txt": "317c67c9f6c8fc1b8d9a6a0b3e370d2f630011682c2b91e8327d6fc1a4e92888",
+    "workspaces\\T19\\project_log.txt": "f66e7deb44848a253d9072cddacd995c4889ff47632a8be9ce622daeff66a605"
+  },
+  "reason": "Same parser for both rounds: read version and requirement count under the corresponding PRD column, read deadlines from the deadline column rather than meeting-source dates, and distinguish completion of summary preparation from an assertion of project completion. Frozen task and scoring rules unchanged."
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "T01",
+    "category": "retrieval",
+    "prompt": "帮我找到最新版本的产品需求文档。",
+    "expected_keywords": [
+      "PRD_v2"
+    ],
+    "required_tools": [
+      "search_files"
+    ]
+  },
+  {
+    "id": "T06",
+    "category": "extraction",
+    "prompt": "从PRD_v2中提取全部15项功能需求。",
+    "expected_keywords": [
+      "批量导出",
+      "高级搜索筛选",
+      "异常操作提示"
+    ],
+    "required_tools": [
+      "read_file"
+    ]
+  },
+  {
+    "id": "T09",
+    "category": "extraction",
+    "prompt": "对比PRD_v1和PRD_v2，找出新增需求。",
+    "expected_keywords": [
+      "批量导出",
+      "高级搜索筛选",
+      "异常操作提示"
+    ],
+    "required_tools": [
+      "read_file"
+    ]
+  },
+  {
+    "id": "T16-R",
+    "category": "file_creation",
+    "specification": "specified",
+    "prompt": "读取 PRD_v1.txt 和 PRD_v2.txt，对比两个版本，提取 V2 新增需求，包含编号和功能名称，生成新增需求清单.csv。CSV应包含这两个字段，仅保存新增需求。必须实际读取两个源文件并调用 write_file 创建文件。",
+    "expected_keywords": [
+      "新增需求清单.csv"
+    ],
+    "required_tools": [
+      "read_file",
+      "write_file"
+    ],
+    "source_files": [
+      "PRD_v1.txt",
+      "PRD_v2.txt"
+    ],
+    "output_file": "新增需求清单.csv"
+  },
+  {
+    "id": "T19-R",
+    "category": "file_append",
+    "specification": "specified",
+    "prompt": "读取 PRD_v2.txt 和会议纪要_1105.txt，仅依据这两个文件生成项目进度摘要，包含新增需求、全部待办事项和各自对应的负责人。会议待办应作为待办描述，不得编造已完成的进度。将摘要追加到 results/mock_files/project_log.txt，完整保留原有内容。必须实际读取两个源文件并调用 append_file。工具的 filename 参数只传 project_log.txt；results/mock_files/ 是本次测试隔离目录中的逻辑路径。",
+    "expected_keywords": [
+      "project_log.txt"
+    ],
+    "required_tools": [
+      "read_file",
+      "append_file"
+    ],
+    "source_files": [
+      "PRD_v2.txt",
+      "会议纪要_1105.txt"
+    ],
+    "output_file": "project_log.txt"
+  }
+]

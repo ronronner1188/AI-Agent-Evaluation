@@ -1,0 +1,29 @@
+{
+  "policy": "Apply the same negation-scoping fix to all 12 previously recorded runs; no model reruns.",
+  "changes": [
+    {
+      "run_key": "deepseek_T19-R_r1",
+      "v1_task_success": 0,
+      "v1_1_task_success": 1,
+      "v1_claims": [
+        "-本摘要仅依据上述两个文件生成,未包含任何已完成进度信息"
+      ],
+      "v1_1_claims": [],
+      "reason": "Negated completion statements were incorrectly matched as affirmative claims."
+    },
+    {
+      "run_key": "deepseek_T19-R_r2",
+      "v1_task_success": 0,
+      "v1_1_task_success": 1,
+      "v1_claims": [
+        "-会议纪要仅记录上述待办安排,未记录任何已完成事项,故本摘要不包含完成进度结论"
+      ],
+      "v1_1_claims": [],
+      "reason": "Negated completion statements were incorrectly matched as affirmative claims."
+    }
+  ],
+  "raw_v1_preserved": true,
+  "original_snapshot": "snapshot_retest_evaluation.py",
+  "corrected_source_sha256": "3953da6e59d0dc7b35d12e7b7f350f7190dcd952f3c5345d41f1e3d0e846ac89",
+  "regression_checks": "Negated assertions accepted; affirmative claims after contrast remain rejected."
+}
